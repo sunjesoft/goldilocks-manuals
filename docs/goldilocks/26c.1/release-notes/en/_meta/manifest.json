@@ -1,0 +1,46 @@
+{
+  "document_type": "release-notes",
+  "files": [
+    {
+      "bytes": 1577,
+      "path": "1-overview.md",
+      "sha256": "b62a49308d16299c625d88572d4b23a6025910bef7c2bac483875df573671e2e"
+    },
+    {
+      "bytes": 59580,
+      "path": "2-new-features-and-enhancements.md",
+      "sha256": "b5bd0eabc307e204f62d8abfe77fae8915126821c02aba1e7c868098bfdad257"
+    },
+    {
+      "bytes": 31551,
+      "path": "3-compatibility-and-operational-changes.md",
+      "sha256": "87b83678a54fa416f1c965bfd603cd6f43480dde572b47a3de1e0d9433b0c9a0"
+    },
+    {
+      "bytes": 533,
+      "path": "README.md",
+      "sha256": "bacf9df169a74f8acdcc9802f09b5e993d919837f07b38552ae9ab9b0373cec6"
+    }
+  ],
+  "manual": {
+    "document_count": 3,
+    "language": "en",
+    "product": "goldilocks",
+    "version": "26c.1"
+  },
+  "reference": {
+    "tag": "26c.1_0_tag",
+    "tree_sha256": "de5b742a5067eba3737c60d4f35fd8fb9f14dd05830d32fbe09fb7116e1d49f2"
+  },
+  "revision": "2026-11-09",
+  "schema_version": 1,
+  "source_snapshot_sha256": "475102781bc14665507ca5c9422476b035846cc8da21a48c9e8769a8cce24141",
+  "source_url": "https://manual.sunjesoft.co.kr/goldilocks/26c_1/release_note/en",
+  "tree_sha256": "3dba74ca349c87e5d3a0fbfac146f791b6d2b9c48d36885647534c9f4f16bf5f",
+  "validation": {
+    "checked_opaque_fragments": 3818,
+    "external_links": 83,
+    "local_links": 4430,
+    "markdown_files": 73
+  }
+}

@@ -17,10 +17,11 @@ GOLDILOCKS DBMS user manuals are available in Korean and English. Select your pr
 ## Release notes / 릴리즈 노트
 
 - [GOLDILOCKS 26c 릴리즈 노트 (한국어)](docs/goldilocks/26c.1/release-notes/ko/README.md)
+- [GOLDILOCKS 26c Release Notes (English)](docs/goldilocks/26c.1/release-notes/en/README.md)
 
 26c의 기능 추가·개선 사항과 호환성 및 운영 변경 사항을 확인할 수 있습니다.
 
-The 26c release notes describe new features, improvements, compatibility changes, and operational changes. They are currently available in Korean only.
+The 26c release notes describe new features, improvements, compatibility changes, and operational changes. They are available in Korean and English.
 
 ## 이용 안내
 
