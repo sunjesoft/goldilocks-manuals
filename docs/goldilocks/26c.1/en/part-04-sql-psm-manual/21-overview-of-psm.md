@@ -3,7 +3,7 @@
 # 21. Overview of PSM
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/fa6943adc6ba8583)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 20. SQL References (H~Z)](../part-03-sql-manual/20-sql-references-h-z.md) · [Table of contents](../README.md) · [22. PSM DataTypes →](22-psm-datatypes.md)
 

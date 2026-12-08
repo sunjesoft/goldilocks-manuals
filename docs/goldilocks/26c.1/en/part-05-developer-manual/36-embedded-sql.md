@@ -3,7 +3,7 @@
 # 36. Embedded SQL
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/483272e61110a40d)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 35. JDBC](35-jdbc.md) · [Table of contents](../README.md) · [37. PDO →](37-pdo.md)
 
@@ -3523,7 +3523,7 @@ If deptno_ind is -1 after performing FETCH, it determines that deptno is NULL.
 
 All SQL statements provided in GOLDILOCKS is available in an embedded SQL. For more information about SQL statements, refer to [SQL Manual](../part-03-sql-manual/README.md#2fcef6d8b5d48880). When using an SQL statement in an embedded SQL, the SQL statement is specified after EXEC SQL keyword. This chapter describes Data Definition Language (DDL) or Data Manipulation Language (DML), and the next chapter describes the statements repeatedly retrieving data as like a query.
 
-SQLCA is checked to determine whether the SQL statement is successfully executed. For more information, refer to [Handling Runtime Errors](#c2a527ca90fe7e94).
+SQLCA is checked to determine whether the SQL statement is successfully executed. For more information, refer to [Handling Run-time Errors](#c2a527ca90fe7e94).
 
 <a id="47c9d48b31958606"></a>
 ##### DDL Statement
@@ -3574,7 +3574,7 @@ EXEC SQL
     WHERE empno = :emp_number;
 ```
 
-> Several records can be retrieved by using select into statement when using host array. For more information about host array, refer to [Host Arrays](#3944192726a4e9fb).
+> Several records can be retrieved by using select into statement when using host array. For more information about host array, refer to [Host Array](#3944192726a4e9fb).
 
 <a id="1082df85d893eedb"></a>
 ##### Insert Statement
@@ -4256,7 +4256,7 @@ For the scrollable cursor, it is possible to specify the position information wh
 **Fetch orientation**
 
 <a id="755f44355b77567b"></a>
-<table><thead><tr><th align="center">Fetch orientation</th><th align="center">Description</th></tr></thead><tbody><tr><td align="left" valign="middle">NEXT</td><td align="left" valign="middle">It fetches the next row of the current position.</td></tr><tr><td align="left" valign="middle">PRIOR</td><td align="left" valign="middle">It fetches the previous row of the current position.</td></tr><tr><td align="left" valign="middle">FIRST</td><td align="left" valign="middle">It fetches the first row in the result set.</td></tr><tr><td align="left" valign="middle">LAST</td><td align="left" valign="middle">It fetches the last row in the result set.</td></tr><tr><td align="left" valign="middle">CURRENT</td><td align="left" valign="middle">It fetches the row of the current position.</td></tr><tr><td align="left" valign="middle">ABSOLUTE &lt;position&gt;</td><td align="left" valign="middle"><ul><li>It fetches the row corresponding to<em>position</em>&nbsp;in the result set.</li><li>If the position value is a negative number, it fetches the row of the previous position from AFTER THE LAST ROW.</li></ul></td></tr><tr><td align="left" valign="middle">RELATIVE &lt;position&gt;</td><td align="left" valign="middle">It fetches the row which is away as much as<em>position</em>&nbsp;from the current position.</td></tr></tbody></table>
+<table><thead><tr><th align="center">Fetch orientation</th><th align="center">Description</th></tr></thead><tbody><tr><td align="left" valign="middle">NEXT</td><td align="left" valign="middle">It fetches the next row of the current position.</td></tr><tr><td align="left" valign="middle">PRIOR</td><td align="left" valign="middle">It fetches the previous row of the current position.</td></tr><tr><td align="left" valign="middle">FIRST</td><td align="left" valign="middle">It fetches the first row in the result set.</td></tr><tr><td align="left" valign="middle">LAST</td><td align="left" valign="middle">It fetches the last row in the result set.</td></tr><tr><td align="left" valign="middle">CURRENT</td><td align="left" valign="middle">It fetches the row of the current position.</td></tr><tr><td align="left" valign="middle">ABSOLUTE &lt;position&gt;</td><td align="left" valign="middle"><ul><li>It fetches the row corresponding to <em>position</em>&nbsp;in the result set.</li><li>If the position value is a negative number, it fetches the row of the previous position from AFTER THE LAST ROW.</li></ul></td></tr><tr><td align="left" valign="middle">RELATIVE &lt;position&gt;</td><td align="left" valign="middle">It fetches the row which is away as much as <em>position</em>&nbsp;from the current position.</td></tr></tbody></table>
 
 If fetch orientation is ABSOLUTE or RELATIVE, the value of &lt;position&gt; is additionally required. The value of &lt;position&gt; may be an integer literal or the host variable of the integer type. The following is an example of fetch orientation.
 
@@ -5183,7 +5183,7 @@ The syntax above is replaced with the following statement in the precompile proc
 
 This statement should be used before using the first embedded SQL statement, and it is typically recommended to be positioned at the top of the source code.
 
-The embedded SQL application of GOLDILOCKS generally has a global sqlca. In a single thread program, sqlca can be used without any declaration. However, in multi thread program, sqlca is required to be declared separately because the simultaneous accesses to sqlca cause the concurrency problems. For more information, refer to [Multithread Applications](#ad7c1303b1e0c970).
+The embedded SQL application of GOLDILOCKS generally has a global sqlca. In a single thread program, sqlca can be used without any declaration. However, in multi thread program, sqlca is required to be declared separately because the simultaneous accesses to sqlca cause the concurrency problems. For more information, refer to [Multithread Application](#ad7c1303b1e0c970).
 
 <a id="051eef3a195d3635"></a>
 ##### SQLCA Structure

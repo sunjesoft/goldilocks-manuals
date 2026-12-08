@@ -3,7 +3,7 @@
 # 40. SQLAlchemy
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/55c15063acbc1394)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 39. aiogoldilocks](39-aiogoldilocks.md) · [Table of contents](../README.md) · [41. Hibernate →](41-hibernate.md)
 

@@ -3,7 +3,7 @@
 # 부록 D. Open Source License
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/1c7fb032d40a8d8f)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 부록 C. Wait Event](appendix-03-부록-c-wait-event.md) · [전체 목차](../README.md)
 

@@ -3,7 +3,7 @@
 # 16. Built-in Data Type References
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/1ef27eb5cccbe6f9)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 15. SQL Tuning](15-sql-tuning.md) · [Table of contents](../README.md) · [17. Built-in Function References →](17-built-in-function-references.md)
 

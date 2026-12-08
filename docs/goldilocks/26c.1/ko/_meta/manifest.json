@@ -3,32 +3,32 @@
     {
       "bytes": 5264,
       "path": "README.md",
-      "sha256": "76b611fdd59fc080db64749a3fdc5abb19f03c36ea856fdee1c2861750d1a719"
+      "sha256": "a9ea815bde4e614f402f648d02aa5b365e5ce64ab0835ffc61f6f26c24a167dd"
     },
     {
       "bytes": 429,
       "path": "_meta/source.json",
-      "sha256": "aebd9dd0bbdaea5b92d2cc00160d4a51f654705fcb7ffd58d066dadb8b0bc77d"
+      "sha256": "3f152521891703c08b21f3408de528d399a516aedfba2c5e5827046b24320f20"
     },
     {
       "bytes": 28422,
       "path": "appendices/appendix-01-부록-a-sqlstate.md",
-      "sha256": "8c96de3d4df8aab3d312885a77d193beddeaa3d01e2da64150d06fabe3cac5a7"
+      "sha256": "5d0adb9459c374597ddafa3a8d51c6983a4c981d8e73aef67c48de38a2e733f2"
     },
     {
-      "bytes": 1411050,
+      "bytes": 1426519,
       "path": "appendices/appendix-02-부록-b-error-codes.md",
-      "sha256": "78adfd95999d633ba4b1b0f4d185b47dd01efee8290ce0ccfa7ece7fee6218b8"
+      "sha256": "b1df580d07b2ec152d4dce6ac245b36cfb4ef6d4ccc52081076a3be585f5152c"
     },
     {
       "bytes": 24851,
       "path": "appendices/appendix-03-부록-c-wait-event.md",
-      "sha256": "f68bcfb53687d20ea196a277dcb7e8463c1d3fb68aad372308de23c7cb3eecee"
+      "sha256": "b8028c6b7d369ea12b9fa5edba6a0899313f46fd4a95184d2963cc6a4af998c2"
     },
     {
       "bytes": 11771,
       "path": "appendices/appendix-04-부록-d-open-source-license.md",
-      "sha256": "9e19f5c2d3959d77c8970f6c0361ca6b1d8c008211e5308eee39f01063eb5f66"
+      "sha256": "2c4222175ce07105a20dd8010ded112da0a4db67923358cbb1a421d9e091946e"
     },
     {
       "bytes": 1464210,
@@ -636,324 +636,324 @@
       "sha256": "d66826e31f17fb983e47dd0dea2064346c964f975697e21d9059d3ef720c6f46"
     },
     {
-      "bytes": 13244,
+      "bytes": 13245,
       "path": "part-01-getting-started/1-시작하기.md",
-      "sha256": "942b907a97527c95700a1dd15d5f6b83207dfc40e54caf31c94cd15079dc5f4f"
+      "sha256": "4964535c21e3526cbe3f4682a7b9b7bb202a8f1d31ce6047ff3f09ba31d334e9"
     },
     {
-      "bytes": 90787,
+      "bytes": 90786,
       "path": "part-01-getting-started/2-튜토리얼.md",
-      "sha256": "dd0411097a764a261df449a81286ba3821479544a4c2fd56e4264088c20ba662"
+      "sha256": "26893e8f7aa30086239b060d9c4267950a403691e02fa20e7b79935ee8cf1d51"
     },
     {
-      "bytes": 55234,
+      "bytes": 55413,
       "path": "part-01-getting-started/3-cluster-튜토리얼.md",
-      "sha256": "017ceee9b8b1886924b205258b77f0fdc7652fc52f135cd67ad50fd47161af37"
+      "sha256": "4c4b0547e38a33ec5c6da3b6f02e19e0cb380d24d4073b0eab7607d745993fd2"
     },
     {
-      "bytes": 264101,
+      "bytes": 272443,
       "path": "part-01-getting-started/4-what-s-new.md",
-      "sha256": "3b31c4ad5bd7c4096b3e7a77f4624858afb985095af4e136b86b0a1dedc0c749"
+      "sha256": "4bc069e38e04df04c579527aab12c8547e6b9e423c75d7ba86b3395e808a0cba"
     },
     {
       "bytes": 291,
       "path": "part-01-getting-started/README.md",
-      "sha256": "9e4fb6af7dfe8c9e922589490f1b4bf7400cc26ca9dc94249f26828e77cbea93"
+      "sha256": "4493714ff7ca2a33d76f2412f2d394697a06e6f08128e283f5a5230cf52e9815"
     },
     {
-      "bytes": 250196,
+      "bytes": 249572,
       "path": "part-02-administration-manual/10-server-property.md",
-      "sha256": "95cc3ed2bf12acad3205f516339dbe2509105538557816aa1da50eec124e6941"
+      "sha256": "f19792fa850176b633e99c76633cd06c7b4537824ada198edfbb2d57089eaaed"
     },
     {
-      "bytes": 67653,
+      "bytes": 67606,
       "path": "part-02-administration-manual/5-goldilocks-데이터베이스-관리-기본.md",
-      "sha256": "c6c546cd674668faaa961e5288263a97f7678778616336506caa4c30ed24f703"
+      "sha256": "e9d07c630348272b2e26854a472377ee3c9df5686a42c8600f3dc3896e79870f"
     },
     {
       "bytes": 44377,
       "path": "part-02-administration-manual/6-goldilocks-데이터베이스의-구조-및-저장-구조.md",
-      "sha256": "7d5546a95c9ddd977cf83592c8edb272d7d87b947b0ceed1e1fa16f66bbd28a3"
+      "sha256": "9d61c6066a6bd994bad7152c23a3c16d874a27250f0672cbf1cfc881e58bae04"
     },
     {
       "bytes": 55137,
       "path": "part-02-administration-manual/7-goldilocks-데이터베이스의-백업과-복구.md",
-      "sha256": "fea498c12d6f0d172085c08ab4fb3659ebc9b83b0461456f01a2b204e3d60c3d"
+      "sha256": "92981389e1119ed3b761d68fb575bf1b060eaef9b8e801df8cc9e8481a7090f4"
     },
     {
       "bytes": 20252,
       "path": "part-02-administration-manual/8-goldilocks-데이터베이스-이중화.md",
-      "sha256": "c549e8fe2be1c1ace0d9c48578c2c6882cf9b87b81ba34f2fb5e364441d30ede"
+      "sha256": "d1460a0a951d47858242249f7719681c4dbac85884359c3b58b78d8f226540d0"
     },
     {
-      "bytes": 686583,
+      "bytes": 689180,
       "path": "part-02-administration-manual/9-database-information.md",
-      "sha256": "69c89654b15b2f4123b11df7cc5d74d551e07d1c699eb39f006760fe83beb956"
+      "sha256": "1eedc4f718d6865dffa58c116e9746a25139e590a776b7a2a3f8579997318bc5"
     },
     {
       "bytes": 668,
       "path": "part-02-administration-manual/README.md",
-      "sha256": "8d023da7506e985b4a807109330402c5527fb29073c8f5bbafc5e6de119e85fa"
+      "sha256": "932c73a3cff566b88100f818761fee265bf1664042861f2a5da00f922f84bd90"
     },
     {
-      "bytes": 217754,
+      "bytes": 245038,
       "path": "part-03-sql-manual/11-sql-elements.md",
-      "sha256": "68ae26c4b18a9a8d19bf91a42ad7ad5e152bfa370793512f6463e69855300261"
+      "sha256": "d5395c03a4d487ce248261c24074543ebd549c5ce8b0a0a17ae8620a5a1c61d4"
     },
     {
-      "bytes": 376391,
+      "bytes": 376736,
       "path": "part-03-sql-manual/12-sql-languages.md",
-      "sha256": "9b899f43e380556970826184bdaf9bb0a4122b10ac95510f0664e44cba7c2a24"
+      "sha256": "f87bb58c86e3c74a3581a092ddc71613919e8ecfc22485e242a90f024bc75364"
     },
     {
-      "bytes": 226453,
+      "bytes": 216789,
       "path": "part-03-sql-manual/13-sql-objects.md",
-      "sha256": "478ebd3af511fa73e0e7ec5c6ccbe19f6932bd0462076c596311c2bb6fde471e"
+      "sha256": "c9456f9e95234a1a8295e5ce76c94bfead12d7853636018ff8e4f842846dfb5d"
     },
     {
-      "bytes": 41584,
+      "bytes": 48738,
       "path": "part-03-sql-manual/14-cluster-objects.md",
-      "sha256": "3384c88cc9a3530f5e29670faccf9abb761428125320f65bb4a302d5cc7cea60"
+      "sha256": "8282141d1c08666a3de5a6c2e2204f268ee7270159d82491086c9b24e9c15899"
     },
     {
-      "bytes": 543115,
+      "bytes": 543116,
       "path": "part-03-sql-manual/15-sql-tuning.md",
-      "sha256": "78ef29b48470a0edb8d20e514fb691b07f1454722aa2612a04c621c4c8d6e6ca"
+      "sha256": "7b3ae6b98ca210c3d7acf9eaa19ab338ccaa822092d4be5072cc5d4953df8a9b"
     },
     {
       "bytes": 25329,
       "path": "part-03-sql-manual/16-built-in-data-type-references.md",
-      "sha256": "c1c80203520006de1572e72ef546cb4043d1def32cc0ff3e7b31bafb7258f244"
+      "sha256": "e2097fa65b64dd13cc038020b16863892ccd5182595794c99bc91626a25e96eb"
     },
     {
-      "bytes": 309201,
+      "bytes": 309792,
       "path": "part-03-sql-manual/17-built-in-function-references.md",
-      "sha256": "f53260815b798a6569d7cb6a21247c4f55562f03fc275d96c7323c4059079ac8"
+      "sha256": "510fc627db186c5e9d1cba64cb19d905e4ec3fea22a4ca89191a5d0bdd357b39"
     },
     {
-      "bytes": 374726,
+      "bytes": 389470,
       "path": "part-03-sql-manual/18-sql-references-a-b.md",
-      "sha256": "36f49dafc4dbd7d6739eb27cfab4bf26d4060cf269634338e07bc7beb2e4975e"
+      "sha256": "8ecb3f81d9ed1e212f6185839a4966b4542efa89cb34ace851fe01e1984760d9"
     },
     {
-      "bytes": 333025,
+      "bytes": 341298,
       "path": "part-03-sql-manual/19-sql-references-c-g.md",
-      "sha256": "2b4ebeeb47482a4260e4889658597e457d3d0e3e50c55ed3e755db9b78cb1759"
+      "sha256": "5220ebb09b19d5dc369605df60a61bf3c4418b9a3db76e912baa9deae95e6716"
     },
     {
-      "bytes": 412986,
+      "bytes": 421936,
       "path": "part-03-sql-manual/20-sql-references-h-z.md",
-      "sha256": "66c513bb8f334328d56b9a09daa5c791bcf1ffc6a8a6f194caac2624300fc041"
+      "sha256": "d9766027d132081bd35e0e0d800d21d3311f8c1e8a56eedfc4d6bf8e50d59886"
     },
     {
       "bytes": 640,
       "path": "part-03-sql-manual/README.md",
-      "sha256": "1d9fc34af54b4bfaf96e26f157d8aeef3b4f628d57e1b7c68585b8e03733f2c8"
+      "sha256": "7530a0e480bc30f58b85d2a1e45359a8635d3b4ffe4e33abed0470cba2b84f41"
     },
     {
       "bytes": 6183,
       "path": "part-04-sql-psm-manual/21-overview-of-psm.md",
-      "sha256": "8f1f687724c00b1499c6662d90073e5ee6fc30ecd9a1dcfd02b9b660f1400553"
+      "sha256": "e5f0a047c62733e4cea62a7f15b0aa25901d40572ba69284c1c9e40b8695eca5"
     },
     {
       "bytes": 20384,
       "path": "part-04-sql-psm-manual/22-psm-datatypes.md",
-      "sha256": "6cb43c84ae2e3cde7394a2616ddb22710e278729fe03714ae1eca2b0c72b6fec"
+      "sha256": "40da1ac7f8f02995fdcc76950a05db87909f869c6eb0388a90ace06dc5f23a39"
     },
     {
       "bytes": 43494,
       "path": "part-04-sql-psm-manual/23-psm-control-statements.md",
-      "sha256": "cf9f93b4a440f59bd2defc6689bcb17b3dc389de64815998540eebef68ebdb1e"
+      "sha256": "59a62028cacbab839487b3b5c44e6ceb182cdeede5bb5a7f553500b0601c51ba"
     },
     {
       "bytes": 34456,
       "path": "part-04-sql-psm-manual/24-psm-cursor-statements.md",
-      "sha256": "8868ad063ca5ac1f26ef2e18fc7fa2a0e8c8310c136509030affc7d9b5fb6262"
+      "sha256": "f4e36f6caa31a8f788fb908810bb432425c4278067eb0c91009e4251b5b9883c"
     },
     {
-      "bytes": 22577,
+      "bytes": 22932,
       "path": "part-04-sql-psm-manual/25-using-psm-subprograms.md",
-      "sha256": "87aa06a41544c6f4837c1b958598644f8ff3576a36ed11ddb9f631efc3f36669"
+      "sha256": "2a5884761015202934e429a619d010ae984743d0ce3ba0bca8863f7ffb8934a7"
     },
     {
       "bytes": 16566,
       "path": "part-04-sql-psm-manual/26-using-sqls-in-psm.md",
-      "sha256": "afdd24e5340c7d7665e8622873c015d0ac68cc7ca4072dbee38fc8b452dc7040"
+      "sha256": "6c1588f9acf96d358c4c255af639e6c3dfff5a3196f2d10623672872f46af25f"
     },
     {
       "bytes": 8976,
       "path": "part-04-sql-psm-manual/27-psm-packages.md",
-      "sha256": "d6ff214a2809cf05a588f21fafdd59bac1adfce695ff6b5e910cb9fbb6fb2f4c"
+      "sha256": "5a4a700e0112c5aec63d3e1ba51531096400f35e3debeb0d25f6386bc9195374"
     },
     {
-      "bytes": 34773,
+      "bytes": 34774,
       "path": "part-04-sql-psm-manual/28-external-routine.md",
-      "sha256": "cb05a75e14524740de971cfb236b7daebb3892854710daf8d3c21766c4e2a0ea"
+      "sha256": "a8b45cdc479e3f5ed91eadcf2448cbd864f6b1d499ec6087b1f12fae42b38719"
     },
     {
       "bytes": 27466,
       "path": "part-04-sql-psm-manual/29-trigger.md",
-      "sha256": "fa3e5c885104aa9a37a2b270a26623c209b1fc42093fc43088edf885ef819efe"
+      "sha256": "895e82bd54c2f3e61aebb611f5bcba8288923ca5ef305eb030d7bb11b279200d"
     },
     {
-      "bytes": 155960,
+      "bytes": 156509,
       "path": "part-04-sql-psm-manual/30-psm-language-element-references.md",
-      "sha256": "f29680421cbcdce407cbf1fdd761c84b62f5de8a22e220cfe93c8af7993eddda"
+      "sha256": "10b97e45fd7870f8bc50028369dab8e97ce0be5f9a9f04d7ae8d775a4d445a16"
     },
     {
-      "bytes": 76369,
+      "bytes": 85717,
       "path": "part-04-sql-psm-manual/31-psm-sql-references.md",
-      "sha256": "e5fa1cc5b26f6cb970d78eef200cb5b56f79e3121b1ea351200da7402c817a33"
+      "sha256": "dbd565632d7d0cbd70b59e6de2549a9f31c5d10c782eca2b9c1ae0839285630d"
     },
     {
       "bytes": 10552,
       "path": "part-04-sql-psm-manual/32-built-in-package.md",
-      "sha256": "58f71eefd24acbe2f06724c3cbe7d0c084f9eaa29ea5fd9309ed41a53d391df8"
+      "sha256": "acc054dc6e9adb906336305d83811e3fea5f9be9193ad95e014aedf30b89ef6d"
     },
     {
       "bytes": 745,
       "path": "part-04-sql-psm-manual/README.md",
-      "sha256": "88d888ceec2e0072b131416f3058346b4e7af54205674e441eb1b1daa2c7461b"
+      "sha256": "7582c390116bf2143d70e51b98fc73b266d9a26c973a42778f4d565daa63af07"
     },
     {
       "bytes": 7073,
       "path": "part-05-developer-manual/33-database-connection.md",
-      "sha256": "e1446563efe525e056bc1097666f7a33d64dab582ec9891e1447a2eda9d48385"
+      "sha256": "d68b35e0b4001023b826e16a62a7c82f30eeb5536f940ce3b26cd2df09467c01"
     },
     {
-      "bytes": 806253,
+      "bytes": 808086,
       "path": "part-05-developer-manual/34-odbc.md",
-      "sha256": "45d1f9c2116bae635529177710d0db5bfbc0d3838fdedbf2e14ac0a60598db47"
+      "sha256": "e73b994d5b2eec92ae9e0ab5a0144f6ed9a1e085c077de1d080ee7d47245f642"
     },
     {
-      "bytes": 397861,
+      "bytes": 397862,
       "path": "part-05-developer-manual/35-jdbc.md",
-      "sha256": "73b2df7b48b80ea0a5bd821204c5f1aff6b3af36ac7da6ba451ae25fffd29b35"
+      "sha256": "49da7b4d37d33c3c2e25e5b47c670fbceb14e6d6507880d2854eef38ea052ed2"
     },
     {
-      "bytes": 296667,
+      "bytes": 296661,
       "path": "part-05-developer-manual/36-embedded-sql.md",
-      "sha256": "6c751ffceac9586bf10950c1102819d69a4fbec17c251a0ad7733321a8ab3ce9"
+      "sha256": "aeb81e2fce3111617bac994e6b3bfc2499a97a924b69b20785cd10660c1155cb"
     },
     {
       "bytes": 16520,
       "path": "part-05-developer-manual/37-pdo.md",
-      "sha256": "a50f357ef8a0322ec738ecf2866ebbda13abc9bd33abb290cab240365632037c"
+      "sha256": "a5fb20499a9b4af9126ee504a94818f1f1275e690b593fd7179eca6a98f87700"
     },
     {
       "bytes": 54784,
       "path": "part-05-developer-manual/38-pydbc.md",
-      "sha256": "3af055201b8f47b83445929131712a360447051bd5dbd0ae4589d3c4bff67f7d"
+      "sha256": "c9798be60b4ef2da228ba1ee7067b94bb72c4f80b64ac01db9e6907e71f0f665"
     },
     {
       "bytes": 2941,
       "path": "part-05-developer-manual/39-aiogoldilocks.md",
-      "sha256": "c2ab9b60e67ea22698071a4f5c43deaddd7df34831cff88f7864552eb921ca9d"
+      "sha256": "0cd7bd94ca0e54f9553ab7871dd68deda8e0c27201df0fdeb3ee89b3c6ad36ad"
     },
     {
       "bytes": 20758,
       "path": "part-05-developer-manual/40-sqlalchemy.md",
-      "sha256": "3bfda41be2720c86ec42e81d864622e818bdb130ebb811de719a5e1e46915181"
+      "sha256": "ac2e9efe1877cdfb59afb76e3340ae63deaba29fcf47c4b6f4c03bb5b8d99992"
     },
     {
-      "bytes": 15490,
+      "bytes": 15491,
       "path": "part-05-developer-manual/41-hibernate.md",
-      "sha256": "811bc00346070fd25ff8f2aee60b98c8724a1a0a1287d7a64d6a509a6e31f591"
+      "sha256": "ab5c086bca6f3e0c65367039b6b5a1dc34ac857a460d48ff8baab73e4f1b3116"
     },
     {
       "bytes": 435,
       "path": "part-05-developer-manual/README.md",
-      "sha256": "87f472a0da5efee30f712974747ee144ffa4fac0c84932124843d09de278cad9"
+      "sha256": "994a4aa2516a4084bab06300f5c2b65e4bbe1d3597f5f02f16ef2e30562c6a12"
     },
     {
       "bytes": 5779,
       "path": "part-06-utility-manual/42-gcreatedb.md",
-      "sha256": "3da52c5543e7e41e80c8ddd1e674d866b6f7ed2d1c7cd68a243b0bcc86f4d082"
+      "sha256": "80ff58255745c41e8b50ebc5f5c877398e3cce5725503c8fa9eda61eead3e8b3"
     },
     {
       "bytes": 10489,
       "path": "part-06-utility-manual/43-glsnr.md",
-      "sha256": "a63a462bfe22f9ad94eb27256c5b069cfa92adcabc695060170922fd1a304b89"
+      "sha256": "6d450c6d9ef39832cd1c9df5e8413c16825bf28006a2a052f40773ce76435ac9"
     },
     {
-      "bytes": 191584,
+      "bytes": 191540,
       "path": "part-06-utility-manual/44-gsql-gsqlnet-interactive-sql-tool.md",
-      "sha256": "f8441d31535f3d5acf92aace711c003110e887c5a17b837c07b61b8b42fa0687"
+      "sha256": "19e4ce38a654951c3a0835905d4224a4de2f8d823f896f77f74d3b59b2c90517"
     },
     {
-      "bytes": 76974,
+      "bytes": 77114,
       "path": "part-06-utility-manual/45-gloader-gloadernet-upload-download-tool.md",
-      "sha256": "e031981038508c4828351f8c6870f715845782927ac3e35f66c94a8bdefa8108"
+      "sha256": "b29ac4f8542f2ee8ef62ba3a31405472f1ab3e553bc855a779676620f3b9f484"
     },
     {
       "bytes": 42337,
       "path": "part-06-utility-manual/46-gdump.md",
-      "sha256": "6ca61aabdbe1a74f391dc46abaf60f175b69a174c5e251e297adf77aec2b83b7"
+      "sha256": "51033308ace91bca3984989e4296306182d660539f5fcb09a6321208b61b0fca"
     },
     {
       "bytes": 14249,
       "path": "part-06-utility-manual/47-tablediff.md",
-      "sha256": "768652274d6d569e28a6b0fd770d847f843635aef6bfdf43e641720231ca3b75"
+      "sha256": "e503b6f8d1ee965cc845fe3e72c83fce9c1dba1a09889b836fec918e4d46c994"
     },
     {
       "bytes": 7864,
       "path": "part-06-utility-manual/48-gsyncher.md",
-      "sha256": "f64ec70fa253ae37bed10256317e0f139c5f1649cae5b72ce52983f80dcd95b8"
+      "sha256": "7416a426a5ddea493992ba015be70a981396421a37f8b329fadf04883f9c6b84"
     },
     {
       "bytes": 3402,
       "path": "part-06-utility-manual/49-gmon.md",
-      "sha256": "0b5a2c5cd18ef562713927f2172b2b98760394f606a9116fc9cbb35087e93e8a"
+      "sha256": "6a616fbdeea75bd5fa450e09c703799434a4675e002875d1d53aa836908de4a6"
     },
     {
       "bytes": 3120,
       "path": "part-06-utility-manual/50-gtrclogger.md",
-      "sha256": "92a6ed5a200160ce4a53a7dcb980e8167a17097b59703faf5eace89469bbf90f"
+      "sha256": "3ade17d0bd9ce2a2e3507fae4aba1a7ed2e49c954c7a24d46c8576ee2e2799e6"
     },
     {
-      "bytes": 21590,
+      "bytes": 21577,
       "path": "part-06-utility-manual/51-glocator.md",
-      "sha256": "b434e2643bd9ebfe9bdd5de3ef281843b966fbf266a31af47fea8f5c4f800cd3"
+      "sha256": "3ee01422d6d97b3c17e5ac39c5054e1eed6564baddf7964c83087470f5024ee7"
     },
     {
       "bytes": 9926,
       "path": "part-06-utility-manual/52-gagent.md",
-      "sha256": "dd7549b3309c8c95a2a308e9d9d5f7908948bb873b64a5377fcd6485dc66e60e"
+      "sha256": "f5be327f2bc54ca4dac275af0c388e479dfbd739f5219bc85fe4964e399ba10b"
     },
     {
       "bytes": 12849,
       "path": "part-06-utility-manual/53-gloctl.md",
-      "sha256": "08013d8ea41c0ed9a0ea61973dea18fe6024a851eac564c1effaafbaa0b5713b"
+      "sha256": "f4945c8e898870830fda6689344d8525ce93ae1f1efa66045ecb7807b54f9e8f"
     },
     {
       "bytes": 615,
       "path": "part-06-utility-manual/README.md",
-      "sha256": "cbbf78c6fd01d5bc79d86bf3fdd333a3a037cebf6c02a9b1935bed3859567526"
+      "sha256": "7b52fc2f2d7c0928d840eae663af05e30e5b7153904b41cc1bb7e7994c83c6fa"
     },
     {
       "bytes": 4654,
       "path": "part-07-replication/54-개요.md",
-      "sha256": "3a48316ed79523df339a98690511d12b365dc83f9d0d4f7cc61de55bc01f8f21"
+      "sha256": "be6a7dec9a725b128d672ae6283ce697c8d71057fce7aec62fa680ceae361dde"
     },
     {
-      "bytes": 95735,
+      "bytes": 101359,
       "path": "part-07-replication/55-cyclone.md",
-      "sha256": "e4da73bf978d863928e79b69abf742c048c38c6d98f1702d3ef13bf51b3bcd78"
+      "sha256": "098cb549dd4b1eadc8fc1a803b3e6ba6364941dc26b05698b11ebf4bfbc7bf43"
     },
     {
-      "bytes": 19901,
+      "bytes": 19900,
       "path": "part-07-replication/56-logmirror.md",
-      "sha256": "048fe6504e926bae170314bf9da3db5a1bcb24529d13649e592be2cd5567f5ec"
+      "sha256": "9003cf3a7571a48df3b59467c117056488e6e2ae7a6ce45f0431a1f10a02099e"
     },
     {
-      "bytes": 32138,
+      "bytes": 32139,
       "path": "part-07-replication/57-cyfile.md",
-      "sha256": "e944c9ffe6859ccc3e5aa9f9939380a772c5257680a5ed3a7fa8bb05fc721911"
+      "sha256": "7afa3217f709c124393112457bd4a519d1d2c4b616a271f4eaa5581c6f3e938c"
     },
     {
       "bytes": 245,
       "path": "part-07-replication/README.md",
-      "sha256": "c74a71570a0246e0f7079161da4089296ad3a11667dbc61da6d483e8c18ca9ad"
+      "sha256": "d711449311e8f38c8b500893ab04362449e5c2768160885665680a90d52c0ddf"
     }
   ],
   "manual": {
@@ -963,12 +963,12 @@
     "version": "26c.1"
   },
   "schema_version": 1,
-  "source_tag": "26c.1_0_tag",
-  "tree_sha256": "a7a86f71b5dec971b3934fae25e79fef85d6552f825098a6a1f21cf9ce1542ca",
+  "source_tag": "26c.1_1_tag",
+  "tree_sha256": "05af67d84c70b3916b19aefdd095fffad46239053f5361000591c079b144ae61",
   "validation": {
-    "checked_opaque_fragments": 3602,
+    "checked_opaque_fragments": 3617,
     "external_links": 79,
-    "local_links": 4197,
+    "local_links": 4212,
     "markdown_files": 69
   }
 }

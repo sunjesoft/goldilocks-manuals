@@ -3,7 +3,7 @@
 # 30. PSM Language Element References
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/708c98b86a7a162f)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 29. Trigger](29-trigger.md) · [전체 목차](../README.md) · [31. PSM SQL References →](31-psm-sql-references.md)
 
@@ -206,9 +206,7 @@ Anonymous PL block executed.
 **SQL 표준 호환성**
 
 <a id="f88ce251e1ee02fe"></a>
-| Feature ID | 설명 | 지원여부 |
-| --- | --- | --- |
-| P002 | Computational completeness | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원여부</th></tr></thead><tbody><tr><td align="left">P002</td><td align="left">Computational completeness</td><td align="center">O</td></tr></tbody></table>
 
 <a id="3fa08452636e2305"></a>
 ### 참조
@@ -1740,11 +1738,14 @@ Predefined exception은 GOLDILOCKS에서 미리 지정한 exception name과 erro
 | 이름 | 설명 |
 | --- | --- |
 | CASE_NOT_FOUND | CASE WHEN의 모든 조건에 맞지 않거나 ELSE 절이 정의되지 않았다. |
+| CURSOR_ALREADY_OPEN | 이미 OPEN 된 cursor를 다시 OPEN한다. |
 | DUP_VAL_ON_INDEX | INDEX duplicated 오류가 발생하였다. |
 | INVALID_CURSOR | Cursor의 상태가 올바르지 않다. |
 | INVALID_NUMBER | 숫자로 변환할 수 없다. |
 | NO_DATA_FOUND | SELECT 문이 0 건의 데이터를 반환한다. |
 | ROWTYPE_MISMATCH | 두 개의 RowType 변수의 필드 타입이 서로 다르다. |
+| SYS_INVALID_ROWID | ROWID 값이 올바르지 않다. |
+| TIMEOUT_ON_RESOURCE | 필요한 자원을 기다리다가 lock timeout 이 발생하였다. |
 | TOO_MANY_ROWS | 두 건 이상의 row를 반환한다. |
 | VALUE_ERROR | Type mismatch, invalid casting 같은 error이다. |
 | ZERO_DIVIDE | 0으로 나누기를 시도한다. |
@@ -2990,9 +2991,7 @@ Anonymous PL block executed.
 **SQL 표준 호환성**
 
 <a id="220f6fb500eaf670"></a>
-| Feature ID | 설명 | 지원여부 |
-| --- | --- | --- |
-| P002 | Computational completeness | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원여부</th></tr></thead><tbody><tr><td align="left">P002</td><td align="left">Computational completeness</td><td align="center">O</td></tr></tbody></table>
 
 <a id="e02399b5355c89ce"></a>
 ## Implicit Cursor Attribute

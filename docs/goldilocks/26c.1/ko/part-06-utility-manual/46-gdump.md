@@ -3,7 +3,7 @@
 # 46. gdump
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/515b53d7c2e15b60)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 45. gloader/gloadernet (Upload/download Tool)](45-gloader-gloadernet-upload-download-tool.md) · [전체 목차](../README.md) · [47. tablediff →](47-tablediff.md)
 

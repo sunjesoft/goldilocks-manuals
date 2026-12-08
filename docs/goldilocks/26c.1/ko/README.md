@@ -1,6 +1,6 @@
 # GOLDILOCKS 26c.1 User Manual (한국어)
 
-- 원본 태그: `26c.1_0_tag`
+- 원본 태그: `26c.1_1_tag`
 - 원본 HTML: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko)
 - 문서 수: 61
 - 저작권: Copyright © 2010 SUNJESOFT Inc. All rights reserved.

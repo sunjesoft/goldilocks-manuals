@@ -3,7 +3,7 @@
 # 29. Trigger
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/9e3bdbcf1ed13933)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 28. External Routine](28-external-routine.md) · [Table of contents](../README.md) · [30. PSM Language Element References →](30-psm-language-element-references.md)
 

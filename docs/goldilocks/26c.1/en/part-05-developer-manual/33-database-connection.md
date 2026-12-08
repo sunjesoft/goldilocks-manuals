@@ -3,7 +3,7 @@
 # 33. Database Connection
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/9b5071bdf601d623)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 32. Built-in Package](../part-04-sql-psm-manual/32-built-in-package.md) · [Table of contents](../README.md) · [34. ODBC →](34-odbc.md)
 

@@ -3,7 +3,7 @@
 # 37. PDO
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/341b737e51edbf4d)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 36. Embedded SQL](36-embedded-sql.md) · [전체 목차](../README.md) · [38. PyDBC →](38-pydbc.md)
 

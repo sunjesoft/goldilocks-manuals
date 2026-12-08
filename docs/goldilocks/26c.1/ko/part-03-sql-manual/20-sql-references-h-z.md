@@ -3,7 +3,7 @@
 # 20. SQL References (H~Z)
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/6e846b2106373ae4)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 19. SQL References (C~G)](19-sql-references-c-g.md) · [전체 목차](../README.md) · [21. Overview of PSM →](../part-04-sql-psm-manual/21-overview-of-psm.md)
 
@@ -269,13 +269,7 @@ gSQL> INSERT INTO region SELECT r_regionkey, r_name FROM tmp_region WHERE r_regi
 **SQL 표준 호환성**
 
 <a id="766a43dd88fd0575"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F781 | Self-referencing operations | X |
-| F222 | INSERT statement: DEFAULT VALUES clause | O |
-| S204 | Enhanced structured types | X |
-| S043 | Enhanced reference types | X |
-| T111 | Updatable joins, unions, and columns | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F781</td><td align="left">Self-referencing operations</td><td align="center">X</td></tr><tr><td align="left">F222</td><td align="left">INSERT statement: DEFAULT VALUES clause</td><td align="center">O</td></tr><tr><td align="left">S204</td><td align="left">Enhanced structured types</td><td align="center">X</td></tr><tr><td align="left">S043</td><td align="left">Enhanced reference types</td><td align="center">X</td></tr><tr><td align="left">T111</td><td align="left">Updatable joins, unions, and columns</td><td align="center">X</td></tr></tbody></table>
 
 <a id="7b53ec1f21a8658e"></a>
 ### 참조
@@ -1930,7 +1924,7 @@ MERGE 구문은 &lt;target table&gt; 과 &lt;source relation&gt; 의 조인 결�
     2. NOT MATCHED
         1. &lt;target table&gt; 과 &lt;source relation&gt; 의 join 조건을 만족하지 않는 &lt;source relation&gt; 의 레코드
 3. MATCHED 또는 NOT MATCHED 상태가 결정된 레코드는 WHEN 절이 기술된 순서대로 평가된다.
-    1. 각 대상 후보 레코드에 대한 WHEN 절 평가시 TRUE 로 평가되는 첫번째 WHEN 절이 수행된다.
+    1. 각 대상 후보 레코드에 대한 WHEN 절 평가 시 TRUE 로 평가되는 첫번째 WHEN 절이 수행된다.
         1. &lt;search condition&gt; 이 TRUE 로 평가
         2. &lt;search condition&gt; 이 없는 경우
 4. 대상 후보 레코드에 대해 하나 이상의 WHEN 절은 수행되지 않는다.
@@ -2097,13 +2091,7 @@ SQL 표준은 MERGE 구문에서 DO NOTHING 절을 정의하지 않고 있다.
 **SQL 표준 호환성**
 
 <a id="abf7abe292afd6bc"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F781 | Self-referencing operations | X |
-| S024 | Enhanced structured types | X |
-| F312 | MERGE statement | O |
-| F313 | Enhanced MERGE statement | O |
-| F314 | MERGE statement with DELETE branch | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F781</td><td align="left">Self-referencing operations</td><td align="center">X</td></tr><tr><td align="left">S024</td><td align="left">Enhanced structured types</td><td align="center">X</td></tr><tr><td align="left">F312</td><td align="left">MERGE statement</td><td align="center">O</td></tr><tr><td align="left">F313</td><td align="left">Enhanced MERGE statement</td><td align="center">O</td></tr><tr><td align="left">F314</td><td align="left">MERGE statement with DELETE branch</td><td align="center">O</td></tr></tbody></table>
 
 <a id="3850093d0a8f1a7b"></a>
 ### 참조
@@ -2508,9 +2496,7 @@ Cursor closed.
 **SQL 표준 호환성**
 
 <a id="df12c525b1aef389"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| B031 | Basic dynamic SQL | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">B031</td><td align="left">Basic dynamic SQL</td><td align="center">O</td></tr></tbody></table>
 
 <a id="7a80bb51a567fd37"></a>
 ### 참조
@@ -2696,10 +2682,7 @@ PREPARE statement_name이 사용된 전체 소스 코드는 [Dynamic Embedded SQ
 **SQL 표준 호환성**
 
 <a id="a93a07c9ba5f4662"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| B031 | Basic Dynamic SQL | O |
-| B034 | Dynamic specification of cursor attributes | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">B031</td><td align="left">Basic Dynamic SQL</td><td align="center">O</td></tr><tr><td align="left">B034</td><td align="left">Dynamic specification of cursor attributes</td><td align="center">X</td></tr></tbody></table>
 
 <a id="dac0884e78959fd5"></a>
 ### 참조
@@ -2985,9 +2968,7 @@ Savepoint dropped.
 **SQL 표준 호환성**
 
 <a id="db510b7714a9e344"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T271 | Savepoints | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T271</td><td align="left">Savepoints</td><td align="center">O</td></tr></tbody></table>
 
 <a id="54af51cce0b5d258"></a>
 ### 참조
@@ -3168,12 +3149,7 @@ SQL 표준의 &lt;revoke behavior&gt;와는 다음과 같은 차이가 있다.
 **SQL 표준 호환성**
 
 <a id="b45a0a7112b6b08e"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T331 | Basic roles | O |
-| T332 | Extended roles | X |
-| F034 | Extended REVOKE statement | O |
-| S081 | Subtables | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T331</td><td align="left">Basic roles</td><td align="center">O</td></tr><tr><td>T332</td><td>Extended roles</td><td align="center">X</td></tr><tr><td align="left">F034</td><td align="left">Extended REVOKE statement</td><td align="center">O</td></tr><tr><td align="left">S081</td><td align="left">Subtables</td><td align="center">X</td></tr></tbody></table>
 
 <a id="f45ec4dd58362d82"></a>
 ### 참조
@@ -3335,12 +3311,7 @@ Revoke succeeded.
 **SQL 표준 호환성**
 
 <a id="3f120aa1a1bbd095"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T331 | Basic roles | O |
-| T332 | Extended roles | X |
-| F034 | Extended REVOKE statement | O |
-| S081 | Subtables | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T331</td><td align="left">Basic roles</td><td align="center">O</td></tr><tr><td>T332</td><td>Extended roles</td><td align="center">X</td></tr><tr><td align="left">F034</td><td align="left">Extended REVOKE statement</td><td align="center">O</td></tr><tr><td align="left">S081</td><td align="left">Subtables</td><td align="center">X</td></tr></tbody></table>
 
 <a id="10e23a5bbebb656e"></a>
 ### 참조
@@ -3486,10 +3457,7 @@ ID DATA
 **SQL 표준 호환성**
 
 <a id="dad262222536224d"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T271 | Savepoints | O |
-| T261 | Chained transactions | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T271</td><td align="left">Savepoints</td><td align="center">O</td></tr><tr><td align="left">T261</td><td align="left">Chained transactions</td><td align="center">X</td></tr></tbody></table>
 
 <a id="d4f52243c878ac3c"></a>
 ### 참조
@@ -3613,9 +3581,7 @@ no rows selected.
 **SQL 표준 호환성**
 
 <a id="cbbf2451e9fefa5c"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T271 | Savepoints | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T271</td><td align="left">Savepoints</td><td align="center">O</td></tr></tbody></table>
 
 <a id="906d068dfb1facea"></a>
 ### 참조
@@ -3852,30 +3818,7 @@ C1 C2
 **SQL 표준 호환성**
 
 <a id="7aa51e4715267dba"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T121 | WITH (excluding RECURSIVE ) in query expression | O |
-| T122 | WITH (excluding RECURSIVE ) in subquery | O |
-| T131 | Recursive query | O |
-| T132 | Recursive query in subquery | O |
-| F661 | Simple tables | O |
-| F302 | INTERSECT table operator | O |
-| F301 | CORRESPONDING in query expressions | X |
-| T551 | Optional key words for default syntax | O |
-| F304 | EXCEPT ALL table operator | O |
-| F850 | Top-level &lt;order by clause&gt;in &lt;query expression&gt; | O |
-| F851 | &lt;order by clause&gt;in subqueries | O |
-| F855 | Nested &lt;order by clause&gt;in &lt;query expression&gt; | O |
-| F856 | Nested &lt;fetch first clause&gt;in &lt;query expression&gt; | O |
-| F857 | Top-level &lt;fetch first clause&gt;in &lt;query expression&gt; | O |
-| F858 | &lt;fetch first clause&gt;in subqueries | O |
-| F860 | dynamic &lt;fetch first row count&gt;in &lt;fetch first clause&gt; | X |
-| F861 | Top-level &lt;result offset clause&gt;in &lt;query expression&gt; | O |
-| F862 | &lt;result offset clause&gt;in subqueries | O |
-| F863 | Nested &lt;result offset clause&gt;in &lt;query expression&gt; | O |
-| F865 | dynamic &lt;offset row count&gt;in &lt;result offset clause&gt; | X |
-| F866 | FETCH FIRST clause: PERCENT option | X |
-| F867 | FETCH FIRST clause: WITH TIES option | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T121</td><td align="left">WITH (excluding RECURSIVE ) in query expression</td><td align="center">O</td></tr><tr><td align="left">T122</td><td align="left">WITH (excluding RECURSIVE ) in subquery</td><td align="center">O</td></tr><tr><td align="left">T131</td><td align="left">Recursive query</td><td align="center">O</td></tr><tr><td align="left">T132</td><td align="left">Recursive query in subquery</td><td align="center">O</td></tr><tr><td align="left">F661</td><td align="left">Simple tables</td><td align="center">O</td></tr><tr><td align="left">F302</td><td align="left">INTERSECT table operator</td><td align="center">O</td></tr><tr><td align="left">F301</td><td align="left">CORRESPONDING in query expressions</td><td align="center">X</td></tr><tr><td align="left">T551</td><td align="left">Optional key words for default syntax</td><td align="center">O</td></tr><tr><td align="left">F304</td><td align="left">EXCEPT ALL table operator</td><td align="center">O</td></tr><tr><td align="left">F850</td><td align="left">Top-level &lt;order by clause&gt;in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F851</td><td align="left">&lt;order by clause&gt;in subqueries</td><td align="center">O</td></tr><tr><td align="left">F855</td><td align="left">Nested &lt;order by clause&gt;in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F856</td><td align="left">Nested &lt;fetch first clause&gt;in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F857</td><td align="left">Top-level &lt;fetch first clause&gt;in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F858</td><td align="left">&lt;fetch first clause&gt;in subqueries</td><td align="center">O</td></tr><tr><td align="left">F860</td><td align="left">dynamic &lt;fetch first row count&gt;in &lt;fetch first clause&gt;</td><td align="center">X</td></tr><tr><td align="left">F861</td><td align="left">Top-level &lt;result offset clause&gt;in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F862</td><td align="left">&lt;result offset clause&gt;in subqueries</td><td align="center">O</td></tr><tr><td align="left">F863</td><td align="left">Nested &lt;result offset clause&gt;in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F865</td><td align="left">dynamic &lt;offset row count&gt;in &lt;result offset clause&gt;</td><td align="center">X</td></tr><tr><td align="left">F866</td><td align="left">FETCH FIRST clause: PERCENT option</td><td align="center">X</td></tr><tr><td align="left">F867</td><td align="left">FETCH FIRST clause: WITH TIES option</td><td align="center">X</td></tr></tbody></table>
 
 <a id="18f7553fc2f0e9d6"></a>
 ### with clause
@@ -4953,14 +4896,7 @@ ITEM_NO SALES_DATE SALES CUMULATIVE_SALES AVG_SALES
 **SQL 표준 호환성**
 
 <a id="cce8fdb3f80d393c"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F801 | Full set function | X |
-| T051 | Row types | X |
-| T301 | Functional dependencies | X |
-| T325 | Qualified SQL parameter references | X |
-| T053 | Explicit aliases for all-fields reference | O |
-| T285 | Enhanced derived column names | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F801</td><td align="left">Full set function</td><td align="center">X</td></tr><tr><td align="left">T051</td><td align="left">Row types</td><td align="center">X</td></tr><tr><td align="left">T301</td><td align="left">Functional dependencies</td><td align="center">X</td></tr><tr><td align="left">T325</td><td align="left">Qualified SQL parameter references</td><td align="center">X</td></tr><tr><td align="left">T053</td><td align="left">Explicit aliases for all-fields reference</td><td align="center">O</td></tr><tr><td align="left">T285</td><td align="left">Enhanced derived column names</td><td align="center">O</td></tr></tbody></table>
 
 <a id="2c591b6a69a416a1"></a>
 #### 참조
@@ -6069,11 +6005,7 @@ Customer#5     144659.2
 **SQL 표준 호환성**
 
 <a id="52e0f264186a5e98"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F401 | Extended joined table | O |
-| F402 | Named column joins for LOBs, arrays, and multisets | X |
-| F403 | Partitioned join tables | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F401</td><td align="left">Extended joined table</td><td align="center">O</td></tr><tr><td align="left">F402</td><td align="left">Named column joins for LOBs, arrays, and multisets</td><td align="center">X</td></tr><tr><td align="left">F403</td><td align="left">Partitioned join tables</td><td align="center">X</td></tr></tbody></table>
 
 <a id="99844e5ae33e22fb"></a>
 #### 참조
@@ -7951,9 +7883,7 @@ COUNT(*)
 **SQL 표준 호환성**
 
 <a id="927fa9ed2f94ddc4"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T613 | Sampling | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T613</td><td align="left">Sampling</td><td align="center">O</td></tr></tbody></table>
 
 <a id="ed4cb025d685edfb"></a>
 #### 참조
@@ -8019,9 +7949,7 @@ Supplier#2                       4069        357.84
 **SQL 표준 호환성**
 
 <a id="b10a92f1afac1206"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F441 | Extended set function support | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F441</td><td align="left">Extended set function support</td><td align="center">O</td></tr></tbody></table>
 
 <a id="261a19827f77c3e3"></a>
 #### 참조
@@ -8163,11 +8091,11 @@ SELECT 구문 내에서 한 번만 기술할 수 있다.
 &lt;hierarchy expression&gt;의 인자로 &lt;hierarchy expression&gt;을 사용할 수 있는지 여부는 다음과 같다.
 
 <a id="d48669f997eafb6c"></a>
-| Expression\Argument(expr) | LEVEL | CONNECT_BY_ISCYCLE | CONNECT_BY_ISLEAF | PRIOR | CONNECT_BY_ROOT | SYS_CONNECT_BY_PARTH |
+| Expression\Argument(expr) | LEVEL | CONNECT_BY_ISCYCLE | CONNECT_BY_ISLEAF | PRIOR | CONNECT_BY_ROOT | SYS_CONNECT_BY_PATH |
 | --- | --- | --- | --- | --- | --- | --- |
 | PRIOR expr | X | X | X | X | X | X |
 | CONNECT_BY_ROOT expr | X | X | X | X | X | X |
-| SYS_CONNECT_BY_PARTH(expr,literal) | O | O | O | O | O | O |
+| SYS_CONNECT_BY_PATH(expr,literal) | O | O | O | O | O | O |
 
 <a id="0d03d2557872511e"></a>
 #### 설명
@@ -8906,11 +8834,7 @@ null null    null    20475.27
 **SQL 표준 호환성**
 
 <a id="69279b9103cab9c8"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T431 | Extended grouping capabilities | O |
-| T432 | Nested and concatenated GROUPING SETS | O |
-| T434 | GROUP BY DISTINCT | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T431</td><td align="left">Extended grouping capabilities</td><td align="center">O</td></tr><tr><td align="left">T432</td><td align="left">Nested and concatenated GROUPING SETS</td><td align="center">O</td></tr><tr><td align="left">T434</td><td align="left">GROUP BY DISTINCT</td><td align="center">O</td></tr></tbody></table>
 
 <a id="ad3f5db32ef0f10d"></a>
 #### 참조
@@ -9001,9 +8925,7 @@ COUNT(C_NAME)
 **SQL 표준 호환성**
 
 <a id="37cf827001931d0b"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T301 | Functional dependencies | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T301</td><td align="left">Functional dependencies</td><td align="center">O</td></tr></tbody></table>
 
 <a id="8dabf421a0c448e9"></a>
 #### 참조
@@ -10302,12 +10224,7 @@ ITEM_NO SALES_DATE SALES CUMULATIVE_SALES AVG_SALES
 **SQL 표준 호환성**
 
 <a id="0e8a4ce638829314"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T611 | Elementary OLAP operations | X |
-| T612 | Advanced OLAP operations | X |
-| T301 | Functional dependencies | X |
-| T620 | WINDOW clause: GROUPS option | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T611</td><td>Elementary OLAP operations</td><td align="center">X</td></tr><tr><td>T612</td><td>Advanced OLAP operations</td><td align="center">X</td></tr><tr><td>T301</td><td>Functional dependencies</td><td align="center">X</td></tr><tr><td>T620</td><td>WINDOW clause: GROUPS option</td><td align="center">O</td></tr></tbody></table>
 
 <a id="eef491473b2ceb46"></a>
 #### 참조
@@ -10425,7 +10342,7 @@ C1
 3 rows selected.
 ```
 
-- 오름 차순 ( ASC )
+- 오름차순 ( ASC )
 
 ```
 gSQL> SELECT c1 FROM t1 ORDER BY c1;
@@ -10445,7 +10362,7 @@ C1
 3 rows selected.
 ```
 
-- 내림 차순 ( DESC )
+- 내림차순 ( DESC )
 
 ```
 gSQL> SELECT c1 FROM t1 ORDER BY c1 DESC;
@@ -10618,12 +10535,7 @@ Customer#2 CANADA
 **SQL 표준 호환성**
 
 <a id="d1f8611bf1e83257"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F850 | Top-level &lt;order by clause&gt; in &lt;query expression&gt; | O |
-| F851 | &lt;order by clause&gt; in subqueries | O |
-| F852 | Top-level &lt;order by clause&gt; in views | O |
-| F855 | Nested &lt;order by clause&gt; in &lt;query expression&gt; | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F850</td><td align="left">Top-level &lt;order by clause&gt; in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F851</td><td align="left">&lt;order by clause&gt; in subqueries</td><td align="center">O</td></tr><tr><td align="left">F852</td><td align="left">Top-level &lt;order by clause&gt; in views</td><td align="center">O</td></tr><tr><td align="left">F855</td><td align="left">Nested &lt;order by clause&gt; in &lt;query expression&gt;</td><td align="center">O</td></tr></tbody></table>
 
 <a id="28fc8f327e8ce58f"></a>
 #### 참조
@@ -10766,7 +10678,7 @@ LIMIT &lt;fetch_row_count&gt;를 사용한 경우, 검색한 결과 중에 &lt;f
 
 LIMIT &lt;offset row count&gt;, &lt;fetch row count&gt;를 사용한 경우, 검색한 결과 중에 &lt;offset row count&gt;번째 row부터 &lt;fetch row count&gt; 개수만큼만 fetch한다.
 
-LIMIT ALL을 사용한 경우 개수 제한없이 검색한 결과를 fetch한다.
+LIMIT ALL을 사용한 경우 개수 제한 없이 검색한 결과를 fetch한다.
 
 ```
 gSQL> SELECT c1 FROM t1;
@@ -10902,13 +10814,7 @@ Customer#3 KOREA
 **SQL 표준 호환성**
 
 <a id="12471cbb418ff8f5"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F861 | Top-level &lt;result offset clause&gt; in &lt;query expression&gt; | O |
-| F862 | &lt;result offset clause&gt; in subqueries | O |
-| F863 | Nested &lt;result offset clause&gt; in &lt;query expression&gt; | O |
-| F864 | Top-level &lt;result offset clause&gt; in views | O |
-| F865 | dynamic &lt;offset row count&gt; in &lt;result offset clause&gt; | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F861</td><td align="left">Top-level &lt;result offset clause&gt; in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F862</td><td align="left">&lt;result offset clause&gt; in subqueries</td><td align="center">O</td></tr><tr><td align="left">F863</td><td align="left">Nested &lt;result offset clause&gt; in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F864</td><td align="left">Top-level &lt;result offset clause&gt; in views</td><td align="center">O</td></tr><tr><td align="left">F865</td><td align="left">dynamic &lt;offset row count&gt; in &lt;result offset clause&gt;</td><td align="center">X</td></tr></tbody></table>
 
 <a id="8fd806f5930143e4"></a>
 ### set operator
@@ -11120,12 +11026,7 @@ GERMANY
 **SQL 표준 호환성**
 
 <a id="70d4bc63b7519cc3"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F302 | INTERSECT table operator | O |
-| F301 | CORRESPONDING | X |
-| T551 | Optional key words for default syntax | O |
-| F304 | EXCEPT ALL table operator | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F302</td><td align="left">INTERSECT table operator</td><td align="center">O</td></tr><tr><td align="left">F301</td><td align="left">CORRESPONDING</td><td align="center">X</td></tr><tr><td align="left">T551</td><td align="left">Optional key words for default syntax</td><td align="center">O</td></tr><tr><td align="left">F304</td><td align="left">EXCEPT ALL table operator</td><td align="center">O</td></tr></tbody></table>
 
 <a id="92110033e3698177"></a>
 #### 참조
@@ -11287,14 +11188,7 @@ Supplier#5                CANADA
 **SQL 표준 호환성**
 
 <a id="f93e3659d6df10ee"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F471 | Scalar subquery values | O |
-| F641 | Row and table constructors | X |
-| T501 | Enhanced EXISTS predicate | O |
-| E061-11 | Subqueries in IN predicate | O |
-| E061-12 | Subqueries in quantified comparison predicate | O |
-| E061-12 | Correlated subqueries | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F471</td><td align="left">Scalar subquery values</td><td align="center">O</td></tr><tr><td align="left">F641</td><td align="left">Row and table constructors</td><td align="center">X</td></tr><tr><td align="left">T501</td><td align="left">Enhanced EXISTS predicate</td><td align="center">O</td></tr><tr><td align="left">E061-11</td><td align="left">Subqueries in IN predicate</td><td align="center">O</td></tr><tr><td align="left">E061-12</td><td align="left">Subqueries in quantified comparison predicate</td><td align="center">O</td></tr><tr><td align="left">E061-12</td><td align="left">Correlated subqueries</td><td align="center">O</td></tr></tbody></table>
 
 <a id="63de61a645d000df"></a>
 #### 참조
@@ -11389,7 +11283,7 @@ SELECT 구문에 대한 자세한 내용은 [query expression](#f971bccfc0bcab55
 - FOR READ ONLY 
     - 읽기 전용 질의임을 선언한다. 
 - FOR UPDATE 
-    - 쓰기 가능한 질의임를 선언한다. 
+    - 쓰기 가능한 질의임을 선언한다. 
     - 질의를 수행할 때 해당 트랜잭션이 종료될 때까지 다른 트랜잭션에 의해 변경되지 않도록 해당 row 들에 대한 x lock을 획득한다. 
     - &lt;query expression&gt;이 updatable query 여야 한다.
 
@@ -11669,7 +11563,7 @@ Updatable query는 다음 조건을 모두 만족해야 한다.
 - FOR READ ONLY 
     - 읽기 전용 질의임을 선언한다. 
 - FOR UPDATE 
-    - 쓰기 가능한 질의임를 선언한다. 
+    - 쓰기 가능한 질의임을 선언한다. 
     - 질의를 수행할 때 해당 트랜잭션이 종료될 때까지, 다른 트랜잭션에 의해 변경되지 않도록 해당 row들에 대한 x lock을 획득한다. 
     - &lt;query expression&gt;이 updatable query이어야 한다.
 
@@ -12319,9 +12213,7 @@ SQL 표준에서는 CONSTRAINT 키워드 절을 정의하지 않고 있다.
 **SQL 표준 호환성**
 
 <a id="5be9dee3aa73f6f9"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F721 | Deferrable constraints | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F721</td><td align="left">Deferrable constraints</td><td align="center">O</td></tr></tbody></table>
 
 <a id="f300180357caf13e"></a>
 ### 참조
@@ -12436,10 +12328,7 @@ U1           null
 **SQL 표준 호환성**
 
 <a id="7f9f94fddf8101b8"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T331 | Basic roles | O |
-| T332 | Extended roles | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T331</td><td align="left">Basic roles</td><td align="center">O</td></tr><tr><td>T332</td><td>Extended roles</td><td align="center">X</td></tr></tbody></table>
 
 <a id="de7f734a7dde68ea"></a>
 ## SET SCHEMA schema_name
@@ -12571,9 +12460,7 @@ S2.T1
 **SQL 표준 호환성**
 
 <a id="ea5057efc312fd35"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F761 | Session management | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F761</td><td align="left">Session management</td><td align="center">O</td></tr></tbody></table>
 
 <a id="784d7fcc74c83d43"></a>
 ## SET SESSION AUTHORIZATION user_identifier
@@ -12645,9 +12532,7 @@ TEST         U1             U1
 **SQL 표준 호환성**
 
 <a id="9fdc0f56885aaa56"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F321 | User authorization | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F321</td><td align="left">User authorization</td><td align="center">O</td></tr></tbody></table>
 
 <a id="f5827be020a921bc"></a>
 ## SET SESSION CHARACTERISTICS AS transaction_mode
@@ -12728,9 +12613,7 @@ Session set.
 **SQL 표준 호환성**
 
 <a id="1f21bb1695f9322d"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F761 | Session management | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F761</td><td align="left">Session management</td><td align="center">O</td></tr></tbody></table>
 
 <a id="cfb0a729c6a54a79"></a>
 ### 참조
@@ -12792,9 +12675,7 @@ Session set.
 **SQL 표준 호환성**
 
 <a id="100d297b4a1d223b"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F411 | Time zone specification | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F411</td><td align="left">Time zone specification</td><td align="center">O</td></tr></tbody></table>
 
 <a id="b1f1b95a2b4bce4e"></a>
 ## SET TRANSACTION transaction_mode
@@ -12875,7 +12756,7 @@ Transaction set.
 관련 내용은 [SET SESSION CHARACTERISTICS AS transaction_mode](#f5827be020a921bc)를 참조한다.
 
 <a id="32f7c95aafaed0c2"></a>
-## TRUNCATE TABLE
+## TRUNCATE TABLE 
 
 <a id="9e310e1679af2c04"></a>
 ### 기능
@@ -12999,10 +12880,7 @@ SQL 표준에서는 [ DROP STORAGE | DROP ALL STORAGE ] 절을 정의하지 않�
 **SQL 표준 호환성**
 
 <a id="c6c272db0e9b8279"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F200 | TRUNCATE TABLE statement | O |
-| F202 | TRUNCATE TABLE: identity column restart option | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F200</td><td align="left">TRUNCATE TABLE statement</td><td align="center">O</td></tr><tr><td align="left">F202</td><td align="left">TRUNCATE TABLE: identity column restart option</td><td align="center">O</td></tr></tbody></table>
 
 <a id="d07bac444b3a8009"></a>
 ## UPDATE
@@ -13716,10 +13594,7 @@ Commit complete.
 **SQL 표준 호환성**
 
 <a id="38ee3af60d38a527"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F831 | Full cursor update | O |
-| B031 | Basic dynamic SQL | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F831</td><td align="left">Full cursor update</td><td align="center">O</td></tr><tr><td align="left">B031</td><td align="left">Basic dynamic SQL</td><td align="center">O</td></tr></tbody></table>
 
 <a id="97e84baefba3257f"></a>
 ### 참조

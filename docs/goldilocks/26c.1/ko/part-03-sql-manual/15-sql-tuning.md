@@ -3,7 +3,7 @@
 # 15. SQL Tuning
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/b6e6786e3976e440)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 14. Cluster Objects](14-cluster-objects.md) · [전체 목차](../README.md) · [16. Built-in Data Type References →](16-built-in-data-type-references.md)
 
@@ -4523,7 +4523,7 @@ SELECT /*+ NO_QUERY_TRANSFORMATION */
 <<<  end print plan
 ```
 
-위 예제에서 simple view merging과 subquery unnsting을 적용할 수 있지만 NO_QUERY_TRANSFORMATION hint 때문에 두 가지 query transformaton 기법이 모두 적용되지 않은 것을 확인할 수 있다.
+위 예제에서 simple view merging과 subquery unnsting을 적용할 수 있지만 NO_QUERY_TRANSFORMATION hint 때문에 두 가지 query transformation 기법이 모두 적용되지 않은 것을 확인할 수 있다.
 
 <a id="c1a1388fcf0c1aaa"></a>
 #### &lt;unnest subquery hints&gt;

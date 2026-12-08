@@ -3,7 +3,7 @@
 # 10. Server Property
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/3ae338b18fe83e54)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 9. Database Information](9-database-information.md) · [Table of contents](../README.md) · [11. SQL Elements →](../part-03-sql-manual/11-sql-elements.md)
 
@@ -65,12 +65,12 @@ It is an alias for [CDISPATCHER_LOCKABLE_THREADS](#fdfb51d52a773c11).
 It is an alias for [CLUSTER_COMMIT_SLAVE_CSERVERS](#a9417dd71332949a).
 
 <a id="72d2344515d6a037"></a>
-### CLUSTER_SERVER_RESPONSE_ QUEUE_SIZE
+### CLUSTER_SERVER_RESPONSE_QUEUE_SIZE
 
 It is an alias for [CLUSTER_GSERVER_RESPONSE_QUEUE_SIZE](#4479a9182623b5ec).
 
 <a id="86311c00710ce5e3"></a>
-### CSERVER
+### CSERVERS
 
 It is an alias for [CLUSTER_LOCKABLE_CSERVERS](#9020e957dde68206).
 
@@ -97,7 +97,7 @@ It is an alias for [CLUSTER_LOCKLESS_CSERVERS](#3fe09fe1c9a0e8eb).
 <a id="41f664f7c9f0ea59"></a>
 ### MAXIMUM_JOURNAL_REPLAY_COUNT
 
-It is an alias for ONLINE_DDL_MAXIMUM_JOURNAL_REPLAY_COUNT.
+It is an alias for [ONLINE_DDL_MAXIMUM_JOURNAL_REPLAY_COUNT](#5d8871acc0f7c38f).
 
 <a id="6739454e6e90ac05"></a>
 ### MEMORY_MERGE_RUN_COUNT
@@ -112,17 +112,17 @@ It is an alias for [INDEX_SORT_RUN_SIZE](#b49e5c4915accfc6).
 <a id="d1f0ca9e9460368a"></a>
 ### ONLINE_JOURNAL_REPLAY_THRESHOLD
 
-This is an alias for [ONLINE_DDL_JOURNAL_REPLAY_THRESHOLD](#6d34d4485d097e76).
+It is an alias for [ONLINE_DDL_JOURNAL_REPLAY_THRESHOLD](#6d34d4485d097e76).
 
 <a id="2a27486980a4c5d5"></a>
 ### REBALANCE_BLOCK_READ_COUNT
 
-This is an alias for [ONLINE_DDL_BLOCK_READ_COUNT](#01c6d9aec58015c6).
+It is an alias for [ONLINE_DDL_BLOCK_READ_COUNT](#01c6d9aec58015c6).
 
 <a id="ff73df2a9aab0ece"></a>
 ### REBALANCE_SHARD_DIVISOR
 
-This is an alias for [ONLINE_DDL_SCAN_PARTITION](#10db0f046d22a3e2).
+It is an alias for [ONLINE_DDL_SCAN_PARTITION](#10db0f046d22a3e2).
 
 <a id="45361fa02b6376bd"></a>
 ### SYSTEM_LOGGER_DIR
@@ -205,7 +205,7 @@ This setting is valid only when ADMIN_SESSION_POOL_INIT_SIZE is greater than 0.
 <a id="903188be6d2ffba2"></a>
 ### Description
 
-It sets the idle time (in seconds) when an ager thread that deletes previous version data in an MVCC-based database has no jobs to process.
+It sets the idle time (in milliseconds) when an ager thread that deletes previous version data in an MVCC-based database has no jobs to process.
 
 <a id="f172c22d22687c8a"></a>
 ## AGING_PLAN_INTERVAL
@@ -751,31 +751,6 @@ It sets the number of LRU lists used to select a victim from the pages in use wh
 ### Description
 
 If no free buffer is currently available in the system, it searches the lru list for a reusable buffer to cache the disk tablespace page. BUFFER_LRU_SCAN_PERCENT specifies the percentage of buffer pages defined in [BUFFER_CACHE_SIZE](#42a6f9bb91593e38), which determines the number of pages to check in the lru list to find a reusable buffer.
-
-<a id="c2eacf16a5019755"></a>
-## BUFFER_MULTIPAGE_READ_COUNT
-
-<a id="5e24c9ed277bc7e5"></a>
-### Basic Information
-
-<a id="b0e8c655ed5bb503"></a>
-| Item | Description |
-| --- | --- |
-| Name | BUFFER_MULTIPAGE_READ_COUNT |
-| Summary | maximum number of pages read in one I/O operation during a full scan |
-| Data type | BIGINT |
-| Applicable phase | NO MOUNT or above |
-| Updatable | TRUE |
-| ALTER SESSION | TRUE |
-| ALTER SYSTEM | DEFERRED |
-| MIN | 1 |
-| MAX | 128 |
-| Default value | 32 |
-
-<a id="9289eb7274e0c665"></a>
-### Description
-
-It sets the maximum number of pages to be used for a single disk I/O operation when performing a full scan of the disk table.
 
 <a id="dd8c6dd0a411e1be"></a>
 ## BUFFER_PREFETCH_PAGE_COUNT
@@ -1605,7 +1580,7 @@ It is the out-queue size for the cluster dispatcher.
 | Applicable phase | NO MOUNT or above |
 | Updatable | TRUE |
 | ALTER SESSION | TRUE |
-| ALTER SYSTEM | TRUE |
+| ALTER SYSTEM | IMMEDIATE |
 | MIN | 0 |
 | MAX | 2 |
 | Default value | 0 |
@@ -3718,7 +3693,7 @@ It enables fetch failover.
 
 The table size threshold determines whether to cache tables created in the disk tablespace to the buffer cache during a full scan. The FULL_TABLE_SCAN_CACHING_THRESHOLD sets this threshold value. The default value is 20. In this case, only tables using a number of pages less than or equal to 2.0% of [BUFFER_CACHE_SIZE](#42a6f9bb91593e38) are cached. If this value is set to 1000 (100%), all tables will be cached in the buffer during a full scan.
 
-For example, if BUFFER_CACHE_SIZE is 8192 and FULL_TABLE_SCAN_CACHING_THRESHOLD is 509 (50.9%), then only tables using a number of pages less than or equal to 4169 (50.9% of 8192) will be cached in the buffer during a full scan.
+For example, if BUFFER_CACHE_SIZE is 67108864 (8192 pages) and FULL_TABLE_SCAN_CACHING_THRESHOLD is 509 (50.9%), then only tables using a number of pages less than or equal to 4169 (50.9% of 8192) will be cached in the buffer during a full scan.
 
 <a id="6080055e2e0683b7"></a>
 ## GLOBAL_CONNECTION_ALLOW_SESSION_DEPENDENCY
@@ -7306,8 +7281,8 @@ It sets the initial size of the memory to be used for the shared session.
 | ALTER SESSION | FALSE |
 | ALTER SYSTEM | IMMEDIATE |
 | MIN | 1 |
-| MAX | 22118400 (1 year) |
-| Default value | 22118400 (1 year) |
+| MAX | 31536000 (1 year) |
+| Default value | 31536000 (1 year) |
 
 <a id="70ab9c2a41077a39"></a>
 ### Description

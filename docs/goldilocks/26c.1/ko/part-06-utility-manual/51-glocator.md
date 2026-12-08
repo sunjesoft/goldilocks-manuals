@@ -3,7 +3,7 @@
 # 51. glocator
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/ad25c1271ccf5dff)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 50. gtrclogger](50-gtrclogger.md) · [전체 목차](../README.md) · [52. gagent →](52-gagent.md)
 
@@ -53,7 +53,7 @@ Options:
 -t  --stop         Stop glocator
 -f  --conf         Set configure file
 -u  --status       Get glocator status
--y  --sync         Synchronize with alternate glocator(BOTH, SOURCE)
+-y  --sync         Synchronize with alternate glocator
 -l  --silent       Suppress display message
 -r  --no-copyright Suppress display copy right and version
 -h  --help         Print help message
@@ -349,7 +349,7 @@ Server 프로퍼티 [CLUSTER_SPLIT_BRAIN_RESOLUTION_POLICY](../part-02-administr
 
 질의를 받은 glocator는 연결이 끊어진 두 노드의 viability를 판단하고 질의를 한 gagent에 결과를 전달한다.
 
-Viabilty 결과를 받은 노드는 종료되거나 failover를 진행한다.
+Viability 결과를 받은 노드는 종료되거나 failover를 진행한다.
 
 > Server의 cluster failover 처리 시간은 여러 프로퍼티와 상관 관계가 있다.   
 > Server 프로퍼티 [LOCATOR_QUERY_TIMEOUT](../part-02-administration-manual/10-server-property.md#286669eedd5ba8bb)은 server가 glocator에게 질의한 후에 응답을 기다리는 시간으로서 기본값은 20초로 설정되어 있다.  

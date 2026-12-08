@@ -3,7 +3,7 @@
 # 57. CYFILE
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/e9848afe20792281)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 56. LOGMIRROR](56-logmirror.md) · [Table of contents](../README.md) · [Appendix A. SQLSTATE →](../appendices/appendix-01-appendix-a-sqlstate.md)
 

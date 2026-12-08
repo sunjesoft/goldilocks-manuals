@@ -3,7 +3,7 @@
 # Appendix C. Wait Event
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/990e0f08bfb12bf2)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← Appendix B. Error Codes](appendix-02-appendix-b-error-codes.md) · [Table of contents](../README.md) · [Appendix D. Open Source License →](appendix-04-appendix-d-open-source-license.md)
 

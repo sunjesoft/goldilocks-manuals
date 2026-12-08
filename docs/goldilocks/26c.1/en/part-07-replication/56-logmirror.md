@@ -3,7 +3,7 @@
 # 56. LOGMIRROR
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/68ef4cdd96f98d3e)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 55. CYCLONE](55-cyclone.md) · [Table of contents](../README.md) · [57. CYFILE →](57-cyfile.md)
 
@@ -282,7 +282,7 @@ The operating contents during the execution can be viewed through a trace log.
 | Master | $GOLDILOCKS_DATA/trc/LogMirror_master.trc |
 | Slave | $GOLDILOCKS_DATA/trc/LogMirror_slave.trc |
 
-> For more information about the error messages and handlings stored in the trace log, refer to [Troubleshooting of LOGMIRROR](../part-02-administration-manual/8-goldilocks-database-replication.md#740ea77938d89ea6).
+> For more information about the error messages and handlings stored in the trace log, refer to [Troubleshooting for LOGMIRROR](../part-02-administration-manual/8-goldilocks-database-replication.md#740ea77938d89ea6).
 
 <a id="c110567ea4c4d5d4"></a>
 ### Operating LOGMIRROR

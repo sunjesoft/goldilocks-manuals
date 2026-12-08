@@ -3,7 +3,7 @@
 # 51. glocator
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/9d0108928f78c3cd)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 50. gtrclogger](50-gtrclogger.md) · [Table of contents](../README.md) · [52. gagent →](52-gagent.md)
 
@@ -53,6 +53,7 @@ Options:
 -t  --stop         Stop glocator
 -f  --conf         Set configure file
 -u  --status       Get glocator status
+-y  --sync         Synchronize with alternate glocator
 -l  --silent       Suppress display message
 -r  --no-copyright Suppress display copy right and version
 -h  --help         Print help message

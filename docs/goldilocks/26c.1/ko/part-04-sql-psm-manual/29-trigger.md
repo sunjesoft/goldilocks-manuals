@@ -3,7 +3,7 @@
 # 29. Trigger
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/0363dbb16b7f9218)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 28. External Routine](28-external-routine.md) · [전체 목차](../README.md) · [30. PSM Language Element References →](30-psm-language-element-references.md)
 

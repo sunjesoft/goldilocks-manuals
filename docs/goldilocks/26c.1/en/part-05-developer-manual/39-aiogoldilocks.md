@@ -3,7 +3,7 @@
 # 39. aiogoldilocks
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/a2e2b957d58a7960)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 38. PyDBC](38-pydbc.md) · [Table of contents](../README.md) · [40. SQLAlchemy →](40-sqlalchemy.md)
 

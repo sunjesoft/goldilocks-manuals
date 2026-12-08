@@ -3,7 +3,7 @@
 # 14. Cluster Objects
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/13619f348ff3cf9a)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 13. SQL Objects](13-sql-objects.md) · [Table of contents](../README.md) · [15. SQL Tuning →](15-sql-tuning.md)
 
@@ -30,7 +30,7 @@ For more information, refer to the following.
 The information related to a cluster system can be retrieved through the following views.
 
 <a id="35427f8c92c50967"></a>
-<table class="table column_count_3"><caption>Cluster system-related information</caption><thead><tr><th class="to_center"><div>Schema</div></th><th class="to_center"><div>View</div></th><th class="to_center"><div>Description</div></th></tr></thead><tbody><tr><td class="to_middle" rowspan="2"><div>DICTIONARY_SCHEMA</div></td><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#8bfd728b676c8521">DBA_CLUSTER</a></div></td><td class="to_middle"><div>Information about the objects of cluster groups and cluster members that configure the cluster</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#a3e343d6c856d823">DBA_CLUSTER_COMMENTS</a></div></td><td class="to_middle"><div>Comment information about the cluster group and cluster member</div></td></tr><tr><td class="to_middle"><div>PERFORMANCE_VIEW_SCHEMA</div></td><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#590f00b1b318a709">V$CLUSTER_MEMBER</a></div></td><td class="to_middle"><div>Status information of cluster members</div></td></tr></tbody></table>
+<table><caption>Cluster system-related information</caption><thead><tr><th align="center">Schema</th><th align="center">View</th><th align="center">Description</th></tr></thead><tbody><tr><td rowspan="2" valign="middle">DICTIONARY_SCHEMA</td><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#8bfd728b676c8521">DBA_CLUSTER</a></td><td valign="middle">Information about the objects of cluster groups and cluster members that configure the cluster</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#a3e343d6c856d823">DBA_CLUSTER_COMMENTS</a></td><td valign="middle">Comment information about the cluster group and cluster member</td></tr><tr><td valign="middle">PERFORMANCE_VIEW_SCHEMA</td><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#590f00b1b318a709">V$CLUSTER_MEMBER</a></td><td valign="middle">Status information of cluster members</td></tr></tbody></table>
 
 <a id="edad874d7542f9a2"></a>
 ### Concept of Cluster System
@@ -247,9 +247,7 @@ The information related to a cluster location can be retrieved through the follo
 **Cluster location related information**
 
 <a id="b42a7e6c40b293e0"></a>
-| Schema | View | Description |
-| --- | --- | --- |
-| PERFORMANCE_VIEW_SCHEMA | [V$CLUSTER_LOCATION](../part-02-administration-manual/9-database-information.md#74129679c71a7cac) | Information about the cluster location |
+<table><thead><tr><th align="center">Schema</th><th align="center">View</th><th align="center">Description</th></tr></thead><tbody><tr><td>PERFORMANCE_VIEW_SCHEMA</td><td><a href="../part-02-administration-manual/9-database-information.md#74129679c71a7cac">V$CLUSTER_LOCATION</a></td><td>Information about the cluster location</td></tr></tbody></table>
 
 <a id="548e211494e9026f"></a>
 ### Concept of Cluster Location
@@ -277,7 +275,7 @@ For more information about the definition and rebalancing of the shard, refer to
 The information related to a shard in a cluster table can be retrieved through the following views.
 
 <a id="a3571175da8710f4"></a>
-<table class="table column_count_3"><caption>Information related to cluster tables and shards </caption><thead><tr><th class="to_center"><div>Schema</div></th><th class="to_center"><div>View</div></th><th class="to_center"><div>Description</div></th></tr></thead><tbody><tr><td class="to_middle" rowspan="8"><div>DICTIONARY_SCHEMA</div></td><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#500953545d9fde8a">ALL_CLUSTER_TABLES</a></div></td><td class="to_middle"><div>Information about user-accessible cluster tables</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#0cec182b66c82ed6">ALL_SHARD_KEY_COLUMNS</a></div></td><td class="to_middle"><div>Shard key column information for user-accessible cluster tables</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#ac922cb9e3e62d66">ALL_TAB_PLACE</a></div></td><td class="to_middle"><div>Placement information for user-accessible cluster tables</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#5af69ccaf188794c">ALL_TAB_SHARDS</a></div></td><td class="to_middle"><div>Shard information for user-accessible cluster tables</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#fcb8bef343241bbf">USER_CLUSTER_TABLES</a></div></td><td class="to_middle"><div>Information about user-owned cluster tables</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#11327ef029b936a4">USER_SHARD_KEY_COLUMNS</a></div></td><td class="to_middle"><div>Shard key column information for user-owned cluster tables</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#9b1733274c756204">USER_TAB_PLACE</a></div></td><td class="to_middle"><div>Placement information for user-owned cluster tables</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#a46e9151dffac2e0">USER_TAB_SHARDS</a></div></td><td class="to_middle"><div>Shard information for user-owned cluster tables</div></td></tr></tbody></table>
+<table><caption>Information related to cluster tables and shards</caption><thead><tr><th align="center">Schema</th><th align="center">View</th><th align="center">Description</th></tr></thead><tbody><tr><td rowspan="8" valign="middle">DICTIONARY_SCHEMA</td><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#500953545d9fde8a">ALL_CLUSTER_TABLES</a></td><td valign="middle">Information about user-accessible cluster tables</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#0cec182b66c82ed6">ALL_SHARD_KEY_COLUMNS</a></td><td valign="middle">Shard key column information for user-accessible cluster tables</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#ac922cb9e3e62d66">ALL_TAB_PLACE</a></td><td valign="middle">Placement information for user-accessible cluster tables</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#5af69ccaf188794c">ALL_TAB_SHARDS</a></td><td valign="middle">Shard information for user-accessible cluster tables</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#fcb8bef343241bbf">USER_CLUSTER_TABLES</a></td><td valign="middle">Information about user-owned cluster tables</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#11327ef029b936a4">USER_SHARD_KEY_COLUMNS</a></td><td valign="middle">Shard key column information for user-owned cluster tables</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#9b1733274c756204">USER_TAB_PLACE</a></td><td valign="middle">Placement information for user-owned cluster tables</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#a46e9151dffac2e0">USER_TAB_SHARDS</a></td><td valign="middle">Shard information for user-owned cluster tables</td></tr></tbody></table>
 
 <a id="7df326e466b0767a"></a>
 ### Cluster Table Type
@@ -607,6 +605,132 @@ SELECT COUNT(*)
    AND t1.c1 = 1;
 ```
 
+<a id="0748900aaa2ae85d"></a>
+## Cluster Table Placement and Sharding Selection
+
+<a id="cf76078fd2caf79e"></a>
+### Criteria for Selecting CLONE or SHARD
+
+Select the table placement strategy based on the frequency of data changes, data volume and growth rate, and query and join patterns.  
+Use the decision tree below to determine the appropriate strategy between CLONE (full replication) and SHARD (partitioning based on a sharding key).
+
+Table Placement Strategy Selection
+
+├─ 1. Is data partitioning required due to frequent data modifications, large data volume, or high data growth?  
+│  ├─ Yes → Go to Step 4  
+│  └─ No  → Go to Step 2  
+│  
+├─ 2. Is the data commonly queried across multiple groups or frequently joined with other tables?  
+│  ├─ Yes → CLONE is recommended  
+│  └─ No  → Go to Step 3  
+│  
+├─ 3. Would partitioning the data based on a specific key provide a significant benefit to query or write performance?  
+│  ├─ Yes → Go to Step 4  
+│  └─ No  → CLONE is recommended  
+│  
+├─ 4. Can all columns of the sharding key be included in every unique key  while preserving business-required uniqueness?  
+│  ├─ Yes → Go to Step 5  
+│  └─ No  → Reconsider the table design  
+│  
+└─ 5. Can the system accommodate data/request skew and the query and join overhead across groups?  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─ Yes → SHARD is recommended  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ No  → Reconsider the table design
+
+Apply the following criteria when evaluating each item in the decision tree:
+
+- Data modifications refer to INSERT, UPDATE, and DELETE operations.
+- Unique keys refer to primary keys (PKs), UNIQUE constraints, and UNIQUE indexes.
+- When defining unique keys, all columns of the sharding key must be included in every unique key while preserving business-required uniqueness.
+- Where possible, a single-column sharding key is preferable to a composite sharding key.
+- If the design needs to be reconsidered, adjust the sharding key, constraints, or data placement strategy as appropriate.
+- If the cost of replicating the entire dataset is acceptable, CLONE may also be considered.
+
+<a id="3e6689e7582450cb"></a>
+### Criteria for Selecting HASH, RANGE, or LIST
+
+Select the appropriate sharding policy based on data placement relative to joined targets, the criteria for data partitioning, and load balancing requirements.  
+Use the decision tree below to identify suitable candidates among LIST, RANGE, and HASH, and then evaluate the actual data distribution and query and join costs.
+
+Sharding Policy Selection
+
+├─ 1. Should data placement be aligned with an existing SHARD table  that is frequently joined?  
+│  ├─ Yes → Select the same policy as the joined target as a candidate → Go to Step 5  
+│  └─ No  → Go to Step 2  
+│  
+├─ 2. Does the data need to be partitioned by grouping specific values of a single column?  
+│  ├─ Yes → Select LIST as a candidate → Go to Step 5  
+│  └─ No  → Go to Step 3  
+│  
+├─ 3.  Does the data need to be partitioned by ranges, such as dates or numbers, or optimized for range queries?  
+│  ├─ Yes → Select RANGE as a candidate → Go to Step 5  
+│  └─ No  → Go to Step 4  
+│  
+├─ 4. Is distributing data and modification load more important than partitioning by specific values or ranges?  
+│  ├─ Yes → Select HASH as a candidate → Go to Step 5  
+│  └─ No  → Analyze the access patterns of the primary SQL queries and select a candidate → Go to Step 5  
+│  
+└─ 5. Can the system accommodate data/request skew and the query and join overhead across groups?         
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─ Yes → Adopt the selected policy  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ No  → Reconsider the design
+
+When aligning data placement with a join target, review not only the partitioning policy but also the sharding key, number of shards, and data placement strategy.  
+Examples of data partitioning by policy and the items to review when reconsidering the design are as follows.
+
+**Examples of data partitioning by policy and design review criteria**
+
+<a id="71d8ed8fa018f090"></a>
+| Policy | Partitioning example | Items to review when reconsidering the design |
+| --- | --- | --- |
+| LIST | Partition by region, country, or business unit code | Check whether the load is concentrated on specific values or groups of values, and adjust the value groups, data placement, or sharding key. |
+| RANGE | Partition by monthly transaction-date ranges or customer ID ranges | Check whether writes are concentrated on the latest dates or specific ranges, and adjust the range boundaries, data placement, or sharding key. |
+| HASH | Partition based on the hash values of customer IDs or order IDs | Check whether requests are concentrated on specific key values, and adjust the sharding key, number of shards, or data placement. |
+
+After adjusting the design, return to Step 5 and reevaluate data skew and query and join costs.
+
+<a id="42f5b7b6e4541280"></a>
+### Criteria for Selecting HASH SHARDING KEY
+
+Select candidates for the HASH SHARDING KEY primarily from columns used in the filter conditions of primary SQL queries and in joins.  
+After selecting candidates, evaluate uniqueness requirements, data load distribution, and the frequency of key value changes. Finally, determine the HASH SHARDING KEY by validating response time, throughput, and inter-group data movement using representative SQL queries and peak-load conditions.
+
+HASH SHARDING KEY Selection
+
+├─ 1. Is there a column frequently used in equality conditions (column = value)  in primary SELECT, UPDATE, or DELETE queries?  
+│  ├─  Yes → Select the column as a candidate → Go to Step 3  
+│  └─  No  → Go to Step 2  
+│  
+├─ 2. Is there a business key that can be shared with a frequently joined SHARD table?  
+│  ├─Yes → Select the common join key as a candidate → Go to Step 3  
+│  └─No  → Select an identifier with infrequent changes and sufficient cardinality  as a candidate → Go to Step 3  
+│  
+├─ 3.  Can all columns of the candidate key be included in every unique key  while preserving business-required uniqueness?  
+│  ├─ Yes → Go to Step 4  
+│  └─ No  → Select another candidate or reconsider the constraint design  
+│  
+├─ 4. After HASH partitioning, are data volume per group and peak request volume within the acceptable skew range?  
+│  ├─ Yes → Keep the current candidate → Go to Step 6  
+│  └─ No  → Go to Step 5  
+│  
+└─ 5. Can adding columns reduce skew while keeping the resulting query and join costs  within an acceptable range?  
+│   ├─ Yes → Switch to a composite HASH key candidate → Revalidate from Step 3  
+│   └─ No  → Reconsider other key candidates or the business/data model  
+│  
+└─ 6. Does the key value rarely change after creation?  
+│   ├─ Yes → Go to Step 7  
+│   └─ No  → Prioritize other candidates that change less frequently;  if no alternative exists, validate the cost of key changes → Go to Step 7  
+│  
+└─ 7. Are response time, throughput, and inter-group data movement  within the acceptable range using representative SQL queries under peak load?  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─ Yes → Adopt the HASH sharding key  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ No  → Recompare the key for WHERE conditions with the key for JOINs and revalidate
+
+When selecting candidate keys, consider both the access conditions of primary SQL queries and join patterns.
+
+- Customer ID and order ID can be considered as common join keys, while an individual transaction ID can be considered as a separate identifier.
+- A composite HASH key (customer_id, order_id) may cause additional load when not all columns are included in the access conditions of primary SQL queries. Therefore, consider whether it can be replaced with a single-column HASH key.
+- When selecting a separate identifier, focus on the query cost across groups.
+- Unique keys refer to primary keys (PKs), UNIQUE constraints, and UNIQUE indexes.
+- Every unique key must be able to include all columns of the candidate key while preserving existing business-required uniqueness.
+
 <a id="3e9bcc83795a29d0"></a>
 ## Global Secondary Index
 
@@ -622,7 +746,7 @@ For more information about creating, dropping, and altering a global secondary i
 The information related to a global secondary index can be retrieved through the following views.
 
 <a id="43885cce9f0506ce"></a>
-<table class="table column_count_3"><caption>Global secondary index-related information</caption><thead><tr><th class="to_center"><div>Schema</div></th><th class="to_center"><div>View</div></th><th class="to_center"><div>Description</div></th></tr></thead><tbody><tr><td class="to_middle" rowspan="6"><div>DICTIONARY_SCHEMA</div></td><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#500953545d9fde8a">ALL_CLUSTER_TABLES</a></div></td><td class="to_middle"><div>Existence of a global secondary index in user-accessible tables</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#858d09784cb63bb9">ALL_GLOBAL_SECONDARY_INDEXES</a></div></td><td class="to_middle"><div>Object information of user-accessible global secondary indexes</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#13de2c2a17fccf2d">ALL_GSI_PLACE</a></div></td><td class="to_middle"><div>Placement information of user-accessible global secondary indexes</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#fcb8bef343241bbf">USER_CLUSTER_TABLES</a></div></td><td class="to_middle"><div>Existence of a global secondary index in user-owned tables</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#6dc0b5a99b5d8215">USER_GLOBAL_SECONDARY_INDEXES</a></div></td><td class="to_middle"><div>Object information of user-owned global secondary indexes</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#e932d696e25dbf7b">USER_GSI_PLACE</a></div></td><td class="to_middle"><div>Placement information of user-owned global secondary indexes</div></td></tr></tbody></table>
+<table><caption>Global secondary index-related information</caption><thead><tr><th align="center">Schema</th><th align="center">View</th><th align="center">Description</th></tr></thead><tbody><tr><td rowspan="6" valign="middle">DICTIONARY_SCHEMA</td><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#500953545d9fde8a">ALL_CLUSTER_TABLES</a></td><td valign="middle">Existence of a global secondary index in user-accessible tables</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#858d09784cb63bb9">ALL_GLOBAL_SECONDARY_INDEXES</a></td><td valign="middle">Object information of user-accessible global secondary indexes</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#13de2c2a17fccf2d">ALL_GSI_PLACE</a></td><td valign="middle">Placement information of user-accessible global secondary indexes</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#fcb8bef343241bbf">USER_CLUSTER_TABLES</a></td><td valign="middle">Existence of a global secondary index in user-owned tables</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#6dc0b5a99b5d8215">USER_GLOBAL_SECONDARY_INDEXES</a></td><td valign="middle">Object information of user-owned global secondary indexes</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#e932d696e25dbf7b">USER_GSI_PLACE</a></td><td valign="middle">Placement information of user-owned global secondary indexes</td></tr></tbody></table>
 
 <a id="0d44585f70cbf901"></a>
 ### Concept of Global Secondary Index

@@ -3,7 +3,7 @@
 # 14. Cluster Objects
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/3122653a5e6a330f)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 13. SQL Objects](13-sql-objects.md) · [전체 목차](../README.md) · [15. SQL Tuning →](15-sql-tuning.md)
 
@@ -30,7 +30,7 @@
 Cluster system과 관련된 정보는 다음과 같은 view를 통해 조회할 수 있다.
 
 <a id="c757115b8fdd2629"></a>
-<table class="table column_count_3"><caption>Cluster system 관련 정보</caption><thead><tr><th class="to_center"><div>스키마</div></th><th class="to_center"><div>View 이름</div></th><th class="to_center"><div>설명</div></th></tr></thead><tbody><tr><td class="to_middle" rowspan="2"><div>DICTIONARY_SCHEMA</div></td><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#34859817c75d1b71">DBA_CLUSTER</a></div></td><td class="to_middle"><div>Cluster를 구성하는 cluster group, cluster member의 객체 정보</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#d9c49ab318fc6008">DBA_CLUSTER_COMMENTS</a></div></td><td class="to_middle"><div>Cluster group과 cluster member의 주석 정보</div></td></tr><tr><td class="to_middle"><div>PERFORMANCE_VIEW_SCHEMA</div></td><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#955698ee0a3944ce">V$CLUSTER_MEMBER</a></div></td><td class="to_middle"><div>Cluster member의 상태 정보</div></td></tr></tbody></table>
+<table><caption>Cluster system 관련 정보</caption><thead><tr><th align="center">스키마</th><th align="center">View 이름</th><th align="center">설명</th></tr></thead><tbody><tr><td rowspan="2" valign="middle">DICTIONARY_SCHEMA</td><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#34859817c75d1b71">DBA_CLUSTER</a></td><td valign="middle">Cluster를 구성하는 cluster group, cluster member의 객체 정보</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#d9c49ab318fc6008">DBA_CLUSTER_COMMENTS</a></td><td valign="middle">Cluster group과 cluster member의 주석 정보</td></tr><tr><td valign="middle">PERFORMANCE_VIEW_SCHEMA</td><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#955698ee0a3944ce">V$CLUSTER_MEMBER</a></td><td valign="middle">Cluster member의 상태 정보</td></tr></tbody></table>
 
 <a id="bd3de520ecdc7d9e"></a>
 ### Cluster System 개념
@@ -139,7 +139,7 @@ Database altered.
 ```
 
 <a id="d7bac7aaac54e37f"></a>
-## Cluster Group
+## Cluster Group 
 
 <a id="9cc7df4c404f88da"></a>
 ### Cluster Group 관련 구문
@@ -249,9 +249,7 @@ Cluster location과 관련된 정보는 다음과 같은 view를 통해 조회�
 **Cluster location 관련 정보**
 
 <a id="d506bf3fb840c5ba"></a>
-| 스키마 | View 이름 | 설명 |
-| --- | --- | --- |
-| PERFORMANCE_VIEW_SCHEMA | [V$CLUSTER_LOCATION](../part-02-administration-manual/9-database-information.md#4229d8c893b08fad) | Cluster location 정보 |
+<table><thead><tr><th align="center">스키마</th><th align="center">View 이름</th><th align="center">설명</th></tr></thead><tbody><tr><td>PERFORMANCE_VIEW_SCHEMA</td><td><a href="../part-02-administration-manual/9-database-information.md#4229d8c893b08fad">V$CLUSTER_LOCATION</a></td><td>Cluster location 정보</td></tr></tbody></table>
 
 <a id="af14f33d5cc39715"></a>
 ### Cluster Location 개념
@@ -279,7 +277,7 @@ Shard 정의와 재배치를 위한 구문은 다음과 같다.
 Cluster table의 shard 관련 정보는 다음과 같은 view를 통해 조회할 수 있다.
 
 <a id="7ed2da8ff874b367"></a>
-<table class="table column_count_3"><caption>Cluster table과 shard 관련 정보</caption><thead><tr><th class="to_center"><div>스키마</div></th><th class="to_center"><div>View 이름</div></th><th class="to_center"><div>설명</div></th></tr></thead><tbody><tr><td class="to_middle" rowspan="8"><div>DICTIONARY_SCHEMA</div></td><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#9a65c1aae94a7159">ALL_CLUSTER_TABLES</a></div></td><td class="to_middle"><div>사용자가 접근 가능한 cluster table 정보</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#ba23c7745a176b8a">ALL_SHARD_KEY_COLUMNS</a></div></td><td class="to_middle"><div>사용자가 접근 가능한 cluster table의 shard key column 정보</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#08c1ae3b580b99da">ALL_TAB_PLACE</a></div></td><td class="to_middle"><div>사용자가 접근 가능한 cluster table의 배치 정보</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#df0ae14c10ea3b7a">ALL_TAB_SHARDS</a></div></td><td class="to_middle"><div>사용자가 접근 가능한 cluster table의 shard 정보</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#d1b5fa7839ebaa04">USER_CLUSTER_TABLES</a></div></td><td class="to_middle"><div>사용자가 소유한 cluster table 정보</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#e8e0d8570ab61ce8">USER_SHARD_KEY_COLUMNS</a></div></td><td class="to_middle"><div>사용자가 소유한 cluster table의 shard key column 정보</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#b67aa92422af69df">USER_TAB_PLACE</a></div></td><td class="to_middle"><div>사용자가 소유한 cluster table의 배치 정보</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#a63f133713822434">USER_TAB_SHARDS</a></div></td><td class="to_middle"><div>사용자가 소유한 cluster table의 shard 정보</div></td></tr></tbody></table>
+<table><caption>Cluster table과 shard 관련 정보</caption><thead><tr><th align="center">스키마</th><th align="center">View 이름</th><th align="center">설명</th></tr></thead><tbody><tr><td rowspan="8" valign="middle">DICTIONARY_SCHEMA</td><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#9a65c1aae94a7159">ALL_CLUSTER_TABLES</a></td><td valign="middle">사용자가 접근 가능한 cluster table 정보</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#ba23c7745a176b8a">ALL_SHARD_KEY_COLUMNS</a></td><td valign="middle">사용자가 접근 가능한 cluster table의 shard key column 정보</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#08c1ae3b580b99da">ALL_TAB_PLACE</a></td><td valign="middle">사용자가 접근 가능한 cluster table의 배치 정보</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#df0ae14c10ea3b7a">ALL_TAB_SHARDS</a></td><td valign="middle">사용자가 접근 가능한 cluster table의 shard 정보</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#d1b5fa7839ebaa04">USER_CLUSTER_TABLES</a></td><td valign="middle">사용자가 소유한 cluster table 정보</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#e8e0d8570ab61ce8">USER_SHARD_KEY_COLUMNS</a></td><td valign="middle">사용자가 소유한 cluster table의 shard key column 정보</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#b67aa92422af69df">USER_TAB_PLACE</a></td><td valign="middle">사용자가 소유한 cluster table의 배치 정보</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#a63f133713822434">USER_TAB_SHARDS</a></td><td valign="middle">사용자가 소유한 cluster table의 shard 정보</td></tr></tbody></table>
 
 <a id="97a0da0ad9be5142"></a>
 ### Cluster Table 유형
@@ -609,6 +607,133 @@ SELECT COUNT(*)
    AND t1.c1 = 1;
 ```
 
+<a id="88fc4ee6d0c78fc9"></a>
+## Cluster Table 배치 및 샤딩 선택
+
+<a id="b5044e8030397282"></a>
+### CLONE과 SHARD 선택 기준
+
+테이블 배치 방식은 데이터 변경 빈도, 데이터 규모와 증가량, 조회 및 조인 패턴​을 기준으로 선택한다.  
+아래 의사결정 트리에 따라 CLONE (전체 복제)​과 SHARD (샤딩 키 기준 분할) 중 적합한 방식을 검토한다.
+
+테이블 배치 방식 선택
+
+├─ 1. 데이터 변경이 잦거나, 용량·증가량 때문에 분할이 필요한가?   
+│  ├─ 예 → 4번으로  
+│  └─ 아니오 → 2번으로  
+│  
+├─ 2. 여러 그룹에서 공통으로 조회하거나 다른 테이블과 자주 조인하는가?  
+│  ├─ 예 → CLONE 권장  
+│  └─ 아니오 → 3번으로  
+│  
+├─ 3. 특정 키를 기준으로 데이터를 분할하면 조회·쓰기 성능에 뚜렷한 이점이 있는가?  
+│  ├─ 예 → 4번으로  
+│  └─ 아니오 → CLONE 권장  
+│  
+├─ 4. 업무상 유일성을 유지하면서 모든 유일 키에 샤딩 키의 모든 column을 포함할 수 있는가?  
+│  ├─ 예 → 5번으로  
+│  └─ 아니오 → 설계 재검토  
+│  
+└─ 5. 데이터 및 요청의 편중과 그룹 간 조회·조인 비용을  감당할 수 있는가?  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─ 예 → SHARD 권장  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ 아니오 → 설계 재검토
+
+의사결정 트리의 각 항목을 판단할 때는 다음 기준을 적용한다.
+
+- 데이터 변경은 INSERT, UPDATE, DELETE를 의미한다.
+- 유일 키는 기본 키(PK), UNIQUE 제약 조건, UNIQUE INDEX를 의미한다.
+- 유일 키 구성 시 각 유일 키에 샤딩 키의 모든 column을 포함할 수 있어야 하며, 기존에 정의된 업무상 유일성 조건도 유지해야 한다.
+- 샤딩 키는 가능한 경우 복합 키보다 단일 키로 구성하는 것이 유리하다.
+- 설계 재검토가 필요할 경우, 샤딩 키, 제약 조건, 데이터 배치 방식을 조정한다.
+- 전체 데이터를 복제하는 비용을 감당할 수 있다면 CLONE도 검토할 수 있다.
+
+<a id="16dfcd82ed7ea1af"></a>
+### HASH, RANGE, LIST 선택 기준
+
+샤딩 정책은 조인 대상과의 데이터 배치, 데이터 분할 기준, 부하 분산 요구​를 기준으로 선택한다.  
+아래 의사결정 트리에 따라 LIST, RANGE, HASH 중 적합한 정책 후보를 선정한 후, 실제 데이터 부하와 조회·조인 비용을 확인한다.
+
+Sharding 정책 선택
+
+├─ 1. 자주 조인하는 기존 SHARD 테이블과 배치를 맞추는 것이 우선인가?  
+│  ├─ 예 → 조인 대상과 동일한 정책을 후보로 선정 → 5번으로  
+│  └─ 아니오 → 2번으로  
+│  
+├─ 2. 단일 column의 특정 값들을 묶어 데이터를 나누어야 하는가?  
+│  ├─ 예 → LIST 후보로 선정 → 5번으로  
+│  └─ 아니오 → 3번으로  
+│  
+├─ 3.  날짜·번호 등의 범위로 데이터를 나누거나 범위 조회를 최적화해야 하는가?  
+│  ├─ 예 → RANGE 후보로 선정 → 5번으로  
+│  └─ 아니오 → 4번으로  
+│  
+├─ 4. 특정 값이나 범위에 따른 구분보다 데이터와 변경 부하의 분산이 우선인가?  
+│  ├─ 예 → HASH 후보로 선정 → 5번으로  
+│  └─ 아니오 → 주요 SQL의 접근 패턴을 분석하여 후보 선정 → 5번으로  
+│  
+└─ 5. 데이터·요청의 편중과 그룹 간 조회·조인 비용을 감당할 수 있는가?  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─ 예 → 해당 정책 채택  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ 아니오 → 설계 재검토
+
+조인 대상과 데이터 배치를 맞출 때는 분할 정책뿐 아니라 샤딩 키, 샤드 수, 배치 방식​을 함께 확인해야 한다.  
+정책별 분할 예와 설계 재검토 항목에 대한 설명은 다음과 같다.
+
+**정책별 분할 예와 설계 재검토 항목**
+
+<a id="074f41c0912c293b"></a>
+| 정책 | 분할 예 | 설계 재검토 시 확인할 사항 |
+| --- | --- | --- |
+| LIST | 지역·국가·사업부 코드별 분할 | 특정 값이나 값 묶음에 부하가 집중되는지 확인하고, 값 묶음·배치·샤딩 키 조정 |
+| RANGE | 거래일의 월별 구간, 고객 번호 구간별 분할 | 최신 날짜나 특정 구간에 쓰기가 집중되는지 확인하고, 범위 경계·배치·샤딩 키 조정 |
+| HASH | 고객 ID, 주문 ID의 해시값으로 분할 | 특정 키 값에 요청이 집중되는지 확인하고, 샤딩 키·샤드 수·배치 조정 |
+
+설계를 조정한 후에는 5번으로 돌아가서 데이터 편중과 조회·조인 비용을 다시 확인한다.
+
+<a id="00e9a666a9901d41"></a>
+### HASH SHARDING KEY 선택 기준
+
+HASH SHARDING KEY는 주요 SQL의 조회 조건과 조인에 사용하는 column을 중심으로 후보를 선정한다.  
+후보를 선정한 후에는 유일성 조건, 데이터 부하 분산, 키 값의 변경 빈도​를 확인한다. 최종적으로 대표 SQL과 피크 부하에서 응답시간, 처리량, 그룹 간 데이터 이동량을 검증하여 HASH SHARDING KEY를 결정한다.
+
+HASH SHARDING KEY 선택
+
+├─ 1. 주요 SELECT·UPDATE·DELETE에서 동등 조건 (column = 값)으로  
+│         자주 사용하는 column이 있는가?  
+│  ├─  예 → 해당 column을 후보로 선정 → 3번으로  
+│  └─ 아니오 → 2번으로  
+│  
+├─ 2. 자주 조인하는 SHARD 테이블과 공통으로 사용할 업무 키가 있는가?  
+│  ├─예 → 공통 조인 키를 후보로 선정 → 3번으로  
+│  └─아니오 →  변경이 적고 값의 종류가 충분한 식별자를 후보로 선정 → 3번으로  
+│  
+├─ 3.  업무상 유일성을 유지하면서 모든 유일 키에 후보 키의 모든 column을 포함할 수 있는가?  
+│  ├─ 예 → 4번으로  
+│  └─ 아니오 → 다른 후보를 선택하거나 제약 조건 설계를 재검토  
+│  
+├─ 4. HASH 분할 후 그룹별 데이터량과 피크 요청량의 편중이 허용된 범위 이내인가?  
+│  ├─ 예 → 현재 후보 유지 → 6번으로  
+│  └─ 아니오 → 5번으로  
+│  
+└─ 5. Column을 추가하면 편중을 줄일 수 있고, 그에 따른 조회·조인 비용도 감당할 수 있는가?  
+│   ├─ 예 → 복합 HASH 키 후보로 변경 → 3번부터 재검증  
+│   └─ 아니오 → 다른 키 후보 또는 업무·데이터 모델 재검토  
+│  
+└─ 6. 키 값이 생성 이후 거의 변경되지 않는가?  
+│   ├─ 예 → 7번으로  
+│   └─ 아니오 → 변경이 적은 다른 후보를 우선 검토하고 대안이 없으면 키 변경 비용 검증 후 7번으로  
+│  
+└─ 7. 대표 SQL과 피크 부하에서 응답시간·처리량·그룹 간 데이터 이동량이 허용 범위인가?  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─ 예 → 해당 HASH 샤딩 키 채택  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ 아니오 → WHERE 조건용 키와 JOIN용 키를 다시 비교하고 재검증
+
+후보 키를 선정할 때는 주요 SQL의 조회 조건과 조인 패턴을 함께 확인한다.
+
+- 공통 조인 키로는 고객 ID, 주문 ID를, 별도 식별자로는 개별 거래 ID를 검토할 수 있다.
+- 복합 HASH 키 (customer_id, order_id) 로 구성하는 방식은 주요 SQL의 조회 조건에 모든 column이 포함되지 않는 경우 부하를 유발할 수 있으므로, 단일 HASH 키로 변경할 수 있는지 검토한다.
+- 별도 식별자를 선택하는 경우에는 그룹 간 조회 비용을 중점적으로 확인한다.
+- 유일 키는 PK, UNIQUE 제약 조건, UNIQUE INDEX​를 의미한다.
+- 각 유일 키에는 후보 키의 모든 column을 포함할 수 있어야 하며, 기존의 업무상 유일성 조건도 유지해야 한다.
+
 <a id="296a6643d4240187"></a>
 ## Global Secondary Index
 
@@ -624,7 +749,7 @@ Global secondary index를 생성, 제거, 변경하기 위한 구문은 다음�
 Global secondary index 와 관련된 정보는 다음과 같은 view를 통해 조회할 수 있다.
 
 <a id="857b59907a60ad91"></a>
-<table class="table column_count_3"><caption>Global secondary index 관련 정보</caption><thead><tr><th class="to_center"><div>스키마</div></th><th class="to_center"><div>View 이름</div></th><th class="to_center"><div>설명</div></th></tr></thead><tbody><tr><td class="to_middle" rowspan="6"><div>DICTIONARY_SCHEMA</div></td><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#9a65c1aae94a7159">ALL_CLUSTER_TABLES</a></div></td><td class="to_middle"><div>사용자가 접근 가능한 테이블의 global secondary index 존재 여부</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#06dd4dd336b21820">ALL_GLOBAL_SECONDARY_INDEXES</a></div></td><td class="to_middle"><div>사용자가 접근 가능한 global secondary index 객체 정보</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#570217f7cd3f740d">ALL_GSI_PLACE</a></div></td><td class="to_middle"><div>사용자가 접근 가능한 global secondary index의 배치 정보</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#d1b5fa7839ebaa04">USER_CLUSTER_TABLES</a></div></td><td class="to_middle"><div>사용자가 소유한 테이블의 global secondary index 존재 여부</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#0b82bd1aa969c893">USER_GLOBAL_SECONDARY_INDEXES</a></div></td><td class="to_middle"><div>사용자가 소유한 global secondary index 객체 정보</div></td></tr><tr><td class="to_middle"><div><a class="reference" href="../part-02-administration-manual/9-database-information.md#5593d434701072ba">USER_GSI_PLACE</a></div></td><td class="to_middle"><div>사용자가 소유한 global secondary index의 배치 정보</div></td></tr></tbody></table>
+<table><caption>Global secondary index 관련 정보</caption><thead><tr><th align="center">스키마</th><th align="center">View 이름</th><th align="center">설명</th></tr></thead><tbody><tr><td rowspan="6" valign="middle">DICTIONARY_SCHEMA</td><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#9a65c1aae94a7159">ALL_CLUSTER_TABLES</a></td><td valign="middle">사용자가 접근 가능한 테이블의 global secondary index 존재 여부</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#06dd4dd336b21820">ALL_GLOBAL_SECONDARY_INDEXES</a></td><td valign="middle">사용자가 접근 가능한 global secondary index 객체 정보</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#570217f7cd3f740d">ALL_GSI_PLACE</a></td><td valign="middle">사용자가 접근 가능한 global secondary index의 배치 정보</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#d1b5fa7839ebaa04">USER_CLUSTER_TABLES</a></td><td valign="middle">사용자가 소유한 테이블의 global secondary index 존재 여부</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#0b82bd1aa969c893">USER_GLOBAL_SECONDARY_INDEXES</a></td><td valign="middle">사용자가 소유한 global secondary index 객체 정보</td></tr><tr><td valign="middle"><a href="../part-02-administration-manual/9-database-information.md#5593d434701072ba">USER_GSI_PLACE</a></td><td valign="middle">사용자가 소유한 global secondary index의 배치 정보</td></tr></tbody></table>
 
 <a id="6249856a3f19864f"></a>
 ### Global Secondary Index 개념

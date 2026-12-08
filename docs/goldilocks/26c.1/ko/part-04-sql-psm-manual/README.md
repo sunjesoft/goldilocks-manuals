@@ -2,7 +2,7 @@
 
 # 파트 IV. SQL/PSM Manual
 
-> 원본 태그: `26c.1_0_tag`
+> 원본 태그: `26c.1_1_tag`
 
 [전체 목차](../README.md)
 

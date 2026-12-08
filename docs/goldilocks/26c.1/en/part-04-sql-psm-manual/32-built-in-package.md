@@ -3,7 +3,7 @@
 # 32. Built-in Package
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/ce28a4e2e4ab76a6)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 31. PSM SQL References](31-psm-sql-references.md) · [Table of contents](../README.md) · [33. Database Connection →](../part-05-developer-manual/33-database-connection.md)
 

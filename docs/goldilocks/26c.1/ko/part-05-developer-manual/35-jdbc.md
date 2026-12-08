@@ -3,7 +3,7 @@
 # 35. JDBC
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/87d8b2d9df627a3c)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 34. ODBC](34-odbc.md) · [전체 목차](../README.md) · [36. Embedded SQL →](36-embedded-sql.md)
 
@@ -952,7 +952,7 @@ System.out.println(stmt.getExplainPlan());
 <a id="5e52b8ec1c5ab187"></a>
 #### 옵션 종류
 
-GOLDILOCKS는 다음과 같이 plan text 생성과 관련된 네가지 속성을 제공한다.
+GOLDILOCKS는 다음과 같이 plan text 생성과 관련된 네 가지 속성을 제공한다.
 
 - EXPLAIN_PLAN_OPTION_OFF: Statement의 plan text 관련 속성의 기본값으로써 plan text를 생성하지 않는다.
 - EXPLAIN_PLAN_OPTION_ON: 실행할 때나 fetch 할 때 plan text를 생성한다.

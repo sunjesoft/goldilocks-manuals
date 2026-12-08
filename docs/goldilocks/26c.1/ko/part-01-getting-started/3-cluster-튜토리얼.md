@@ -3,7 +3,7 @@
 # 3. Cluster 튜토리얼
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/a71dc3a5ebc81373)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 2. 튜토리얼](2-튜토리얼.md) · [전체 목차](../README.md) · [4. What's New →](4-what-s-new.md)
 
@@ -853,8 +853,9 @@ GOLDILOCKS cluster system에서 사용할 수 있는 주요 프로퍼티는 다�
 | LOCAL_CLUSTER_MEMBER_HOST | Cluster session 접속용 host address |
 | LOCAL_CLUSTER_MEMBER_PORT | Cluster session 접속용 port |
 | CDISPATCHER_THREADS | Cluster dispatcher thread 개수 |
-| CSERVERS | Cluster server 프로세스 개수 |
 | CLUSTER_DATA_SYNC_SERVERS | Replica data 동기화를 위한 cluster server 프로세스 개수 |
+| CLUSTER_LOCKABLE_CSERVERS | Lock을 획득하는 연산을 수행하는 cluster server 프로세스 개수 |
+| CLUSTER_LOCKLESS_CSERVERS | Lock을 획득하지 않는 연산을 수행하는 cluster server 프로세스 개수 |
 
 GOLDILOCKS cluster system에서 각 프로퍼티는 다음과 같이 두 가지의 변경 가능한 범위 (scope)를 가진다.
 

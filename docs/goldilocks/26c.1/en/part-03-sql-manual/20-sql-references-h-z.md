@@ -3,7 +3,7 @@
 # 20. SQL References (H~Z)
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/97d988a1791e5575)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 19. SQL References (C~G)](19-sql-references-c-g.md) · [Table of contents](../README.md) · [21. Overview of PSM →](../part-04-sql-psm-manual/21-overview-of-psm.md)
 
@@ -269,13 +269,7 @@ gSQL> INSERT INTO region SELECT r_regionkey, r_name FROM tmp_region WHERE r_regi
 **SQL standard compatibility**
 
 <a id="732737975d395eda"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F781 | Self-referencing operations | X |
-| F222 | INSERT statement: DEFAULT VALUES clause | O |
-| S204 | Enhanced structured types | X |
-| S043 | Enhanced reference types | X |
-| T111 | Updatable joins, unions, and columns | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F781</td><td align="left">Self-referencing operations</td><td align="center">X</td></tr><tr><td align="left">F222</td><td align="left">INSERT statement: DEFAULT VALUES clause</td><td align="center">O</td></tr><tr><td align="left">S204</td><td align="left">Enhanced structured types</td><td align="center">X</td></tr><tr><td align="left">S043</td><td align="left">Enhanced reference types</td><td align="center">X</td></tr><tr><td align="left">T111</td><td align="left">Updatable joins, unions, and columns</td><td align="center">X</td></tr></tbody></table>
 
 <a id="4226ed47eb92b13b"></a>
 ### For More Information
@@ -532,10 +526,24 @@ It creates a row in the table and retrieves its values into host variables.
 
 ```
 <insert statement> ::=
-    INSERT INTO table_name [ ( column_name [, ...] ) ]
+    INSERT [ /*+ <append insert hint clause> */ ]
+        INTO table_name [ ( column_name [, ...] ) ]
         <insert source>
         <returning into clause>
     ;
+
+<append insert hint clause> ::=
+    APPEND [ ( append insert option element [, ...] ) ]
+
+<append insert option element> ::=
+      PARALLEL [NOLOGGING]
+    | STATEMENT_NOFORCE
+    | <index maintenance options>
+
+<insert maintenance options> ::=
+      IMMEDIATE_INDEX_MAINTENANCE
+    | DEFERRED_INDEX_MAINTENANCE
+    | SKIP_INDEX_MAINTENANCE
 
 <insert source> ::=
       <values clause>
@@ -2083,13 +2091,7 @@ The SQL standard does not define a DO NOTHING clause in the MERGE statement.
 **SQL standard compatibility**
 
 <a id="be590cddfe1730f7"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F781 | Self-referencing operations | X |
-| S024 | Enhanced structured types | X |
-| F312 | MERGE statement | O |
-| F313 | Enhanced MERGE statement | O |
-| F314 | MERGE statement with DELETE branch | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F781</td><td align="left">Self-referencing operations</td><td align="center">X</td></tr><tr><td align="left">S024</td><td align="left">Enhanced structured types</td><td align="center">X</td></tr><tr><td align="left">F312</td><td align="left">MERGE statement</td><td align="center">O</td></tr><tr><td align="left">F313</td><td align="left">Enhanced MERGE statement</td><td align="center">O</td></tr><tr><td align="left">F314</td><td align="left">MERGE statement with DELETE branch</td><td align="center">O</td></tr></tbody></table>
 
 <a id="87d365244485a720"></a>
 ### For More Information
@@ -2495,9 +2497,7 @@ Cursor closed.
 **SQL standard compatibility**
 
 <a id="3401d23df414d5db"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| B031 | Basic Dynamic SQL | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">B031</td><td align="left">Basic Dynamic SQL</td><td align="center">O</td></tr></tbody></table>
 
 <a id="cdfebe28b6defa88"></a>
 ### For More Information
@@ -2683,10 +2683,7 @@ The full source code in which PREPARE statement_name was used can be viewed in [
 **SQL standard compatibility**
 
 <a id="bc5b1641b833b6e3"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| B031 | Basic Dynamic SQL | O |
-| B034 | Dynamic specification of cursor attributes | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">B031</td><td align="left">Basic Dynamic SQL</td><td align="center">O</td></tr><tr><td align="left">B034</td><td align="left">Dynamic specification of cursor attributes</td><td align="center">X</td></tr></tbody></table>
 
 <a id="97a7844b28c2f52c"></a>
 ### For More Information
@@ -2972,9 +2969,7 @@ Savepoint dropped.
 **SQL standard compatibility**
 
 <a id="72280de626901fb7"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T271 | Savepoints | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T271</td><td align="left">Savepoints</td><td align="center">O</td></tr></tbody></table>
 
 <a id="726bb2be88b9cbaa"></a>
 ### For More Information
@@ -3155,12 +3150,7 @@ The SQL standard does not define the following privileges.
 **SQL standard compatibility**
 
 <a id="01672fa0f8404e1d"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T331 | Basic roles | O |
-| T332 | Extended roles | X |
-| F034 | Extended REVOKE statement | O |
-| S081 | Subtables | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T331</td><td align="left">Basic roles</td><td align="center">O</td></tr><tr><td>T332</td><td>Extended roles</td><td align="center">X</td></tr><tr><td align="left">F034</td><td align="left">Extended REVOKE statement</td><td align="center">O</td></tr><tr><td align="left">S081</td><td align="left">Subtables</td><td align="center">X</td></tr></tbody></table>
 
 <a id="759862cca774467c"></a>
 ### For More Information
@@ -3322,12 +3312,7 @@ Revoke succeeded.
 **SQL standard compatibility**
 
 <a id="907574fc75d350ce"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T331 | Basic roles | O |
-| T332 | Extended roles | X |
-| F034 | Extended REVOKE statement | O |
-| S081 | Subtables | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T331</td><td align="left">Basic roles</td><td align="center">O</td></tr><tr><td>T332</td><td>Extended roles</td><td align="center">X</td></tr><tr><td align="left">F034</td><td align="left">Extended REVOKE statement</td><td align="center">O</td></tr><tr><td align="left">S081</td><td align="left">Subtables</td><td align="center">X</td></tr></tbody></table>
 
 <a id="c93bded1f03388db"></a>
 ### For More Information
@@ -3473,10 +3458,7 @@ ID DATA
 **SQL standard compatibility**
 
 <a id="fc6b494ac8fe925b"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T271 | Savepoints | O |
-| T261 | Chained transactions | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T271</td><td align="left">Savepoints</td><td align="center">O</td></tr><tr><td align="left">T261</td><td align="left">Chained transactions</td><td align="center">X</td></tr></tbody></table>
 
 <a id="dbd5558e9a79a844"></a>
 ### For More Information
@@ -3600,9 +3582,7 @@ no rows selected.
 **SQL standard compatibility**
 
 <a id="5e057a11bf8ab729"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T271 | Savepoints | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T271</td><td align="left">Savepoints</td><td align="center">O</td></tr></tbody></table>
 
 <a id="e562c91609964198"></a>
 ### For More Information
@@ -3838,30 +3818,7 @@ C1 C2
 **SQL standard compatibility**
 
 <a id="c89311a55d604184"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T121 | WITH(excluding RECURSIVE) in query expression | O |
-| T122 | WITH(excluding RECURSIVE) in subquery | O |
-| T131 | Recursive query | O |
-| T132 | Recursive query in subquery | O |
-| F661 | Simple tables | O |
-| F302 | INTERSECT table operator | O |
-| F301 | CORRESPONDING in query expressions | X |
-| T551 | Optional key words for default syntax | O |
-| F304 | EXCEPT ALL table operator | O |
-| F850 | Top-level &lt;order by clause&gt; in &lt;query expression&gt; | O |
-| F851 | &lt;order by clause&gt; in subqueries | O |
-| F855 | Nested &lt;order by clause&gt; in &lt;query expression&gt; | O |
-| F856 | Nested &lt;fetch first clause&gt; in &lt;query expression&gt; | O |
-| F857 | Top-level &lt;fetch first clause&gt; in &lt;query expression&gt; | O |
-| F858 | &lt;fetch first clause&gt; in subqueries | O |
-| F860 | dynamic &lt;fetch first row count&gt; in &lt;fetch first clause&gt; | X |
-| F861 | Top-level &lt;result offset clause&gt; in &lt;query expression&gt; | O |
-| F862 | &lt;result offset clause&gt; in subqueries | O |
-| F863 | Nested &lt;result offset clause&gt; in &lt;query expression&gt; | O |
-| F865 | dynamic &lt;offset row count&gt; in &lt;result offset clause&gt; | X |
-| F866 | FETCH FIRST clause: PERCENT option | X |
-| F867 | FETCH FIRST clause: WITH TIES option | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T121</td><td align="left">WITH(excluding RECURSIVE) in query expression</td><td align="center">O</td></tr><tr><td align="left">T122</td><td align="left">WITH(excluding RECURSIVE) in subquery</td><td align="center">O</td></tr><tr><td align="left">T131</td><td align="left">Recursive query</td><td align="center">O</td></tr><tr><td align="left">T132</td><td align="left">Recursive query in subquery</td><td align="center">O</td></tr><tr><td align="left">F661</td><td align="left">Simple tables</td><td align="center">O</td></tr><tr><td align="left">F302</td><td align="left">INTERSECT table operator</td><td align="center">O</td></tr><tr><td align="left">F301</td><td align="left">CORRESPONDING in query expressions</td><td align="center">X</td></tr><tr><td align="left">T551</td><td align="left">Optional key words for default syntax</td><td align="center">O</td></tr><tr><td align="left">F304</td><td align="left">EXCEPT ALL table operator</td><td align="center">O</td></tr><tr><td align="left">F850</td><td align="left">Top-level &lt;order by clause&gt; in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F851</td><td align="left">&lt;order by clause&gt; in subqueries</td><td align="center">O</td></tr><tr><td align="left">F855</td><td align="left">Nested &lt;order by clause&gt; in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F856</td><td align="left">Nested &lt;fetch first clause&gt; in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F857</td><td align="left">Top-level &lt;fetch first clause&gt; in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F858</td><td align="left">&lt;fetch first clause&gt; in subqueries</td><td align="center">O</td></tr><tr><td align="left">F860</td><td align="left">dynamic &lt;fetch first row count&gt; in &lt;fetch first clause&gt;</td><td align="center">X</td></tr><tr><td align="left">F861</td><td align="left">Top-level &lt;result offset clause&gt; in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F862</td><td align="left">&lt;result offset clause&gt; in subqueries</td><td align="center">O</td></tr><tr><td align="left">F863</td><td align="left">Nested &lt;result offset clause&gt; in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F865</td><td align="left">dynamic &lt;offset row count&gt; in &lt;result offset clause&gt;</td><td align="center">X</td></tr><tr><td align="left">F866</td><td align="left">FETCH FIRST clause: PERCENT option</td><td align="center">X</td></tr><tr><td align="left">F867</td><td align="left">FETCH FIRST clause: WITH TIES option</td><td align="center">X</td></tr></tbody></table>
 
 <a id="63dd0246c25074bd"></a>
 ### with clause
@@ -4938,14 +4895,7 @@ ITEM_NO SALES_DATE SALES CUMULATIVE_SALES AVG_SALES
 **SQL standard compatibility**
 
 <a id="d5459861de1f71f8"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F801 | Full set function | X |
-| T051 | Row types | X |
-| T301 | Functional dependencies | X |
-| T325 | Qualified SQL parameter references | X |
-| T053 | Explicit aliases for all-fields reference | O |
-| T285 | Enhanced derived column names | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F801</td><td align="left">Full set function</td><td align="center">X</td></tr><tr><td align="left">T051</td><td align="left">Row types</td><td align="center">X</td></tr><tr><td align="left">T301</td><td align="left">Functional dependencies</td><td align="center">X</td></tr><tr><td align="left">T325</td><td align="left">Qualified SQL parameter references</td><td align="center">X</td></tr><tr><td align="left">T053</td><td align="left">Explicit aliases for all-fields reference</td><td align="center">O</td></tr><tr><td align="left">T285</td><td align="left">Enhanced derived column names</td><td align="center">O</td></tr></tbody></table>
 
 <a id="e941b5898ece10d9"></a>
 #### For More Information
@@ -6054,11 +6004,7 @@ Customer#5     144659.2
 **SQL standard compatibility**
 
 <a id="3e6f35368958923d"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F401 | Extended joined table | O |
-| F402 | Named column joins for LOBs, arrays, and multisets | X |
-| F403 | Partitioned join tables | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F401</td><td align="left">Extended joined table</td><td align="center">O</td></tr><tr><td align="left">F402</td><td align="left">Named column joins for LOBs, arrays, and multisets</td><td align="center">X</td></tr><tr><td align="left">F403</td><td align="left">Partitioned join tables</td><td align="center">X</td></tr></tbody></table>
 
 <a id="d88ce522c3de1ece"></a>
 #### For More Information
@@ -7936,9 +7882,7 @@ COUNT(*)
 **SQL standard compatibility**
 
 <a id="69292f3c652c5c6b"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T613 | Sampling | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T613</td><td align="left">Sampling</td><td align="center">O</td></tr></tbody></table>
 
 <a id="ca3bfdfb4e97e34f"></a>
 #### For More Information
@@ -8004,9 +7948,7 @@ Supplier#2                       4069        357.84
 **SQL standard compatibility**
 
 <a id="928318d39312df08"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F441 | Extended set function support | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F441</td><td align="left">Extended set function support</td><td align="center">O</td></tr></tbody></table>
 
 <a id="bf204c955eb3f492"></a>
 #### For More Information
@@ -8891,11 +8833,7 @@ null null    null    20475.27
 **SQL standard compatibility**
 
 <a id="fd1a47d1a99f9714"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T431 | Extended grouping capabilities | O |
-| T432 | Nested and concatenated GROUPING SETS | O |
-| T434 | GROUP BY DISTINCT | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T431</td><td align="left">Extended grouping capabilities</td><td align="center">O</td></tr><tr><td align="left">T432</td><td align="left">Nested and concatenated GROUPING SETS</td><td align="center">O</td></tr><tr><td align="left">T434</td><td align="left">GROUP BY DISTINCT</td><td align="center">O</td></tr></tbody></table>
 
 <a id="cd29c0415de15d34"></a>
 #### For More Information
@@ -8986,9 +8924,7 @@ COUNT(C_NAME)
 **SQL standard compatibility**
 
 <a id="d7ac2d9584b4cd42"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T301 | Functional dependencies | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T301</td><td align="left">Functional dependencies</td><td align="center">O</td></tr></tbody></table>
 
 <a id="082b816641bf575f"></a>
 #### For More Information
@@ -10287,12 +10223,7 @@ ITEM_NO SALES_DATE SALES CUMULATIVE_SALES AVG_SALES
 **SQL standard compatibility**
 
 <a id="91fb36b5277ce6ed"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T611 | Elementary OLAP operations | X |
-| T612 | Advanced OLAP operations | X |
-| T301 | Functional dependencies | X |
-| T620 | WINDOW clause: GROUPS option | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T611</td><td>Elementary OLAP operations</td><td align="center">X</td></tr><tr><td>T612</td><td>Advanced OLAP operations</td><td align="center">X</td></tr><tr><td>T301</td><td>Functional dependencies</td><td align="center">X</td></tr><tr><td>T620</td><td>WINDOW clause: GROUPS option</td><td align="center">O</td></tr></tbody></table>
 
 <a id="f7b39269471ba82c"></a>
 #### For More Information
@@ -10603,12 +10534,7 @@ Customer#2 CANADA
 **SQL standard compatibility**
 
 <a id="1c2b43682f3f7e31"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F850 | Top-level &lt;order by clause&gt; in &lt;query expression&gt; | O |
-| F851 | &lt;order by clause&gt; in subqueries | O |
-| F852 | Top-level &lt;order by clause&gt; in views | O |
-| F855 | Nested &lt;order by clause&gt; in &lt;query expression&gt; | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F850</td><td align="left">Top-level &lt;order by clause&gt; in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F851</td><td align="left">&lt;order by clause&gt; in subqueries</td><td align="center">O</td></tr><tr><td align="left">F852</td><td align="left">Top-level &lt;order by clause&gt; in views</td><td align="center">O</td></tr><tr><td align="left">F855</td><td align="left">Nested &lt;order by clause&gt; in &lt;query expression&gt;</td><td align="center">O</td></tr></tbody></table>
 
 <a id="64f42b958c2751f5"></a>
 #### For More Information
@@ -10888,13 +10814,7 @@ Customer#3 KOREA
 **SQL standard compatibility**
 
 <a id="239a70c1e703fc99"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F861 | Top-level &lt;result offset clause&gt; in &lt;query expression&gt; | O |
-| F862 | &lt;result offset clause&gt; in subqueries | O |
-| F863 | Nested &lt;result offset clause&gt; in &lt;query expression&gt; | O |
-| F864 | Top-level &lt;result offset clause&gt; in views | O |
-| F865 | dynamic &lt;offset row count&gt; in &lt;result offset clause&gt; | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F861</td><td align="left">Top-level &lt;result offset clause&gt; in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F862</td><td align="left">&lt;result offset clause&gt; in subqueries</td><td align="center">O</td></tr><tr><td align="left">F863</td><td align="left">Nested &lt;result offset clause&gt; in &lt;query expression&gt;</td><td align="center">O</td></tr><tr><td align="left">F864</td><td align="left">Top-level &lt;result offset clause&gt; in views</td><td align="center">O</td></tr><tr><td align="left">F865</td><td align="left">dynamic &lt;offset row count&gt; in &lt;result offset clause&gt;</td><td align="center">X</td></tr></tbody></table>
 
 <a id="1e4cbe254403f053"></a>
 ### set operator
@@ -11106,12 +11026,7 @@ GERMANY
 **SQL standard compatibility**
 
 <a id="658120a8fae79d9f"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F302 | INTERSECT table operator | O |
-| F301 | CORRESPONDING | X |
-| T551 | Optional key words for default syntax | O |
-| F304 | EXCEPT ALL table operator | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F302</td><td align="left">INTERSECT table operator</td><td align="center">O</td></tr><tr><td align="left">F301</td><td align="left">CORRESPONDING</td><td align="center">X</td></tr><tr><td align="left">T551</td><td align="left">Optional key words for default syntax</td><td align="center">O</td></tr><tr><td align="left">F304</td><td align="left">EXCEPT ALL table operator</td><td align="center">O</td></tr></tbody></table>
 
 <a id="0cfb9fe106093ce0"></a>
 #### For More Information
@@ -11273,14 +11188,7 @@ Supplier#5                CANADA
 **SQL standard compatibility**
 
 <a id="7e3a73f197dff864"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F471 | Scalar subquery values | O |
-| F641 | Row and table constructors | X |
-| T501 | Enhanced EXISTS predicate | O |
-| E061-11 | Subqueries in IN predicate | O |
-| E061-12 | Subqueries in quantified comparison predicate | O |
-| E061-12 | Correlated subqueries | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F471</td><td align="left">Scalar subquery values</td><td align="center">O</td></tr><tr><td align="left">F641</td><td align="left">Row and table constructors</td><td align="center">X</td></tr><tr><td align="left">T501</td><td align="left">Enhanced EXISTS predicate</td><td align="center">O</td></tr><tr><td align="left">E061-11</td><td align="left">Subqueries in IN predicate</td><td align="center">O</td></tr><tr><td align="left">E061-12</td><td align="left">Subqueries in quantified comparison predicate</td><td align="center">O</td></tr><tr><td align="left">E061-12</td><td align="left">Correlated subqueries</td><td align="center">O</td></tr></tbody></table>
 
 <a id="3c213ec324b330dd"></a>
 #### For More Information
@@ -12304,9 +12212,7 @@ The SQL standard does not define CONSTRAINT keyword clause.
 **SQL standard compatibility**
 
 <a id="b0ac5cda592848b2"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F721 | Deferrable constraints | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F721</td><td align="left">Deferrable constraints</td><td align="center">O</td></tr></tbody></table>
 
 <a id="3fbebb4eb85348c2"></a>
 ### For More Information
@@ -12421,10 +12327,7 @@ U1           null
 **SQL standard compatibility**
 
 <a id="ead2927bf7aae78f"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T331 | Basic roles | O |
-| T332 | Extended Roles | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T331</td><td align="left">Basic roles</td><td align="center">O</td></tr><tr><td>T332</td><td>Extended Roles</td><td align="center">X</td></tr></tbody></table>
 
 <a id="c739d92270bfc5cf"></a>
 ## SET SCHEMA schema_name
@@ -12556,9 +12459,7 @@ S2.T1
 **SQL standard compatibility**
 
 <a id="917050c4c0ff01a3"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F761 | Session management | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F761</td><td align="left">Session management</td><td align="center">O</td></tr></tbody></table>
 
 <a id="42aca1fe6eac5234"></a>
 ## SET SESSION AUTHORIZATION user_identifier
@@ -12630,9 +12531,7 @@ TEST         U1             U1
 **SQL standard compatibility**
 
 <a id="51e78e4f2dca7834"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F321 | User authorization | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F321</td><td align="left">User authorization</td><td align="center">O</td></tr></tbody></table>
 
 <a id="8b6af92b951cd016"></a>
 ## SET SESSION CHARACTERISTICS AS transaction_mode
@@ -12713,9 +12612,7 @@ Session set.
 **SQL standard compatibility**
 
 <a id="938d27b11ce85f6d"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F761 | Session management | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F761</td><td align="left">Session management</td><td align="center">O</td></tr></tbody></table>
 
 <a id="28685fdfe242ae44"></a>
 ### For More Information
@@ -12777,9 +12674,7 @@ Session set.
 **SQL standard compatibility**
 
 <a id="92e2b5aec685ef5e"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F411 | Time zone specifications | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F411</td><td align="left">Time zone specifications</td><td align="center">O</td></tr></tbody></table>
 
 <a id="877f43b45e3f8153"></a>
 ## SET TRANSACTION transaction_mode
@@ -12984,10 +12879,7 @@ The SQL standard does not define [ DROP STORAGE | DROP ALL STORAGE ] clause.
 **SQL standard compatibility**
 
 <a id="680c6032169c326e"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F200 | TRUNCATE TABLE statement | O |
-| F202 | TRUNCATE TABLE: identity column restart option | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F200</td><td align="left">TRUNCATE TABLE statement</td><td align="center">O</td></tr><tr><td align="left">F202</td><td align="left">TRUNCATE TABLE: identity column restart option</td><td align="center">O</td></tr></tbody></table>
 
 <a id="b8c5e51f7074a6a9"></a>
 ## UPDATE
@@ -13700,10 +13592,7 @@ The following is an example of performing &lt;update statement: positioned&gt; b
 **SQL standard compatibility**
 
 <a id="d59abcc302b9c545"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F831 | Full cursor update | O |
-| B031 | Basic dynamic SQL | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F831</td><td align="left">Full cursor update</td><td align="center">O</td></tr><tr><td align="left">B031</td><td align="left">Basic dynamic SQL</td><td align="center">O</td></tr></tbody></table>
 
 <a id="03f542580b2f6660"></a>
 ### For More Information

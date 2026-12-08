@@ -3,7 +3,7 @@
 # 54. Overview
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/2718c1f7abb2c5a3)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 53. gloctl](../part-06-utility-manual/53-gloctl.md) · [Table of contents](../README.md) · [55. CYCLONE →](55-cyclone.md)
 

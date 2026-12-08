@@ -3,7 +3,7 @@
 # 25. Using PSM Subprograms
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/2620aace3f721d2c)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 24. PSM Cursor Statements](24-psm-cursor-statements.md) · [전체 목차](../README.md) · [26. Using SQLs in PSM →](26-using-sqls-in-psm.md)
 
@@ -26,13 +26,7 @@ END;
 Anonymous PL block을 사용할 때는 다음과 같은 점에 유의해야 한다.
 
 <a id="d54799919090d2da"></a>
-| Interface | 사용 시 주의사항 |
-| --- | --- |
-| 공통 | Schema-level procedure나 함수와 달리 bind parameter를 사용할 수 있다. Prepare-execute 방식도 지원한다. |
-| ODBC | 일반 SQL과 완전히 동일하게 사용된다. |
-| JDBC | IN-OUT이나 OUT 속성의 bind parameter를 가진 경우에는 [CallableStatement](../part-05-developer-manual/35-jdbc.md#3a2a3e4056d23255) 클래스를 사용해야 한다. |
-| precompiler (gpec) | 특별한 유의사항이 없다. |
-| Interactive Command Tool (gsql) | Anonymous PL block을 입력한 후에 '/'&lt;Enter&gt; 를 입력하여 구문의 종료를 알려야 한다. |
+<table><thead><tr><th align="center">Interface</th><th align="center">사용 시 주의사항</th></tr></thead><tbody><tr><td valign="middle">공통</td><td valign="middle">Schema-level procedure나 함수와 달리 bind parameter를 사용할 수 있다.<br>Prepare-execute 방식도 지원한다.</td></tr><tr><td valign="middle">ODBC</td><td valign="middle">일반 SQL과 완전히 동일하게 사용된다.</td></tr><tr><td valign="middle">JDBC</td><td valign="middle">IN-OUT이나 OUT 속성의 bind parameter를 가진 경우에는 <a href="../part-05-developer-manual/35-jdbc.md#3a2a3e4056d23255">CallableStatement</a>&nbsp;클래스를 사용해야 한다.</td></tr><tr><td valign="middle">precompiler (gpec)</td><td valign="middle">특별한 유의사항이 없다.</td></tr><tr><td valign="middle">Interactive Command Tool (gsql)</td><td valign="middle">Anonymous PL block을 입력한 후에 '/'&lt;Enter&gt; 를 입력하여 구문의 종료를 알려야 한다.</td></tr></tbody></table>
 
 <a id="b412820c5cde3f17"></a>
 ## Nested Procedure

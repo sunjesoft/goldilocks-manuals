@@ -1,6 +1,6 @@
 # GOLDILOCKS 26c.1 User Manual (English)
 
-- Source tag: `26c.1_0_tag`
+- Source tag: `26c.1_1_tag`
 - Source HTML: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en)
 - Documents: 61
 - Copyright: Copyright © 2010 SUNJESOFT Inc. All rights reserved.

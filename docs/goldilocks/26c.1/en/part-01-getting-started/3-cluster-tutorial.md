@@ -3,7 +3,7 @@
 # 3. Cluster Tutorial
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/7f3a7970b24e7f8a)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 2. Tutorial](2-tutorial.md) · [Table of contents](../README.md) · [4. What's New →](4-what-s-new.md)
 
@@ -860,6 +860,8 @@ The following are the main properties used in the GOLDILOCKS cluster system.
 | CDISPATCHER_THREADS | The number of cluster dispatcher threads |
 | CSERVERS | The number of cluster server process |
 | CLUSTER_DATA_SYNC_SERVERS | The number of cluster server processes dedicated to synchronizing replica data. |
+| CLUSTER_LOCKABLE_CSERVERS | The number of cluster server processes that perform operations requiring a lock. |
+| CLUSTER_LOCKLESS_CSERVERS | The number of cluster server processes that perform operations without acquiring a lock. |
 
 Each property in the GOLDILOCKS cluster system has the following two alterable scopes:
 

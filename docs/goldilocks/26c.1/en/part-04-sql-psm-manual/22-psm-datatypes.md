@@ -3,7 +3,7 @@
 # 22. PSM DataTypes
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/2fe90d5805cc1b9e)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 21. Overview of PSM](21-overview-of-psm.md) · [Table of contents](../README.md) · [23. PSM Control Statements →](23-psm-control-statements.md)
 

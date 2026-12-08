@@ -3,7 +3,7 @@
 # 16. Built-in Data Type References
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/fbbaddaf098ef635)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 15. SQL Tuning](15-sql-tuning.md) · [전체 목차](../README.md) · [17. Built-in Function References →](17-built-in-function-references.md)
 

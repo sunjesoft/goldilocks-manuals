@@ -3,7 +3,7 @@
 # 17. Built-in Function References
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/eee28d2f6b3bbdc9)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 16. Built-in Data Type References](16-built-in-data-type-references.md) · [전체 목차](../README.md) · [18. SQL References (A~B) →](18-sql-references-a-b.md)
 
@@ -3037,12 +3037,13 @@ GSI_PHYSICAL_STATS 는 클러스터 환경에서 테이블의 global secondary i
 
 입력 인자 table_name은 identifier로 지정해야 하며, 해당 객체가 일반 테이블이 아닌 경우, 에러가 발생한다.
 
-입력 인자 sampling_ratio_value는 객체가 보유한 전체 페이지 중 분석 대상으로 접근할 페이지의 비율 (%) 을 의미한다. 전체 페이지를 모두 처리하지 않고 일부 페이지만 무작위로 샘플링하여 분석함으로써, 작업을 더욱 빠르고 효율적으로 수행할 수 있다. 결과로 출력되는 Used 및 Fragmented는 할당된 전체 페이지가 아니라, 샘플링된 페이지를 기준으로 분석된 크기이다. 이 인자를 생략하면 기본적으로 100%가 적용되어 전체 페이지를 분석한다. 값의 범위는 1~100이며, 범위를 벗어나면 오류가 반환된다.
+입력 인자 sampling_ratio_value는 객체가 보유한 전체 페이지 중 분석 대상으로 접근할 페이지의 비율 (%) 을 의미한다. 전체 페이지를 모두 처리하지 않고 일부 페이지만 무작위로 샘플링하여 분석함으로써, 작업을 더욱 빠르고 효율적으로 수행할 수 있다. 결과로 출력되는 Used 및 Fragmented는 할당된 전체 페이지가 아니라, 샘플링된 페이지를 기준으로 분석된 크기이다. 이 인자를 생략하면 기본적으로 100%가 적용되어 실제 사용 중인 모든 페이지를 분석한다. 값의 범위는 1~100이며, 이 범위를 벗어난 값을 입력하면 오류가 반환된다.
 
 결과 타입은 VARCHAR 이며, Page, Used, Fragmented 정보를 반환한다.  
-• Page: Global secondary index에 할당된 전체 페이지 수이다.  
+• Page: 샘플링 비율에 따라 분석 대상으로 선택한 페이지의 개수이다.  
 • Used: 사용된 공간의 크기로서 페이지의 헤더 크기와 저장된 데이터 크기의 합이며, 단위는 byte이다.   
-• Fragmented: 단편화 된 공간의 크기로서 단위는 byte 이다.
+• Fragmented: 단편화 된 공간의 크기로서 단위는 byte 이다.  
+• 할당된 공간이 없거나, 클러스터 환경에서 검색할 GSI 인덱스가 속한 테이블의 상태가 OFFLINE이면 NULL을 반환한다.
 
 > Cluster system에서 유효한 정보이다.  
 > 클러스터의 모든 노드에서 확인하고자 할 때에는 GLOBAL_DUAL 을 사용할 수 있다.
@@ -3056,21 +3057,21 @@ GSI_PHYSICAL_STATS 는 클러스터 환경에서 테이블의 global secondary i
 
 ```
 gSQL> SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(T1) FROM DUAL;
-CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(T1)                      
-------------------- --------------------------------------------
-G1N1                Page: 384, Used: 1703308, Fragmented: 766659
+CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(T1)                    
+------------------- ------------------------------------------
+G1N1                Page: 68, Used: 340966, Fragmented: 153318
 1 row selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(PUBLIC.T1) FROM DUAL;
-CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(PUBLIC.T1)               
-------------------- --------------------------------------------
-G1N1                Page: 384, Used: 1703308, Fragmented: 766659
+CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(PUBLIC.T1)             
+------------------- ------------------------------------------
+G1N1                Page: 68, Used: 340966, Fragmented: 153318
 1 row selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(PUBLIC.T1, 50) FROM DUAL;
-CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(PUBLIC.T1, 50)          
-------------------- -------------------------------------------
-G1N1                Page: 384, Used: 821311, Fragmented: 368207
+CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(PUBLIC.T1, 50)        
+------------------- -----------------------------------------
+G1N1                Page: 43, Used: 213850, Fragmented: 95910
 1 row selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(T1) FROM DUAL@G1N1
@@ -3080,9 +3081,9 @@ gSQL> SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(T1) FROM DUAL@G1N1
       SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(T1) FROM DUAL@G3N1;
 CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(T1)                         
 ------------------- -----------------------------------------------
-G1N1                Page: 384, Used: 1703308, Fragmented: 766659   
-G2N1                Page: 1088, Used: 5115758, Fragmented: 2300000 
-G3N1                Page: 2080, Used: 10226411, Fragmented: 4600000
+G1N1                Page: 68, Used: 340966, Fragmented: 153318     
+G2N1                Page: 201, Used: 1022160, Fragmented: 460000   
+G3N1                Page: 3433, Used: 17381226, Fragmented: 7820000
 3 rows selected.
 ```
 
@@ -3096,12 +3097,12 @@ gSQL> SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(PUBLIC.T1, 50)
       ORDER BY CLUSTER_MEMBER_NAME;
 CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(PUBLIC.T1, 50)             
 ------------------- ----------------------------------------------
-G1N1                Page: 384, Used: 887714, Fragmented: 398199   
-G1N2                Page: 384, Used: 775345, Fragmented: 347438   
-G2N1                Page: 1088, Used: 2603073, Fragmented: 1175875
-G2N2                Page: 1088, Used: 2669476, Fragmented: 1205867
-G3N1                Page: 2080, Used: 5021814, Fragmented: 2265086
-G3N2                Page: 2080, Used: 5129068, Fragmented: 2313547
+G1N1                Page: 36, Used: 178114, Fragmented: 79741     
+G1N2                Page: 32, Used: 157677, Fragmented: 70518     
+G2N1                Page: 104, Used: 527799, Fragmented: 236670   
+G2N2                Page: 105, Used: 532914, Fragmented: 238970   
+G3N1                Page: 1717, Used: 8755262, Fragmented: 3945098
+G3N2                Page: 1679, Used: 8561145, Fragmented: 3857445
 6 rows selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(PUBLIC.T1, 50)
@@ -3109,9 +3110,9 @@ gSQL> SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(PUBLIC.T1, 50)
       ORDER BY CLUSTER_MEMBER_NAME;
 CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(PUBLIC.T1, 50)             
 ------------------- ----------------------------------------------
-G1N1                Page: 384, Used: 851955, Fragmented: 382053   
-G2N1                Page: 1088, Used: 2700097, Fragmented: 1219736
-G3N1                Page: 2080, Used: 5384404, Fragmented: 2428961
+G1N1                Page: 33, Used: 162792, Fragmented: 72818     
+G2N1                Page: 96, Used: 486948, Fragmented: 218201    
+G3N1                Page: 1701, Used: 8673560, Fragmented: 3908160
 3 rows selected.
 ```
 
@@ -3215,12 +3216,13 @@ INDEX_PHYSICAL_STATS 는 인덱스에 할당된 페이지의 단편화 (fragment
 
 입력 인자 index_name은 identifier로 지정해야 하며, 해당 객체가 인덱스가 아닌 경우, 에러가 발생한다.
 
-입력 인자 sampling_ratio_value는 객체가 보유한 전체 페이지 중 분석 대상으로 접근할 페이지의 비율 (%) 을 의미한다. 전체 페이지를 모두 처리하지 않고 일부 페이지만 무작위로 샘플링하여 분석함으로써, 작업을 더욱 빠르고 효율적으로 수행할 수 있다. 결과로 출력되는 Used 및 Fragmented는 할당된 전체 페이지가 아니라, 샘플링된 페이지를 기준으로 분석된 크기이다. 이 인자를 생략하면 기본적으로 100%가 적용되어 전체 페이지를 분석한다. 값의 범위는 1~100이며, 범위를 벗어나면 오류가 반환된다.
+입력 인자 sampling_ratio_value는 객체가 보유한 전체 페이지 중 분석 대상으로 접근할 페이지의 비율 (%) 을 의미한다. 전체 페이지를 모두 처리하지 않고 일부 페이지만 무작위로 샘플링하여 분석함으로써, 작업을 더욱 빠르고 효율적으로 수행할 수 있다. 결과로 출력되는 Used 및 Fragmented는 할당된 전체 페이지가 아니라, 샘플링된 페이지를 기준으로 분석된 크기이다. 이 인자를 생략하면 기본적으로 100%가 적용되어 실제 사용 중인 모든 페이지를 분석한다. 값의 범위는 1~100이며, 이 범위를 벗어난 값을 입력하면 오류가 반환된다.
 
 결과 타입은 VARCHAR 이며, Page, Used, Fragmented 정보를 반환한다.  
-• Page: Index에 할당된 전체 페이지 수이다.  
+• Page: 샘플링 비율에 따라 분석 대상으로 선택한 페이지의 개수이다.  
 • Used: 사용된 공간의 크기로서 페이지의 헤더 크기와 저장된 데이터 크기의 합이며, 단위는 byte이다.  
-• Fragmented: 단편화 된 공간의 크기로서 단위는 byte 이다.
+• Fragmented: 단편화 된 공간의 크기로서 단위는 byte 이다.  
+• 할당된 공간이 없거나, 클러스터 환경에서 검색할 인덱스가 속한 테이블의 상태가 OFFLINE이면 NULL을 반환한다.
 
 > 클러스터의 모든 노드에서 확인하고자 할 때에는 GLOBAL_DUAL 을 사용할 수 있다.
 
@@ -3233,21 +3235,21 @@ INDEX_PHYSICAL_STATS 는 인덱스에 할당된 페이지의 단편화 (fragment
 
 ```
 gSQL> SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(T1_UIDX1) FROM DUAL;
-CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(T1_UIDX1)              
-------------------- --------------------------------------------
-G1N1                Page: 480, Used: 2026050, Fragmented: 892587
+CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(T1_UIDX1)           
+------------------- -----------------------------------------
+G1N1                Page: 32, Used: 157812, Fragmented: 69927
 1 row selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1) FROM DUAL;
-CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1)       
-------------------- --------------------------------------------
-G1N1                Page: 480, Used: 2026050, Fragmented: 892587
+CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1)    
+------------------- -----------------------------------------
+G1N1                Page: 32, Used: 157812, Fragmented: 69927
 1 row selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1, 50) FROM DUAL;
-CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1, 50)   
-------------------- --------------------------------------------
-G1N1                Page: 480, Used: 1136487, Fragmented: 506293
+CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1, 50)
+------------------- -----------------------------------------
+G1N1                Page: 6, Used: 26252, Fragmented: 11365 
 1 row selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(T1_UIDX1) FROM DUAL@G1N1
@@ -3257,9 +3259,9 @@ gSQL> SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(T1_UIDX1) FROM DUAL@G1N1
       SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(T1_UIDX1) FROM DUAL@G3N1;
 CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(T1_UIDX1)                 
 ------------------- -----------------------------------------------
-G1N1                Page: 480, Used: 2026050, Fragmented: 892587   
-G2N1                Page: 1280, Used: 6097450, Fragmented: 2697980 
-G3N1                Page: 2464, Used: 12182935, Fragmented: 5395960
+G1N1                Page: 32, Used: 157812, Fragmented: 69927      
+G2N1                Page: 98, Used: 495604, Fragmented: 219899     
+G3N1                Page: 3567, Used: 15974936, Fragmented: 7036768
 3 rows selected.
 ```
 
@@ -3273,12 +3275,12 @@ gSQL> SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1, 50)
       ORDER BY CLUSTER_MEMBER_NAME;
 CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1, 50)     
 ------------------- ----------------------------------------------
-G1N1                Page: 480, Used: 1146717, Fragmented: 510879  
-G1N2                Page: 480, Used: 1115998, Fragmented: 497144  
-G2N1                Page: 1280, Used: 3110836, Fragmented: 1371868
-G2N2                Page: 1280, Used: 3142877, Fragmented: 1390133
-G3N1                Page: 2464, Used: 6072430, Fragmented: 2687620
-G3N2                Page: 2464, Used: 6177784, Fragmented: 2737856
+G1N1                Page: 9, Used: 41563, Fragmented: 18187       
+G1N2                Page: 6, Used: 26252, Fragmented: 11365       
+G2N1                Page: 22, Used: 107798, Fragmented: 47147     
+G2N2                Page: 32, Used: 158834, Fragmented: 69862     
+G3N1                Page: 1770, Used: 7430079, Fragmented: 3256395
+G3N2                Page: 1783, Used: 7923572, Fragmented: 3490233
 6 rows selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1, 50)
@@ -3286,9 +3288,9 @@ gSQL> SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1, 50)
       ORDER BY CLUSTER_MEMBER_NAME;
 CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1, 50)     
 ------------------- ----------------------------------------------
-G1N1                Page: 480, Used: 1213355, Fragmented: 540555  
-G2N1                Page: 1280, Used: 3102215, Fragmented: 1369573
-G3N1                Page: 2464, Used: 6347994, Fragmented: 2810966
+G1N1                Page: 5, Used: 21141, Fragmented: 9098        
+G2N1                Page: 20, Used: 97604, Fragmented: 42595      
+G3N1                Page: 1773, Used: 7421677, Fragmented: 3251864
 3 rows selected.
 ```
 
@@ -3582,7 +3584,7 @@ JSON_OBJECT( [ <JSON name and value> [, ...] ]
 ### 설명
 
 JSON_OBJECT는 0개 이상의 JSON name and value를 JSON object 문자열로 반환한다.  
-JSON name은 character string으로 표현할 수 있는 expresssion이어야 한다.
+JSON name은 character string으로 표현할 수 있는 expression이어야 한다.
 
 JSON constructor null clause는 SQL null 값을 어떻게 처리할지 지정하는 옵션이다.   
 명시하지 않으면 기본값은 NULL ON NULL이다.
@@ -3645,7 +3647,7 @@ FILTER를 지정하면 지정된 condition을 만족하는 값에 대해서만 a
 ### 설명
 
 JSON_OBJECTAGG는 aggregation 함수로서 JSON name and value 쌍을 연결하여 한 개의 JSON object string row를 반환한다.   
-JSON name은 character string으로 표현할 수 있는 expresssion이어야 한다.
+JSON name은 character string으로 표현할 수 있는 expression이어야 한다.
 
 JSON constructor null clause는 SQL null 값을 어떻게 처리할지 지정하는 옵션이다.   
 명시하지 않으면 기본값은 NULL ON NULL이다.
@@ -3716,7 +3718,7 @@ JSON_OBJECTAGG( <JSON name and value>
 ### 설명
 
 Window function JSON_OBJECTAGG는 window 범위 내의 JSON name and value 쌍을 연결하여 JSON object 문자열을 생성하는 함수이다.  
-JSON name은 character string으로 표현할 수 있는 expresssion이어야 한다.
+JSON name은 character string으로 표현할 수 있는 expression이어야 한다.
 
 JSON constructor null clause는 SQL null 값을 어떻게 처리할지 지정하는 옵션이다.   
 명시하지 않으면 기본값은 NULL ON NULL이다.
@@ -6264,7 +6266,7 @@ source_string 에서 pattern 이 match 된 횟수를 숫자로 반환한다.
 match 된 문자열이 없으면, 0 을 반환한다.
 
 *source_string*  
-검색 대상 문자 표현식으로, CHARACTER, CHARACTER VARING, CHARACTER LONG VARYING 과 같은 문자 타입 또는 문자 타입으로 변환될 수 있는 타입이 올 수 있다.
+검색 대상 문자 표현식으로, CHARACTER, CHARACTER VARYING, CHARACTER LONG VARYING 과 같은 문자 타입 또는 문자 타입으로 변환될 수 있는 타입이 올 수 있다.
 
 *pattern*  
 regular expression (정규 표현식)으로, CHARACTER, CHARACTER VARYING, CHARACTER LONG VARYING과 같은 문자 타입 또는 문자 타입으로 변환될 수 있는 타입이 올 수 있다.  
@@ -6341,7 +6343,7 @@ source_string 에서 pattern 이 match 된 문자열의 시작위치 또는 matc
 match 된 문자열이 없을 경우, 0 을 반환한다.
 
 *source_string*  
-검색대상 문자 표현식으로, CHARACTER, CHARACTER VARING, CHARACTER LONG VARYING 과 같은 문자 타입 또는 문자 타입으로 변환될 수 있는 타입이 올 수 있다.
+검색대상 문자 표현식으로, CHARACTER, CHARACTER VARYING, CHARACTER LONG VARYING 과 같은 문자 타입 또는 문자 타입으로 변환될 수 있는 타입이 올 수 있다.
 
 *pattern*  
 regular expression (정규 표현식)으로, CHARACTER, CHARACTER VARYING, CHARACTER LONG VARYING과 같은 문자 타입 또는 문자 타입으로 변환될 수 있는 타입이 올 수 있다.  
@@ -6456,7 +6458,7 @@ REGEXP_REPLACE ( source_string, pattern [, replace_string [, position [, occurre
 source_string 에서 pattern 에 match 되는 문자열을 replace_string 으로 대체한 문자열로 반환한다.
 
 *source_string*  
-검색 대상 문자 표현식으로, CHARACTER, CHARACTER VARING, CHARACTER LONG VARYING 과 같은 문자 타입 또는 문자 타입으로 변환될 수 있는 타입이 올 수 있다.
+검색 대상 문자 표현식으로, CHARACTER, CHARACTER VARYING, CHARACTER LONG VARYING 과 같은 문자 타입 또는 문자 타입으로 변환될 수 있는 타입이 올 수 있다.
 
 *pattern*  
 regular expression (정규 표현식)으로, CHARACTER, CHARACTER VARYING, CHARACTER LONG VARYING과 같은 문자 타입 또는 문자 타입으로 변환될 수 있는 타입이 올 수 있다.  
@@ -6464,7 +6466,7 @@ regular expression (정규 표현식)으로, CHARACTER, CHARACTER VARYING, CHARA
 pattern 에서 지정할 수 있는 operator는 [Regular Expression Operators](11-sql-elements.md#9085d17c2eb9fcb1) 을 참조한다.
 
 *replace_string*  
-source_string 에서 pattern 에 match 되는 문자열을 대체할  문자 표현식으로, CHARACTER, CHARACTER VARING, CHARACTER LONG VARYING 과 같은 문자 타입 또는 문자 타입으로 변환될 수 있는 타입이 올 수 있다.  
+source_string 에서 pattern 에 match 되는 문자열을 대체할  문자 표현식으로, CHARACTER, CHARACTER VARYING, CHARACTER LONG VARYING 과 같은 문자 타입 또는 문자 타입으로 변환될 수 있는 타입이 올 수 있다.  
 replace_string 에 \n 형식의 backrefercence 를 포함할 수 있으며,  n 은 1 ~ 9 까지의 정수이다.  
 replace_string 에 backslash (\) 를 문자로 포함하고 싶다면, escape character backslash (\) 와 함께 기술해야 한다. ( '\\' )
 
@@ -6545,7 +6547,7 @@ REGEXP_SUBSTR ( source_string, pattern [, position [, occurrence [, match_param 
 source_string 에서 pattern 에 match 되는 문자열을 반환한다.
 
 *source_string*  
-검색대상 문자 표현식으로, CHARACTER, CHARACTER VARING, CHARACTER LONG VARYING 과 같은 문자 타입 또는 문자 타입으로 변환될 수 있는 타입이 올 수 있다.
+검색대상 문자 표현식으로, CHARACTER, CHARACTER VARYING, CHARACTER LONG VARYING 과 같은 문자 타입 또는 문자 타입으로 변환될 수 있는 타입이 올 수 있다.
 
 *pattern*  
 regular expression (정규 표현식)으로, CHARACTER, CHARACTER VARYING, CHARACTER LONG VARYING과 같은 문자 타입 또는 문자 타입으로 변환될 수 있는 타입이 올 수 있다.  
@@ -9593,12 +9595,13 @@ TABLE_PHYSICAL_STATS 는 테이블에 할당된 페이지의 단편화 (fragment
 
 입력 인자 table_name은 identifier로 지정해야 하며, 해당 객체가 일반 테이블이 아닌 경우, 에러가 발생한다.
 
-입력 인자 sampling_ratio_value는 객체가 보유한 전체 페이지 중 분석 대상으로 접근할 페이지의 비율 (%) 을 의미한다. 전체 페이지를 모두 처리하지 않고 일부 페이지만 무작위로 샘플링하여 분석함으로써, 작업을 더욱 빠르고 효율적으로 수행할 수 있다. 결과로 출력되는 Used 및 Fragmented는 할당된 전체 페이지가 아니라, 샘플링된 페이지를 기준으로 분석된 크기이다. 이 인자를 생략하면 기본적으로 100%가 적용되어 전체 페이지를 분석한다. 값의 범위는 1~100이며, 범위를 벗어나면 오류가 반환된다.
+입력 인자 sampling_ratio_value는 객체가 보유한 전체 페이지 중 분석 대상으로 접근할 페이지의 비율 (%) 을 의미한다. 전체 페이지를 모두 처리하지 않고 일부 페이지만 무작위로 샘플링하여 분석함으로써, 작업을 더욱 빠르고 효율적으로 수행할 수 있다. 결과로 출력되는 Used 및 Fragmented는 할당된 전체 페이지가 아니라, 샘플링된 페이지를 기준으로 분석된 크기이다. 이 인자를 생략하면 기본적으로 100%가 적용되어 실제 사용 중인 모든 페이지를 분석한다. 값의 범위는 1~100이며, 이 범위를 벗어난 값을 입력하면 오류가 반환된다.
 
 결과 타입은 VARCHAR 이며, Page, Used, Fragmented 정보를 반환한다.  
-• Page: 테이블에 할당된 전체 페이지 수이다.  
+• Page: 샘플링 비율에 따라 분석 대상으로 선택한 페이지의 개수이다.  
 • Used: 사용된 공간의 크기로서 페이지의 헤더 크기와 저장된 데이터 크기의 합이며, 단위는 byte이다.  
-• Fragmented: 단편화 된 공간의 크기로서 단위는 byte 이다.
+• Fragmented: 단편화 된 공간의 크기로서 단위는 byte 이다.  
+• 할당된 공간이 없거나, 클러스터 환경에서 검색할 테이블의 상태가 OFFLINE이면 NULL을 반환한다.
 
 > 클러스터의 모든 노드에서 확인하고자 할 때에는 GLOBAL_DUAL 을 사용할 수 있다.
 
@@ -9611,22 +9614,21 @@ TABLE_PHYSICAL_STATS 는 테이블에 할당된 페이지의 단편화 (fragment
 
 ```
 gSQL> SELECT CLUSTER_MEMBER_NAME, TABLE_PHYSICAL_STATS(T1) FROM DUAL;
-CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(T1)                     
-------------------- ---------------------------------------------
-G1N1                Page: 992, Used: 4935498, Fragmented: 2133312
+CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(T1)                   
+------------------- -------------------------------------------
+G1N1                Page: 191, Used: 987216, Fragmented: 426624
 1 row selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, TABLE_PHYSICAL_STATS(PUBLIC.T1) FROM DUAL;
-CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(PUBLIC.T1)              
-------------------- ---------------------------------------------
-G1N1                Page: 992, Used: 4935498, Fragmented: 2133312
+CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(PUBLIC.T1)            
+------------------- -------------------------------------------
+G1N1                Page: 191, Used: 987216, Fragmented: 426624
 1 row selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, TABLE_PHYSICAL_STATS(PUBLIC.T1, 50) FROM DUAL;
-CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(PUBLIC.T1, 50)          
-------------------- ---------------------------------------------
-G1N1                Page: 992, Used: 2497724, Fragmented: 1079680
-1 row selected.
+CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(PUBLIC.T1, 50)        
+------------------- -------------------------------------------
+G1N1                Page: 104, Used: 538928, Fragmented: 232960
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, TABLE_PHYSICAL_STATS(T1) FROM DUAL@G1N1
       UNION ALL
@@ -9635,9 +9637,9 @@ gSQL> SELECT CLUSTER_MEMBER_NAME, TABLE_PHYSICAL_STATS(T1) FROM DUAL@G1N1
       SELECT CLUSTER_MEMBER_NAME, TABLE_PHYSICAL_STATS(T1) FROM DUAL@G3N1;
 CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(T1)                        
 ------------------- ------------------------------------------------
-G1N1                Page: 992, Used: 4935498, Fragmented: 2133312   
-G2N1                Page: 2912, Used: 14806136, Fragmented: 6400000 
-G3N1                Page: 5760, Used: 29611846, Fragmented: 12800000
+G1N1                Page: 191, Used: 987216, Fragmented: 426624     
+G2N1                Page: 572, Used: 2961424, Fragmented: 1280000   
+G3N1                Page: 9715, Used: 50339912, Fragmented: 21760000
 3 rows selected.
 ```
 
@@ -9649,24 +9651,24 @@ G3N1                Page: 5760, Used: 29611846, Fragmented: 12800000
 gSQL> SELECT CLUSTER_MEMBER_NAME, TABLE_PHYSICAL_STATS(PUBLIC.T1, 50)
         FROM GLOBAL_DUAL
       ORDER BY CLUSTER_MEMBER_NAME;
-CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(PUBLIC.T1, 50)            
-------------------- -----------------------------------------------
-G1N1                Page: 992, Used: 2591000, Fragmented: 1120000  
-G1N2                Page: 992, Used: 2290444, Fragmented: 990080   
-G2N1                Page: 2912, Used: 7120068, Fragmented: 3077760 
-G2N2                Page: 2912, Used: 7405078, Fragmented: 3200960 
-G3N1                Page: 5760, Used: 15095166, Fragmented: 6525120
-G3N2                Page: 5760, Used: 14494054, Fragmented: 6265280
+CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(PUBLIC.T1, 50)             
+------------------- ------------------------------------------------
+G1N1                Page: 98, Used: 507836, Fragmented: 219520      
+G1N2                Page: 98, Used: 507836, Fragmented: 219520      
+G2N1                Page: 289, Used: 1497598, Fragmented: 647360    
+G2N2                Page: 278, Used: 1440596, Fragmented: 622720    
+G3N1                Page: 4799, Used: 24868482, Fragmented: 10749696
+G3N2                Page: 4900, Used: 25391864, Fragmented: 10975936
 6 rows selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, TABLE_PHYSICAL_STATS(PUBLIC.T1, 50)
         FROM GLOBAL_DUAL@G1N1|G2N1|G3N1
       ORDER BY CLUSTER_MEMBER_NAME;
-CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(PUBLIC.T1, 50)            
-------------------- -----------------------------------------------
-G1N1                Page: 992, Used: 2399266, Fragmented: 1037120  
-G2N1                Page: 2912, Used: 7353258, Fragmented: 3178560 
-G3N1                Page: 5760, Used: 14633968, Fragmented: 6325760
+CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(PUBLIC.T1, 50)             
+------------------- ------------------------------------------------
+G1N1                Page: 100, Used: 518200, Fragmented: 224000     
+G2N1                Page: 312, Used: 1616784, Fragmented: 698880    
+G3N1                Page: 4882, Used: 25298588, Fragmented: 10935616
 3 rows selected.
 ```
 

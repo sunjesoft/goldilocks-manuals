@@ -3,7 +3,7 @@
 # 24. PSM Cursor Statements
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/cca8ab23b64c44dd)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 23. PSM Control Statements](23-psm-control-statements.md) · [Table of contents](../README.md) · [25. Using PSM Subprograms →](25-using-psm-subprograms.md)
 

@@ -3,7 +3,7 @@
 # 39. aiogoldilocks
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/bab4ef023959f000)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 38. PyDBC](38-pydbc.md) · [전체 목차](../README.md) · [40. SQLAlchemy →](40-sqlalchemy.md)
 

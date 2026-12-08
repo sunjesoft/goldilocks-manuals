@@ -3,7 +3,7 @@
 # 41. Hibernate
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/77edebfc1bb86c29)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 40. SQLAlchemy](40-sqlalchemy.md) · [전체 목차](../README.md) · [42. gcreatedb →](../part-06-utility-manual/42-gcreatedb.md)
 
@@ -255,7 +255,7 @@ public class SampleTable {
 
 SampleTable 테이블의 column에 대응하는 변수의 get/set 함수를 작성해야 한다.
 
-SamleTable 테이블에서는 다음과 같이 데이터를 처리한다.
+SampleTable 테이블에서는 다음과 같이 데이터를 처리한다.
 
 1. configuraion 파일을 통해 org.hibernate.SessionFactory 객체를 얻어온다. 
 2. SessionFactory 객체를 통해 org.hibernate.Session 객체를 얻어온다. 

@@ -3,7 +3,7 @@
 # 46. gdump
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/e9ec9dbb7f8caa83)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 45. gloader/gloadernet (Upload/download Tool)](45-gloader-gloadernet-upload-download-tool.md) · [Table of contents](../README.md) · [47. tablediff →](47-tablediff.md)
 

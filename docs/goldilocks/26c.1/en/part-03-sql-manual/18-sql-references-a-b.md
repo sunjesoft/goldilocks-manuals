@@ -3,7 +3,7 @@
 # 18. SQL References (A~B)
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/bc26bcceab15c938)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 17. Built-in Function References](17-built-in-function-references.md) · [Table of contents](../README.md) · [19. SQL References (C~G) →](19-sql-references-c-g.md)
 
@@ -2164,6 +2164,113 @@ Refer to the following.
 - [DROP CLUSTER GROUP](19-sql-references-c-g.md#cf6da303c45334dc)
 - [ALTER TABLE name REBALANCE EXCLUDE CLUSTER GROUP cluster_group_list](#af45593c0739dbf2)
 
+<a id="1f6ded346c806910"></a>
+## ALTER DATABASE REBUILD INDEXES
+
+<a id="38ed05f3d1084dda"></a>
+### Function
+
+Rebuilds all indexes created by users in the system. In a cluster system, all global secondary indexes are also rebuilt.
+
+<a id="26ab5a0f068f7c67"></a>
+### Syntax
+
+```
+<alter database rebuild indexes statement> ::=
+    ALTER DATABASE REBUILD [ UNUSABLE ] INDEXES
+       [ ONLINE | OFFLINE ]        
+       [ <parallel clause> ]
+    ;
+
+<parallel clause> ::=
+    NOPARALLEL
+  | PARALLEL [ integer ]
+```
+
+<a id="354f879477566a03"></a>
+### Invocation and Access Rules
+
+The ALTER DATABASE ON DATABASE privilege is required to execute the &lt;alter database rebuild indexes statement&gt;.
+
+<a id="895891987c4c27fd"></a>
+### Syntax Rules and Parameters
+
+<a id="5d3552c2ef13dfaa"></a>
+#### [ UNUSABLE ]
+
+It determines whether to rebuild indexes that are in the UNUSABLE state.
+
+- UNUSABLE
+    - Rebuilds only indexes that are in the UNUSABLE state.
+- If omitted, rebuilds all indexes, regardless of their state.
+
+
+> 
+> - Indexes in the usable state are not rebuilt.
+> - In a cluster system, an index is rebuilt only on members where that index is in the unusable state.
+> 
+
+<a id="968e8fb500c2630d"></a>
+#### [ ONLINE | OFFLINE ]
+
+It determines whether DML operations are allowed while rebuilding indexes.
+
+- ONLINE 
+    - It allows INSERT, UPDATE, and DELETE operations.
+- OFFLINE 
+    - It does not allow INSERT, UPDATE, or DELETE operations.
+- If omitted, the default value is ONLINE.
+
+<a id="2c2e2abcc669ee96"></a>
+#### &lt;parallel clause&gt;
+
+It specifies the number of threads to be used for index rebuilding.
+
+- NOPARALLEL
+    - It does not rebuild indexes in parallel.
+- PARALLEL [integer] 
+    - It rebuilds indexes in parallel.
+    - The integer can be used starting from 0, with a maximum value of 64.
+    - If the integer is omitted, the default value is 0.
+    - If the integer is 0, the system determines the optimal value.
+- If not specified, the default value is determined by whether the UNUSABLE option is enabled.
+    - UNUSABLE option enabled: 0
+    - UNUSABLE option disabled: NOPARALLEL
+
+> When an index is in the UNUSABLE state, an error occurs if an attempt is made to access it. Therefore, to resume service as quickly as possible, rebuilding a UNUSABLE index should be completed promptly by maximizing system performance. Accordingly, the default setting is configured to maximize rebuild performance.  
+> In contrast, rebuilding a USABLE index is intended to compact storage while the service remains operational. Therefore, the impact of the rebuild operation on the service should be minimized. Accordingly, NOPARALLEL is used as the default setting.
+
+<a id="1619b5ca7e1bcc4f"></a>
+### Description
+
+Rebuilds all indexes created by users in the system to reduce the storage space used by indexes and eliminate fragmentation. Because this operation rebuilds all indexes, tablespaces or index properties cannot be specified. To change a tablespace or index properties, use [ALTER INDEX name REBUILD](#2c9ae90a7a32ddcf) to rebuild each index individually.
+
+If rebuilding a specific index fails, the &lt;alter database rebuild indexes statement&gt; statement continues executing, and indexes that were successfully rebuilt are not rolled back.
+
+<a id="442d6ef13adcc0c9"></a>
+### Example
+
+The following is an example of executing the &lt;alter database rebuild indexes statement&gt;.
+
+```
+gSQL> ALTER DATABASE REBUILD INDEXES;
+
+Database altered.
+```
+
+<a id="bd4d8ea068c44546"></a>
+### Compatibility
+
+The SQL standard does not define the concept of a cluster.
+
+<a id="2b1c10da7246c777"></a>
+### For More Information
+
+Refer to the following.
+
+- [ALTER INDEX name REBUILD](#2c9ae90a7a32ddcf) 
+- [ALTER TABLE name ALTER GLOBAL SECONDARY INDEX REBUILD](#1e71f92616f9896b)
+
 <a id="91d87d0b29aa6323"></a>
 ## ALTER DATABASE RECOVER
 
@@ -2959,6 +3066,7 @@ It remotely synchronizes the shards and sequences across all tables.
        [ LOGGING | NOLOGGING ] 
        [ <scan partition> ] 
        [ <parallel clause> ]
+       [ REUSE ]
     ;
 
 <synchronize target> ::= 
@@ -3048,6 +3156,17 @@ It specifies the number of threads to be used for table synchronization.
     - If the integer is 0, the system determines the optimal value.
 
 If the &lt;synchronize target&gt; specifies only SEQUENCE, it will be ignored.
+
+<a id="9a404b05deb1abd4"></a>
+#### REUSE
+
+Reuses the space occupied by existing segments during synchronization.
+
+
+> 
+> - If a session using the table through @LOCAL_OFFLINE is active, synchronization may fail with a resource busy error.
+> - If an error occurs while reusing a segment during synchronization, the segment becomes unusable.
+> 
 
 <a id="c22e646597a223fd"></a>
 ### Description
@@ -3513,6 +3632,7 @@ It rebuilds the index.
 ```
 <rebuild index statement> ::=
     ALTER INDEX index_name REBUILD
+        [ UNUSABLE ]
         [ ONLINE | OFFLINE ]
         [ <index attributes> [...] ]
         [ TABLESPACE tablespace_name ]
@@ -3565,6 +3685,22 @@ At least one of the following privileges on the tablespace where the index is to
 
 It is the name of the target index.  
 The schema name can be specified; if omitted, the user's default schema name is used.
+
+<a id="54dd723391b80f09"></a>
+#### [ UNUSABLE ]
+
+It determines whether to rebuild indexes that are in the UNUSABLE state.
+
+- UNUSABLE
+    - Rebuilds only indexes that are in the UNUSABLE state.
+    - The &lt;physical attribute clause&gt;, &lt;segment attr clause&gt;, and TABLESPACE cannot be specified when the UNUSABLE option is used.
+- If omitted, rebuilds all indexes, regardless of their state.
+
+
+> 
+> - Indexes in the usable state are not rebuilt.
+> - In a cluster system, an index is rebuilt only on members where that index is in the unusable state.
+> 
 
 <a id="89a53bfe13c94a08"></a>
 #### [ ONLINE | OFFLINE ]
@@ -3648,7 +3784,12 @@ It specifies the number of threads to be used when rebuilding the index.
     - If an integer is omitted or set to 0, the value is determined by the INDEX_BUILD_PARALLEL_FACTOR property.
     - The integer value ranges from a minimum of 0 to a maximum of 64.
     - If the integer or the property value is 0, the system determines the optimal value.
-- If not specified, the default setting is NOPARALLEL.
+- If not specified, the default value is determined by whether the UNUSABLE option is enabled.
+    - UNUSABLE option enabled: 0
+    - UNUSABLE option disabled: NOPARALLEL
+
+> When an index is in the UNUSABLE state, an error occurs if an attempt is made to access it. Therefore, to resume service as quickly as possible, rebuilding a UNUSABLE index should be completed promptly by maximizing system performance. Accordingly, the default setting is configured to maximize rebuild performance.  
+> In contrast, rebuilding a USABLE index is intended to compact storage while the service remains operational. Therefore, the impact of the rebuild operation on the service should be minimized. Accordingly, NOPARALLEL is used as the default setting.
 
 <a id="01fb15add20a1eba"></a>
 #### TABLESPACE tablespace_name
@@ -3679,6 +3820,9 @@ If not specified, the statement is performed on all groups.
     - To change the index to NOLOGGING, a temporary tablespace or a nologging tablespace must be specified in the TABLESPACE option.
 - Dropping keys related to invalid shards
     - When shards are modified, keys associated with the previous shards may remain in the index. If these keys are not removed, they may accumulate and cause a *shard sequence exceed* error. This error typically occurs when shards are frequently changed, and the solution is to rebuild the index.
+- Changing an index from UNUSABLE to USABLE
+    - If a query uses an index that is in the UNUSABLE state, the query fails. Rebuilding the index can resolve this issue.
+    - However, rebuilding the index may fail if any constraints are violated.
 
 <a id="cf3f47fba62652b5"></a>
 ### Examples
@@ -3701,6 +3845,38 @@ SELECT INDEX_NAME, TABLESPACE_NAME FROM INDEXES AS IDX, TABLESPACES AS TBS WHERE
 INDEX_NAME TABLESPACE_NAME
 ---------- ---------------
 T1X        MEM_DATA_TBS   
+
+1 row selected.
+```
+
+The following is an example of rebuilding an index using the UNUSABLE option.
+
+```
+gSQL> SELECT NAME, USABLE FROM V$RELATION WHERE NAME = 'T1X';
+
+NAME USABLE
+---- ------
+T1X  FALSE 
+
+1 row selected.
+
+gSQL> SELECT NAME, USABLE FROM V$RELATION WHERE NAME = 'T1X';
+
+NAME USABLE
+---- ------
+T1X  FALSE 
+
+1 row selected.
+
+gSQL> ALTER INDEX t1X REBUILD UNUSABLE;
+
+Index altered.
+
+gSQL> SELECT NAME, USABLE FROM V$RELATION WHERE NAME = 'T1X';
+
+NAME USABLE
+---- ------
+T1X  TRUE  
 
 1 row selected.
 ```
@@ -4297,10 +4473,7 @@ The SQL standard does not define the CACHE/ NO CACHE clause.
 **SQL standard compatibility**
 
 <a id="6beaad0443689085"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T176 | Sequence generator support | O |
-| T177 | Sequence generator support: simple restart option | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T176</td><td align="left">Sequence generator support</td><td align="center">O</td></tr><tr><td align="left">T177</td><td align="left">Sequence generator support: simple restart option</td><td align="center">O</td></tr></tbody></table>
 
 <a id="d4296d3f3d80f085"></a>
 ### For More Information
@@ -4387,7 +4560,7 @@ It is the property value to be set.
 <a id="bf944796a46fbbad"></a>
 #### TO DEFAULT
 
-It sets the session property value to the system property value.
+Restores the session property value to its initial value at the time of system connection.
 
 <a id="b5db7850859ef5c0"></a>
 ### Description
@@ -5925,9 +6098,7 @@ Commit complete.
 **SQL standard compatibility**
 
 <a id="9cdb7fa851a89de2"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F381 | Extended schema manipulation | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F381</td><td align="left">Extended schema manipulation</td><td align="center">O</td></tr></tbody></table>
 
 <a id="9e0c6c64dc27cbab"></a>
 ### For More Information
@@ -6659,17 +6830,7 @@ Table altered.
 **The SQL satndards compatibility**
 
 <a id="26267307cf507d2a"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F381 | Extended schema manipulation | X |
-| F382 | Alter column data type | O |
-| F383 | Set column not null clause | O |
-| F384 | Drop identity property value | O |
-| F385 | Drop column generation expression clause | X |
-| F386 | Set identity column generation clause | O |
-| S043 | Enhanced reference types | X |
-| T174 | Identity columns | O |
-| T178 | Identity columns: simple restart option | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F381</td><td align="left">Extended schema manipulation</td><td align="center">X</td></tr><tr><td align="left">F382</td><td align="left">Alter column data type</td><td align="center">O</td></tr><tr><td align="left">F383</td><td align="left">Set column not null clause</td><td align="center">O</td></tr><tr><td align="left">F384</td><td align="left">Drop identity property value</td><td align="center">O</td></tr><tr><td align="left">F385</td><td align="left">Drop column generation expression clause</td><td align="center">X</td></tr><tr><td align="left">F386</td><td align="left">Set identity column generation clause</td><td align="center">O</td></tr><tr><td align="left">S043</td><td align="left">Enhanced reference types</td><td align="center">X</td></tr><tr><td align="left">T174</td><td align="left">Identity columns</td><td align="center">O</td></tr><tr><td align="left">T178</td><td align="left">Identity columns: simple restart option</td><td align="center">O</td></tr></tbody></table>
 
 <a id="b6e47ed03d451c64"></a>
 ### For More Information
@@ -6813,9 +6974,7 @@ The SQL standard does not define the following clauses.
 **SQL standard compatibility**
 
 <a id="5eef7e60dcff6aed"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F492 | Optional table constraint enforcement | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td>F492</td><td>Optional table constraint enforcement</td><td align="center">O</td></tr></tbody></table>
 
 <a id="0a0bd7ac1ecae05e"></a>
 ## ALTER TABLE name ALTER GLOBAL SECONDARY INDEX
@@ -7155,6 +7314,7 @@ It rebuilds the global secondary index
 ```
 <global secondary index rebuild statement> ::=
     ALTER TABLE table_name ALTER GLOBAL SECONDARY INDEX REBUILD
+        [ UNUSABLE ]
         [ ONLINE | OFFLINE ]
         [ <index attributes> [...] ]
         [ TABLESPACE tablespace_name ]
@@ -7205,6 +7365,22 @@ The user must meet the following conditions to execute the &lt;global secondary 
 
 It is the name of the table where the index is to be rebuilt.   
 The schema to which the table belongs can be defined using the format schema_name.table_name. If schema_name is omitted, the default schema name of the user executing the statement is used.
+
+<a id="d5cbabecc4de072d"></a>
+#### [ UNUSABLE ]
+
+It determines whether to rebuild indexes that are in the UNUSABLE state.
+
+- UNUSABLE
+    - Rebuilds only indexes that are in the UNUSABLE state.
+    - The &lt;physical attribute clause&gt;, &lt;segment attr clause&gt;, and TABLESPACE cannot be specified when the UNUSABLE option is used.
+- If omitted, rebuilds all indexes, regardless of their state.
+
+
+> 
+> - Indexes in the usable state are not rebuilt.
+> - In a cluster system, an index is rebuilt only on members where that index is in the unusable state.
+> 
 
 <a id="03a02a1bc6a07d9b"></a>
 #### [ ONLINE | OFFLINE ]
@@ -7288,7 +7464,12 @@ It specifies the number of threads to be used for rebuilding the index.
     - If an integer is omitted or set to 0, the value is determined by the INDEX_BUILD_PARALLEL_FACTOR property. 
     - The integer value ranges from a minimum of 0 to a maximum of 64. 
     - If the integer or the property value is 0, the system determines the optimal value.
-- If not specified, the default setting is NOPARALLEL.
+- If not specified, the default value is determined by whether the UNUSABLE option is enabled.
+    - UNUSABLE option enabled: 0
+    - UNUSABLE option disabled: NOPARALLEL
+
+> When an index is in the UNUSABLE state, an error occurs if an attempt is made to access it. Therefore, to resume service as quickly as possible, rebuilding a UNUSABLE index should be completed promptly by maximizing system performance. Accordingly, the default setting is configured to maximize rebuild performance.  
+> In contrast, rebuilding a USABLE index is intended to compact storage while the service remains operational. Therefore, the impact of the rebuild operation on the service should be minimized. Accordingly, NOPARALLEL is used as the default setting.
 
 <a id="56623bb715d903a4"></a>
 #### TABLESPACE tablespace_name
@@ -7319,6 +7500,10 @@ It cannot be used with &lt;index attributes&gt;.
     - The LOGGING setting for an existing index can be altered using the TABLESPACE option.
     - To switch to a LOGGING index, a data tablespace must be specified in the TABLESPACE option.
     - To switch to a NOLOGGING index, a temporary tablespace or a NOLOGGING tablespace must be specified in the TABLESPACE option.
+- Dropping keys related to invalid shards
+    - When shards are modified, keys associated with the previous shards may remain in the index. If these keys are not removed, they may accumulate and cause a *shard sequence exceed* error. This error typically occurs when shards are frequently changed, and the solution is to rebuild the index.
+- Changing an index from UNUSABLE to USABLE
+    - If a query uses an index that is in the UNUSABLE state, the query fails. Rebuilding the index can resolve this issue.
 
 <a id="af3f1f5a2cd74ec2"></a>
 ### Examples
@@ -7335,6 +7520,30 @@ Alter the tablespace and logging settings of the global secondary index on table
 gSQL> ALTER TABLE T1 ALTER GLOBAL SECONDARY INDEX REBUILD TABLESPACE MEM_DATA_TBS;
 
 gSQL> ALTER TABLE T1 ALTER GLOBAL SECONDARY INDEX REBUILD TABLESPACE MEM_TEMP_TBS;
+```
+
+The following is an example of rebuilding a global secondary index on table T1 using the UNUSABLE option.
+
+```
+gSQL> SELECT NAME, TYPE, USABLE FROM V$RELATION WHERE NAME = 'T1' AND TYPE = 'GLOBAL SECONDARY INDEX';
+
+NAME TYPE                   USABLE
+---- ---------------------- ------
+T1   GLOBAL SECONDARY INDEX FALSE 
+
+1 row selected.
+
+gSQL> ALTER TABLE T1 ALTER GLOBAL SECONDARY INDEX REBUILD UNUSABLE;
+
+Table altered.
+
+gSQL> SELECT NAME, TYPE, USABLE FROM V$RELATION WHERE NAME = 'T1' AND TYPE = 'GLOBAL SECONDARY INDEX';
+
+NAME TYPE                   USABLE
+---- ---------------------- ------
+T1   GLOBAL SECONDARY INDEX TRUE  
+
+1 row selected.
 ```
 
 <a id="d5c28feea660dc76"></a>
@@ -7487,9 +7696,7 @@ The SQL standard does not define the following clauses.
 **SQL standard compatibility**
 
 <a id="b8b9905bd714dfdb"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F381 | Extended schema manipulation | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td>F381</td><td>Extended schema manipulation</td><td align="center">O</td></tr></tbody></table>
 
 <a id="3a8d69c73ed8e799"></a>
 ### For More Information
@@ -9046,7 +9253,7 @@ The key features of table reorganization are as follows:
 <a id="3aa05af83acd92dd"></a>
 ### Examples
 
-The following example executes an &lt;alter table reorganize statement&gt;.
+The following is an example of executing the &lt;alter table reorganize statement&gt;.
 
 ```
 gSQL> ALTER TABLE t1 REORGANIZE;
@@ -9057,12 +9264,12 @@ Table altered.
 <a id="c396909354d5870a"></a>
 ### Compatibility
 
-The SQL standard does not define the concept of reorganize.
+The SQL standard does not define the concept of reorganization.
 
 <a id="b55227ba211b37e6"></a>
 ### For More Information
 
-For details, refer to [ALTER TABLE](#c0fe1090ab6b3bb1).
+Refer to [ALTER TABLE.](#c0fe1090ab6b3bb1)
 
 <a id="24a95716d0044b84"></a>
 ## ALTER TABLE name SET TRIGGER ORDER
@@ -9642,6 +9849,7 @@ It synchronizes the shards of the existing table remotely.
        [ LOGGING | NOLOGGING ]
        [ <scan partition> ] 
        [ <parallel clause> ]
+       [ REUSE ]
     ;
 
 <scan partition> ::= 
@@ -9718,6 +9926,18 @@ It specifies the number of threads to be used for synchronizing the table.
     - The integer can be used starting from 0, with a maximum value of 64.
     - If the integer is omitted, the default value is 0.
     - If the integer is 0, the system determines the optimal value.
+
+<a id="4d4c0afa2c7363cb"></a>
+#### REUSE
+
+Reuses the space occupied by existing segments during synchronization.
+
+
+> 
+> - The segment space is returned to the tablespace only when the scn of the remote table is different.
+> - If a session using the table through @LOCAL_OFFLINE is active, synchronization may fail with a resource busy error.
+> - If an error occurs while reusing a segment during synchronization, the segment becomes unusable.
+> 
 
 <a id="de9a470503fadf2d"></a>
 ### Description
@@ -10020,7 +10240,7 @@ It defines the memory datafile to be added.
 - SIZE &lt;size clause&gt; 
     - For a new file, the initial size is specified using the SIZE clause.
     - An error will occur if the file already exists.
-    - The file size can be specified between 1M and 30G.
+    - The file size can be specified between 4M and 30G.
 
 - REUSE 
     - If the file exists, the REUSE clause is used.
@@ -11791,6 +12011,112 @@ Refer to the following.
 - Viewing audit trail: [AUDIT_TRAIL](../part-02-administration-manual/9-database-information.md#79d9233c8fc99c99)
 
 - Clearing audit trail: [ALTER DATABASE CLEAR AUDIT TRAIL](#a4524ffa1dc98eef)
+
+<a id="c260a6437d4290d3"></a>
+## BULK DELETE FROM
+
+<a id="dad8a89d5802c679"></a>
+### Function
+
+The rows in the table are deleted in multiple transactions.
+
+<a id="c5b7f9f1d7f5c363"></a>
+### Syntax
+
+```
+<bulk delete statement> ::=
+    BULK DELETE [ FROM ] table_name [ [ AS ] alias_name ]
+        [ WHERE <search condition> ]
+        <commit rows clause>
+    ;
+
+<commit rows clause> ::=
+    COMMIT EVERY row_count ROWS
+```
+
+<a id="d4823c8c3af4aec3"></a>
+### Invocation and Access Rules
+
+One of the following privileges is required to perform &lt;bulk delete statement&gt; .
+
+- (DELETE or CONTROL TABLE) ON TABLE for the table
+- (DELETE TABLE or CONTROL SCHEMA) ON SCHEMA for the schema to which the table belongs
+- DELETE ANY TABLE ON DATABASE
+
+<a id="36e0c7750f478606"></a>
+### Syntax Rules and Parameters
+
+<a id="06f6dcd90d4a7f2f"></a>
+#### table_name
+
+It is the name of a target table whose rows are to be deleted.  
+It defines the schema to which the table belongs such as schema_name.table_name.   
+If schema_name is omitted, the default schema name of the user performing the statement is used.
+
+<a id="bd01041b5bc96f9c"></a>
+#### [ AS alias_name ]
+
+It is the alias of table_name.
+
+<a id="dc2b7a6570b1c337"></a>
+#### WHERE &lt;search condition&gt;
+
+It deletes the rows which satisfy WHERE condition.   
+If WHERE condition is omitted, it deletes all rows.   
+For more information about [WHERE](20-sql-references-h-z.md#9476446413c73f97) condition, refer to where clause of [SELECT](20-sql-references-h-z.md#d7ebf6af3421bb2f) statement.
+
+<a id="361c2109076f676f"></a>
+#### &lt;commit rows clause&gt;
+
+Specifies the number of rows to be deleted and committed in each batch.  
+If row_count is set to n, the target records are processed in batches of n records, and the delete and commit operations are repeated for each batch.  
+row_count must be an integer greater than 0.
+
+<a id="bdc2b63af8d7fbf2"></a>
+### Description
+
+<a id="a7995fb76c7607c6"></a>
+#### Difference Between BULK DELETE and DELETE
+
+The BULK DELETE statement deletes records in the same manner as the [DELETE FROM](19-sql-references-c-g.md#49b395482c2c6438) statement.
+
+The BULK DELETE statement operates with auto-commit enabled.   
+It commits the changes after deleting the records, whereas the [DELETE FROM](19-sql-references-c-g.md#49b395482c2c6438) statement does not perform a commit.
+
+If a change to a batch of records fails during BULK DELETE execution, the changes in that batch are not applied, an error occurs, and subsequent operations are terminated.
+
+The BULK DELETE statement supports only base tables.   
+A synonym can be used to execute a BULK DELETE statement on a base table.
+
+The BULK DELETE statement does not support sub-query expressions.  
+The BULK DELETE statement does not support stored functions.  
+The BULK DELETE statement does not support pseudo columns.  
+The BULK DELETE statement does not support non-deterministic expressions that cannot be evaluated as constants.  
+The BULK DELETE statement is not supported for tables that have referential constraints defined.  
+The BULK DELETE statement does not execute DELETE triggers.
+
+<a id="f978bc7122b957a9"></a>
+### Example
+
+The following is an example of executing BULK DELETE statement.
+
+```
+gSQL> BULK DELETE FROM orders
+           WHERE order_date < DATE '2025-01-01'
+           COMMIT EVERY 10000 ROWS;
+
+53000 rows deleted.
+```
+
+<a id="13ed06a32e7a24c3"></a>
+### Compatibility
+
+The SQL standard does not define BULK DELETE statement.
+
+<a id="3249e782d684a3ba"></a>
+### For More Information
+
+Refer to [DELETE FROM](19-sql-references-c-g.md#49b395482c2c6438).
 
 ---
 

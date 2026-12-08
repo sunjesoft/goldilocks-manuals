@@ -3,7 +3,7 @@
 # 57. CYFILE
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/e8ef64243ada8703)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 56. LOGMIRROR](56-logmirror.md) · [전체 목차](../README.md) · [부록 A. SQLSTATE →](../appendices/appendix-01-부록-a-sqlstate.md)
 
@@ -131,7 +131,7 @@ CYFILE은 GOLDILOCKS의 redo log file을 읽어서 이중화를 수행한다. �
 
 - 데이터베이스를 다시 시작해야 한다.
 - 프로퍼티 파일에 해당 내용을 추가하거나 갱신한다.
-    - 프로퍼티 파일: goldilocks.properies.conf
+    - 프로퍼티 파일: goldilocks.properties.conf
     - 프로퍼티 설정: DATA_STORE_MODE = 2
 
 > DATA_STORE_MODE 값이 1일 경우 Concurrent Data Store (CDS)를 의미하고, 2일 경우에는 Transactional Data Store (TDS)를 의미한다.

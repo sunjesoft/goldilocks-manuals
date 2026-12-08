@@ -3,7 +3,7 @@
 # 33. Database Connection
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/ba1cc557b237c16f)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 32. Built-in Package](../part-04-sql-psm-manual/32-built-in-package.md) · [전체 목차](../README.md) · [34. ODBC →](34-odbc.md)
 

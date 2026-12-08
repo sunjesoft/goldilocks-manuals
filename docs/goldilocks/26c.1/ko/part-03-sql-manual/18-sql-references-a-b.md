@@ -3,7 +3,7 @@
 # 18. SQL References (A~B)
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/7e5e0c9e12e61d15)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 17. Built-in Function References](17-built-in-function-references.md) · [전체 목차](../README.md) · [19. SQL References (C~G) →](19-sql-references-c-g.md)
 
@@ -2167,6 +2167,114 @@ SQL 표준에서는 cluster에 대한 개념을 정의하지 않고 있다.
 - [DROP CLUSTER GROUP](19-sql-references-c-g.md#d4612fb5786bb45f)
 - [ALTER TABLE name REBALANCE EXCLUDE CLUSTER GROUP cluster_group_list](#5f2f7d4e4bdedbe5)
 
+<a id="ffb25c3dbd948654"></a>
+## ALTER DATABASE REBUILD INDEXES
+
+<a id="68aa60cf8cf5e243"></a>
+### 기능
+
+시스템에서 사용자가 생성한 모든 인덱스를 재구축 한다. Cluster system 에서는 모든 global secondary index도 함께 재구축한다.
+
+<a id="2adf516120d2b58f"></a>
+### 구문
+
+```
+<alter database rebuild indexes statement> ::=
+    ALTER DATABASE REBUILD [ UNUSABLE ] INDEXES
+       [ ONLINE | OFFLINE ]        
+       [ <parallel clause> ]
+    ;
+
+<parallel clause> ::=
+    NOPARALLEL
+  | PARALLEL [ integer ]
+```
+
+<a id="9d65ae31ad1b1ea4"></a>
+### 사용 범위 및 접근 권한
+
+&lt;alter database rebuild indexes statement&gt; 구문을 수행하려면 사용자에게 ALTER DATABASE ON DATABASE 권한이 있어야 한다.
+
+<a id="0ee6120f6691d97c"></a>
+### 구문 규칙 및 파라미터
+
+<a id="7c96cb727dd59200"></a>
+#### [ UNUSABLE ]
+
+UNUSABLE 상태인 인덱스를 재구축할지 여부를 결정한다.
+
+- UNUSABLE
+    - UNUSABLE 상태인 인덱스만 재구축한다.
+- 생략할 경우, usable 상태와 관계없이 모든 인덱스를 재구축한다.
+
+
+> 
+> - Usable 상태인 인덱스는 재구축하지 않는다.
+> - Cluster system 에서는 인덱스가 unusable 상태인 멤버에서만 해당 인덱스를 재구축한다.
+> 
+
+<a id="a92267df6c3cce5e"></a>
+#### [ ONLINE | OFFLINE ]
+
+인덱스를 재구축할 때 DML을 허용할지 여부를 결정한다.
+
+- ONLINE 
+    - INSERT, UPDATE, DELETE를 허용한다. 
+- OFFLINE 
+    - INSERT, UPDATE, DELETE를 허용하지 않는다.
+- 생략할 경우, 기본값은 ONLINE 이다.
+
+<a id="12cf62c4708f5b46"></a>
+#### &lt;parallel clause&gt;
+
+인덱스 재구축에 사용할 thread의 개수를 지정한다.
+
+- NOPARALLEL
+    - 인덱스를 병렬로 재구축하지 않는다.
+- PARALLEL [integer]
+    - 인덱스를 병렬로 재구축한다.
+    - integer는 0부터 사용할 수 있으며 최대값은 64이다.
+    - integer가 생략된 경우는 0이다.
+    - integer가 0인 경우에는 시스템이 최적값을 결정한다.
+- 명시하지 않을 경우, 기본값은 UNUSABLE 옵션 사용 여부에 따라 결정된다.
+    - UNUSABLE 옵션 사용: 0
+    - UNUSABLE 옵션 미사용: NOPARALLEL
+
+> UNUSABLE 인덱스가 존재하면 해당 인덱스에 접근할 때 에러가 발생한다. 따라서 서비스의 빠른 재개를 위해 UNUSABLE 인덱스를 재구축할 때는 시스템 성능을 최대한 활용하여 재구축을 신속하게 완료할 수 있는 설정을 기본값으로 사용한다.  
+> 반면, USABLE 인덱스를 재구축할 때는 서비스 운영 중 저장 공간을 compaction 하는 것이 목적이므로, 재구축 작업이 서비스에 미치는 영향을 최소화해야 한다. 이에 따라 NOPARALLEL을 기본값으로 사용한다.
+
+<a id="b8d44593513eff91"></a>
+### 설명
+
+시스템에서 사용자가 생성한 모든 인덱스를 재구축하여 인덱스가 사용하는 저장 공간을 줄이고 단편화를 제거한다.  
+모든 인덱스를 재구축하므로 테이블스페이스나 속성을 지정할 수 없다. 테이블스페이스나 속성을 변경하려면 [ALTER INDEX name REBUILD](#56aed70ce2b90a69) 구문을 사용하여 개별 인덱스를 재구축한다.
+
+특정 인덱스의 재구축에 실패하더라도 &lt;alter database rebuild indexes statement&gt; 구문은 계속 진행된다. 또한 재구축에 성공한 인덱스는 rollback 하지 않는다.
+
+<a id="f5e60f7e0763e4c8"></a>
+### 사용 예
+
+다음은 &lt;alter database rebuild indexes statement&gt; 구문을 수행하는 예이다.
+
+```
+gSQL> ALTER DATABASE REBUILD INDEXES;
+
+Database altered.
+```
+
+<a id="2416c28b410c2a0a"></a>
+### 호환성
+
+SQL 표준에서는 cluster에 대한 개념을 정의하지 않고 있다.
+
+<a id="0c77da3c7a159952"></a>
+### 참조
+
+관련 내용은 다음을 참조한다.
+
+- [ALTER INDEX name REBUILD](#56aed70ce2b90a69) 
+- [ALTER TABLE name ALTER GLOBAL SECONDARY INDEX REBUILD](#5941392c8f076e6f)
+
 <a id="233fbcf85decd22e"></a>
 ## ALTER DATABASE RECOVER
 
@@ -2964,6 +3072,7 @@ SQL 표준에서는 ALTER DATABASE 구문을 정의하지 않고 있다.
        [ LOGGING | NOLOGGING ] 
        [ <scan partition> ] 
        [ <parallel clause> ]
+       [ REUSE ]
     ;
 
 <synchronize target> ::= 
@@ -3053,6 +3162,17 @@ shard의 partition 개수를 지정한다.
     - integer가 0인 경우에는 시스템이 최적값을 결정한다.
 
 &lt;synchronize target&gt;에 SEQUENCE만 지정될 경우, 이는 무시된다.
+
+<a id="7997aedf6aace553"></a>
+#### REUSE
+
+Synchronization 중 기존 segment의 공간을 재사용한다.
+
+
+> 
+> - @LOCAL_OFFLINE 으로 해당 테이블을 사용하는 세션이 있으면 synchronization은 resource busy 오류로 실패할 수 있다.
+> - Synchronization 도중에 segment 를 재사용하다가 에러가 발생하면 해당 segment 는 unusable 상태가 된다.
+> 
 
 <a id="13d40c719fcd1d15"></a>
 ### 설명
@@ -3518,6 +3638,7 @@ SQL 표준은 인덱스에 대한 개념을 다루지 않고 있다.
 ```
 <rebuild index statement> ::=
     ALTER INDEX index_name REBUILD
+        [ UNUSABLE ]
         [ ONLINE | OFFLINE ]
         [ <index attributes> [...] ]
         [ TABLESPACE tablespace_name ]
@@ -3570,6 +3691,22 @@ SQL 표준은 인덱스에 대한 개념을 다루지 않고 있다.
 
 대상 인덱스의 이름이다.  
 스키마 이름을 명시할 수 있으며, 생략할 경우 사용자의 기본 스키마 이름이 사용된다.
+
+<a id="5c2f58d10861fd39"></a>
+#### [ UNUSABLE ]
+
+UNUSABLE 상태인 인덱스를 재구축할지 여부를 결정한다.
+
+- UNUSABLE
+    - UNUSABLE 상태인 인덱스만 재구축한다.
+    - UNUSABLE 옵션을 사용할 경우 &lt;physical attribtue clause&gt;와 &lt;segment attr clause&gt;, TABLESPACE 를 지정할 수 없다.
+- 생략할 경우, usable 상태와 관계없이 모든 인덱스를 재구축한다.
+
+
+> 
+> - Usable 상태인 인덱스는 재구축하지 않는다.
+> - Cluster system 에서는 인덱스가 unusable 상태인 멤버에서만 해당 인덱스를 재구축한다.
+> 
 
 <a id="0e085ceab7623010"></a>
 #### [ ONLINE | OFFLINE ]
@@ -3653,7 +3790,12 @@ SQL 표준은 인덱스에 대한 개념을 다루지 않고 있다.
     - integer가 생략되거나 0으로 지정된 경우에는 INDEX_BUILD_PARALLEL_FACTOR 프로퍼티를 따른다. 
     - integer는 0부터 사용할 수 있으며 최대값은 64이다. 
     - 만약 integer나 프로퍼티의 값이 0인 경우에는 시스템이 최적값을 결정한다.
-- 명시하지 않을 경우, 기본값은 NOPARALLEL이다.
+- 명시하지 않을 경우, 기본값은 UNUSABLE 옵션 사용 여부에 따라 결정된다.
+    - UNUSABLE 옵션 사용: 0
+    - UNUSABLE 옵션 미사용: NOPARALLEL
+
+> UNUSABLE 인덱스가 존재하면 해당 인덱스에 접근할 때 에러가 발생한다. 따라서 서비스의 빠른 재개를 위해 UNUSABLE 인덱스를 재구축할 때는 시스템 성능을 최대한 활용하여 재구축을 신속하게 완료할 수 있는 설정을 기본값으로 사용한다.  
+> 반면, USABLE 인덱스를 재구축할 때는 서비스 운영 중 저장 공간을 compaction 하는 것이 목적이므로, 재구축 작업이 서비스에 미치는 영향을 최소화해야 한다. 이에 따라 NOPARALLEL을 기본값으로 사용한다.
 
 <a id="99cfed40ef74258a"></a>
 #### TABLESPACE tablespace_name
@@ -3685,6 +3827,9 @@ SQL 표준은 인덱스에 대한 개념을 다루지 않고 있다.
     - NOLOGGING 인덱스로 변경하려면, temporary tablespace 또는 nologging tablespace를 TABLESPACE 옵션에 지정해줘야 한다.
 - 유효하지 않은 shard 관련 key들을 제거
     - Shard가 변경되는 작업을 수행한 경우, 변경되기 전 shard와 관련된 key들이 인덱스에 남아있을 수 있다. 이것들을 제거하지 않고 쌓아두면 shard sequence exceed 에러가 발생할 수 있다. 이 문제는 shard가 빈번하게 변경되는 경우에 발생하는데, 인덱스를 재구축하는 방식으로 해결할 수 있다.
+- UNUSABLE 상태의 인덱스를 USABLE 상태로 변경
+    - 질의에 사용되는 인덱스가 UNUSABLE 상태이면 질의 수행에 실패한다. 이 경우 인덱스를 재구축하여 문제를 해결할 수 있다.
+    - 단, 제약 조건을 위반한 경우 인덱스 재구축에 실패할 수 있다.
 
 <a id="356909bdabeb7813"></a>
 ### 사용 예
@@ -3707,6 +3852,38 @@ SELECT INDEX_NAME, TABLESPACE_NAME FROM INDEXES AS IDX, TABLESPACES AS TBS WHERE
 INDEX_NAME TABLESPACE_NAME
 ---------- ---------------
 T1X        MEM_DATA_TBS   
+
+1 row selected.
+```
+
+다음은 UNUSABLE 옵션으로 인덱스를 재구축하는 예이다.
+
+```
+gSQL> SELECT NAME, USABLE FROM V$RELATION WHERE NAME = 'T1X';
+
+NAME USABLE
+---- ------
+T1X  FALSE 
+
+1 row selected.
+
+gSQL> SELECT NAME, USABLE FROM V$RELATION WHERE NAME = 'T1X';
+
+NAME USABLE
+---- ------
+T1X  FALSE 
+
+1 row selected.
+
+gSQL> ALTER INDEX t1X REBUILD UNUSABLE;
+
+Index altered.
+
+gSQL> SELECT NAME, USABLE FROM V$RELATION WHERE NAME = 'T1X';
+
+NAME USABLE
+---- ------
+T1X  TRUE  
 
 1 row selected.
 ```
@@ -4303,10 +4480,7 @@ SQL 표준에서는 CACHE/ NO CACHE 절을 정의하지 않고 있다.
 **SQL 표준 호환성**
 
 <a id="1007f4428657d0fc"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T176 | Sequence generator support | O |
-| T177 | Sequence generator support: simple restart option | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T176</td><td align="left">Sequence generator support</td><td align="center">O</td></tr><tr><td align="left">T177</td><td align="left">Sequence generator support: simple restart option</td><td align="center">O</td></tr></tbody></table>
 
 <a id="a622696ef1a21eed"></a>
 ### 참조
@@ -4393,7 +4567,7 @@ SQL 표준에서는 global temporary table, global temporary index의 segment ca
 <a id="ecfabeb17f6c8649"></a>
 #### TO DEFAULT
 
-세션 프로퍼티 값을 시스템 프로퍼티 값으로 설정한다.
+세션 프로퍼티 값을 시스템에 접속했던 당시의 초기값으로 되돌린다.
 
 <a id="85e2903a0e490f4e"></a>
 ### 설명
@@ -4566,7 +4740,7 @@ CHECKPOINT는 commit 된 트랜잭션들이 변경한 모든 데이터가 디스
 <a id="9dd76113132b511a"></a>
 ### 설명
 
-체크포인트 (checkpoint) 연산은 commit 된 트랜잭션들이 변경한 모든 내용을 디스크에 기록함으로써 시스템 장애시 신속한 복구를 가능하게 한다.
+체크포인트 (checkpoint) 연산은 commit 된 트랜잭션들이 변경한 모든 내용을 디스크에 기록함으로써 시스템 장애 시 신속한 복구를 가능하게 한다.
 
 <a id="23b405f6c06e68b8"></a>
 ### 사용 예
@@ -5075,7 +5249,7 @@ SQL 표준에서는 정의하지 않고 있다.
 <a id="6b2c804d09ecc899"></a>
 #### &lt;alter system database clause&gt;
 
-- MOUNT DATATABASE
+- MOUNT DATABASE
     - 데이터베이스를 시스템에 마운트한다. 
 - OPEN DATABASE
     - 데이터베이스를 서비스 가능한 상태로 변경한다.
@@ -5596,7 +5770,7 @@ Cluster 환경에서 테이블의 shard를 재배치하거나 정합성이 깨�
 자세한 내용은 [ALTER TABLE REBALANCE](#4dcbc8cc43487ef2) 구문을 참조한다.
 
 <a id="b8dd04947a244392"></a>
-#### &lt;alter table reorganize statement&gt;
+#### &lt;alter table reorganize statement&gt; 
 
 테이블을 물리적으로 재구성한다.  
 자세한 내용은 [ALTER TABLE name REORGANIZE](#b33b38d54cfadfd0) 구문을 참조한다.
@@ -5738,7 +5912,7 @@ COLUMN 예약어는 생략할 수 있다.
 
 Column을 정의할 때 DEFAULT 절을 명시할 경우, 모든 row의 기본값을 추가되는 column에 저장한다.  
 Column을 정의할 때 &lt;identity column specification&gt; 절을 명시한 경우, 모든 row 각각의 자동 생성값을 추가되는 column에 저장한다.   
-Column을 정의할 때 NOT NULL 제약 조건을 함께 명시한 경우, 테이블을 비우거나 DEFALUT 절 또는 &lt;identity column specification&gt; 절을 함께 기술해야 한다.
+Column을 정의할 때 NOT NULL 제약 조건을 함께 명시한 경우, 테이블을 비우거나 DEFAULT 절 또는 &lt;identity column specification&gt; 절을 함께 기술해야 한다.
 
 <a id="a8bce7d0996cc9b0"></a>
 #### ( &lt;column definition&gt; [, ...] )
@@ -5933,9 +6107,7 @@ Commit complete.
 **SQL 표준 호환성**
 
 <a id="65639aa7a0c59f24"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F381 | Extended schema manipulation | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F381</td><td align="left">Extended schema manipulation</td><td align="center">O</td></tr></tbody></table>
 
 <a id="dc9f9b87d055abdf"></a>
 ### 참조
@@ -6666,17 +6838,7 @@ Table altered.
 **SQL 표준 호환성**
 
 <a id="3bbbbef8c47f8258"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F381 | Extended schema manipulation | X |
-| F382 | Alter column data type | O |
-| F383 | Set column not null clause | O |
-| F384 | Drop identity property value | O |
-| F385 | Drop column generation expression clause | X |
-| F386 | Set identity column generation clause | O |
-| S043 | Enhanced reference types | X |
-| T174 | Identity columns | O |
-| T178 | Identity columns: simple restart option | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F381</td><td align="left">Extended schema manipulation</td><td align="center">X</td></tr><tr><td align="left">F382</td><td align="left">Alter column data type</td><td align="center">O</td></tr><tr><td align="left">F383</td><td align="left">Set column not null clause</td><td align="center">O</td></tr><tr><td align="left">F384</td><td align="left">Drop identity property value</td><td align="center">O</td></tr><tr><td align="left">F385</td><td align="left">Drop column generation expression clause</td><td align="center">X</td></tr><tr><td align="left">F386</td><td align="left">Set identity column generation clause</td><td align="center">O</td></tr><tr><td align="left">S043</td><td align="left">Enhanced reference types</td><td align="center">X</td></tr><tr><td align="left">T174</td><td align="left">Identity columns</td><td align="center">O</td></tr><tr><td align="left">T178</td><td align="left">Identity columns: simple restart option</td><td align="center">O</td></tr></tbody></table>
 
 <a id="d68bd57bd8466da9"></a>
 ### 참조
@@ -6820,9 +6982,7 @@ SQL 표준에서는 다음과 같은 절을 정의하지 않고 있다.
 **SQL 표준 호환성**
 
 <a id="02a589599b65ee98"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F492 | Optional table constraint enforcement | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td>F492</td><td>Optional table constraint enforcement</td><td align="center">O</td></tr></tbody></table>
 
 <a id="71b8f952e7d629e8"></a>
 ## ALTER TABLE name ALTER GLOBAL SECONDARY INDEX
@@ -7162,6 +7322,7 @@ Global secondary index를 재구축한다.
 ```
 <global secondary index rebuild statement> ::=
     ALTER TABLE table_name ALTER GLOBAL SECONDARY INDEX REBUILD
+        [ UNUSABLE ]
         [ ONLINE | OFFLINE ]
         [ <index attributes> [...] ]
         [ TABLESPACE tablespace_name ]
@@ -7212,6 +7373,22 @@ Global secondary index를 재구축한다.
 
 인덱스를 재구축할 테이블 이름이다.   
 schema_name.table_name과 같이 테이블이 소속한 스키마를 정의할 수 있는데 schema_name을 생략할 경우 구문을 수행하는 사용자의 기본 스키마 이름이 사용된다.
+
+<a id="bb1ddb717c770ed3"></a>
+#### [ UNUSABLE ]
+
+UNUSABLE 상태인 인덱스를 재구축할지 여부를 결정한다.
+
+- UNUSABLE
+    - UNUSABLE 상태인 인덱스만 재구축한다.
+    - UNUSABLE 옵션을 사용할 경우 &lt;physical attribtue clause&gt;와 &lt;segment attr clause&gt;, TABLESPACE 를 지정할 수 없다.
+- 생략할 경우, 해당 인덱스의 usable 상태와 관계없이 재구축한다.
+
+
+> 
+> - Usable 상태인 인덱스는 재구축하지 않는다.
+> - Cluster system 에서는 인덱스가 unusable 상태인 멤버에서만 해당 인덱스를 재구축한다.
+> 
 
 <a id="ac1fac5ec7a95983"></a>
 #### [ ONLINE | OFFLINE ]
@@ -7288,14 +7465,19 @@ schema_name.table_name과 같이 테이블이 소속한 스키마를 정의할 �
 
 인덱스 재구축되는 동안 사용될 thread의 개수를 지정한다.
 
-- NOPARALLEL 
-    - 인덱스를 병렬로 재구축하지 않는다. 
-- PARALLEL [integer] 
-    - 인덱스를 병렬로 재구축한다. 
-    - integer가 생략되거나 0으로 지정된 경우에는 INDEX_BUILD_PARALLEL_FACTOR 프로퍼티를 따른다. 
-    - integer는 0부터 사용할 수 있으며 최대값은 64이다. 
+- NOPARALLEL
+    - 인덱스를 병렬로 재구축하지 않는다.
+- PARALLEL [integer]
+    - 인덱스를 병렬로 재구축한다.
+    - integer가 생략되거나 0으로 지정된 경우에는 INDEX_BUILD_PARALLEL_FACTOR 프로퍼티를 따른다.
+    - integer는 0부터 사용할 수 있으며 최대값은 64이다.
     - 만약 integer나 프로퍼티의 값이 0인 경우에는 시스템이 최적값을 결정한다.
-- 명시하지 않을 경우, 기본값은 NOPARALLEL이다.
+- 명시하지 않을 경우, 기본값은 UNUSABLE 옵션 사용 여부에 따라 결정된다.
+    - UNUSABLE 옵션 사용: 0
+    - UNUSABLE 옵션 미사용: NOPARALLEL
+
+> UNUSABLE 인덱스가 존재하면 해당 인덱스에 접근할 때 에러가 발생한다. 따라서 서비스의 빠른 재개를 위해 UNUSABLE 인덱스를 재구축할 때는 시스템 성능을 최대한 활용하여 재구축을 신속하게 완료할 수 있는 설정을 기본값으로 사용한다.  
+> 반면, USABLE 인덱스를 재구축할 때는 서비스 운영 중 저장 공간을 compaction 하는 것이 목적이므로, 재구축 작업이 서비스에 미치는 영향을 최소화해야 한다. 이에 따라 NOPARALLEL을 기본값으로 사용한다.
 
 <a id="e423d319d417fc35"></a>
 #### TABLESPACE tablespace_name
@@ -7326,6 +7508,10 @@ schema_name.table_name과 같이 테이블이 소속한 스키마를 정의할 �
     - TABLESPACE 옵션을 사용하여 이미 생성된 인덱스의 로깅 설정을 변경할 수 있다.
     - LOGGING 인덱스로 변경하려는 경우, data tablespace를 TABLESPACE 옵션에 지정해줘야 한다.
     - NOLOGGING 인덱스로 변경하려는 경우, temporary tablespace 또는 nologging tablespace를 TABLESPACE 옵션에 지정해줘야 한다.
+- 유효하지 않은 shard 관련 key들을 제거
+    - Shard가 변경되는 작업을 수행한 경우, 변경되기 전 shard와 관련된 key들이 인덱스에 남아있을 수 있다. 이것들을 제거하지 않고 쌓아두면 shard sequence exceed 에러가 발생할 수 있다. 이 문제는 shard가 빈번하게 변경되는 경우에 발생하는데, 인덱스를 재구축하는 방식으로 해결할 수 있다.
+- UNUSABLE 상태의 인덱스를 USABLE 상태로 변경
+    - 질의에 사용되는 인덱스가 UNUSABLE 상태이면 질의 수행에 실패한다. 이 경우 인덱스를 재구축하여 문제를 해결할 수 있다.
 
 <a id="bdaa3b703affb9bc"></a>
 ### 사용 예
@@ -7342,6 +7528,30 @@ gSQL> ALTER TABLE T1 ALTER GLOBAL SECONDARY INDEX REBUILD;
 gSQL> ALTER TABLE T1 ALTER GLOBAL SECONDARY INDEX REBUILD TABLESPACE MEM_DATA_TBS;
 
 gSQL> ALTER TABLE T1 ALTER GLOBAL SECONDARY INDEX REBUILD TABLESPACE MEM_TEMP_TBS;
+```
+
+다음은 UNUSABLE 옵션으로 테이블 T1의 global secondary index를 재구축하는 예이다.
+
+```
+gSQL> SELECT NAME, TYPE, USABLE FROM V$RELATION WHERE NAME = 'T1' AND TYPE = 'GLOBAL SECONDARY INDEX';
+
+NAME TYPE                   USABLE
+---- ---------------------- ------
+T1   GLOBAL SECONDARY INDEX FALSE 
+
+1 row selected.
+
+gSQL> ALTER TABLE T1 ALTER GLOBAL SECONDARY INDEX REBUILD UNUSABLE;
+
+Table altered.
+
+gSQL> SELECT NAME, TYPE, USABLE FROM V$RELATION WHERE NAME = 'T1' AND TYPE = 'GLOBAL SECONDARY INDEX';
+
+NAME TYPE                   USABLE
+---- ---------------------- ------
+T1   GLOBAL SECONDARY INDEX TRUE  
+
+1 row selected.
 ```
 
 <a id="e7141cda5adb90b6"></a>
@@ -7494,9 +7704,7 @@ SQL 표준에서는 다음과 같은 절을 정의하지 않고 있다.
 **SQL 표준 호환성**
 
 <a id="5179e4be967337ba"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F381 | Extended schema manipulation | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td>F381</td><td>Extended schema manipulation</td><td align="center">O</td></tr></tbody></table>
 
 <a id="ea30e9c059afb121"></a>
 ### 참조
@@ -9649,6 +9857,7 @@ SQL 표준에서는 테이블의 물리적 속성에 대하여 정의하지 않�
        [ LOGGING | NOLOGGING ]
        [ <scan partition> ] 
        [ <parallel clause> ]
+       [ REUSE ]
     ;
 
 <scan partition> ::= 
@@ -9725,6 +9934,18 @@ shard의 partition 개수를 지정한다.
     - integer는 0부터 사용할 수 있으며 최대값은 64이다. 
     - integer가 생략된 경우는 0이다. 
     - integer가 0인 경우에는 시스템이 최적값을 결정한다.
+
+<a id="1ce7ff6b955e86c5"></a>
+#### REUSE
+
+Synchronization 중 기존 segment의 공간을 재사용한다.
+
+
+> 
+> - 원격 table 의 scn 이 다른 경우에만 segment 공간을 tablespace 에 반납한다.
+> - @LOCAL_OFFLINE 으로 해당 테이블을 사용하는 세션이 있으면 synchronization은 resource busy 오류로 실패할 수 있다.
+> - Synchronization 도중에 segment 를 재사용하다가 에러가 발생하면 해당 segment 는 unusable 상태가 된다.
+> 
 
 <a id="777ba4d17d1af6f0"></a>
 ### 설명
@@ -10028,7 +10249,7 @@ SQL 표준에서는 테이블스페이스 개념을 정의하지 않고 있다.
 - SIZE &lt;size clause&gt; 
     - 새로운 파일일 경우 SIZE 절을 이용해 초기 크기를 지정한다. 
     - 파일이 이미 존재할 경우 에러가 발생한다. 
-    - 파일의 크기는 최소 1 M ~ 최대 30 G 까지 지정할 수 있다.
+    - 파일의 크기는 최소 4 M ~ 최대 30 G 까지 지정할 수 있다.
 
 - REUSE 
     - 이미 존재하는 파일일 경우 REUSE 절을 이용한다. 
@@ -11803,6 +12024,111 @@ SQL 표준에는 audit policy가 없다.
 - Audit trail 조회: [AUDIT_TRAIL](../part-02-administration-manual/9-database-information.md#28a87ad95b910b03)
 
 - Audit trail 소거: [ALTER DATABASE CLEAR AUDIT TRAIL](#f4b53fa2e7dce2b7)
+
+<a id="4a4e3de7b335ecf1"></a>
+## BULK DELETE FROM
+
+<a id="79def63d3825af78"></a>
+### 기능
+
+테이블의 row들을 여러 트랜잭션으로 나누어 삭제한다.
+
+<a id="54be3a7c09c91e31"></a>
+### 구문
+
+```
+<bulk delete statement> ::=
+    BULK DELETE [ FROM ] table_name [ [ AS ] alias_name ]
+        [ WHERE <search condition> ]
+        <commit rows clause>
+    ;
+
+<commit rows clause> ::=
+    COMMIT EVERY row_count ROWS
+```
+
+<a id="d4a7089fb7c65315"></a>
+### 사용 범위 및 접근 권한
+
+&lt;bulk delete statement&gt; 구문을 수행하려면 사용자에게 다음 권한 중 하나가 있어야 한다.
+
+- 테이블에 대해 (DELETE 또는 CONTROL TABLE) ON TABLE 
+- 테이블이 속한 스키마에 대해 (DELETE TABLE 또는 CONTROL SCHEMA) ON SCHEMA 
+- DELETE ANY TABLE ON DATABASE
+
+<a id="e4fc0e5b25f7ae35"></a>
+### 구문 규칙 및 파라미터
+
+<a id="b4bf7b9f77c2c036"></a>
+#### table_name
+
+Row를 삭제할 대상 테이블의 이름이다.   
+schema_name.table_name과 같이 테이블이 소속한 스키마를 정의할 수 있는데 schema_name을 생략할 경우 구문을 수행하는 사용자의 기본 스키마 이름이 사용된다.
+
+<a id="71b7ef62f7974a09"></a>
+#### [ AS alias_name ]
+
+table_name의 alias 이다.
+
+<a id="18fd7eccb6588952"></a>
+#### WHERE &lt;search condition&gt;
+
+WHERE 조건을 만족하는 row를 삭제한다.  
+WHERE 조건을 명시하지 않은 경우, 모든 row를 삭제한다.  
+WHERE 조건의 자세한 내용은 [SELECT](20-sql-references-h-z.md#2070458035e417b9) 구문의 [where clause](20-sql-references-h-z.md#74a33d522dd6bfcc)를 참조한다.
+
+<a id="cbd6e6c293c404fa"></a>
+#### &lt;commit rows clause&gt;
+
+Delete 및 commit 대상 단위인 row의 개수를 지정한다.   
+row_count가 n 인 경우 대상 레코드를 n개 레코드 단위로 묶어 delete와 commit 수행을 반복한다.   
+row_count는 0 보다 큰 정수여야 한다.
+
+<a id="a5dd321e6cf6fe19"></a>
+### 설명
+
+<a id="3c4648cf87d590ce"></a>
+#### BULK DELETE 구문과 DELETE 구문의 차이점
+
+BULK DELETE 구문은 [DELETE FROM](19-sql-references-c-g.md#ef8408aa8bc980db)과 동일한 방법으로 레코드를 삭제한다.
+
+BULK DELETE 구문은 AUTO COMMIT으로 동작한다.   
+BULK DELETE 구문은 레코드 삭제 후에 COMMIT도 수행하지만 [DELETE FROM](19-sql-references-c-g.md#ef8408aa8bc980db) 은 COMMIT을 수행하지 않는다.
+
+BULK DELETE 수행 중 일부 단위 레코드의 변경에 실패하면 해당 변경 내용은 반영되지 않고 에러가 발생하며, 이후 작업은 중단된다.
+
+BULK DELETE는 base table만 지원한다.   
+Base table에 대한 synonym을 사용하여 BULK DELETE를 수행할 수도 있다.
+
+BULK DELETE 구문에서는 sub-query expression을 지원하지 않는다.  
+BULK DELETE 구문에서는 stored function을 지원하지 않는다.  
+BULK DELETE 구문에서는 pseudo column을 지원하지 않는다.  
+BULK DELETE 구문에서는 상수화 할 수 없는 non-deterministic expression을 지원하지 않는다.  
+BULK DELETE 대상 테이블에 referential constraint가 정의된 경우 BULK DELETE를 지원하지 않는다.  
+BULK DELETE 구문은 DELETE trigger 를 실행하지 않는다.
+
+<a id="79b75b5e4b1cbf71"></a>
+### 사용 예
+
+다음은 BULK DELETE 구문을 사용하는 예이다.
+
+```
+gSQL> BULK DELETE FROM orders
+           WHERE order_date < DATE '2025-01-01'
+           COMMIT EVERY 10000 ROWS;
+
+53000 rows deleted.
+```
+
+<a id="753ef09dd9bb1c13"></a>
+### 호환성
+
+SQL 표준은 BULK DELETE 구문을 정의하지 않고 있다.
+
+<a id="92a678d2a7c266e8"></a>
+### 참조
+
+관련 내용은 [DELETE FROM](19-sql-references-c-g.md#ef8408aa8bc980db)을 참조한다.
 
 ---
 

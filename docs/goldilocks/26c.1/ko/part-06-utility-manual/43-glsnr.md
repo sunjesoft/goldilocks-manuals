@@ -3,7 +3,7 @@
 # 43. glsnr
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/45fbbb5be8315566)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 42. gcreatedb](42-gcreatedb.md) · [전체 목차](../README.md) · [44. gsql/gsqlnet (Interactive SQL Tool) →](44-gsql-gsqlnet-interactive-sql-tool.md)
 

@@ -3,7 +3,7 @@
 # 31. PSM SQL References
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/6c0d3b246860ad61)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 30. PSM Language Element References](30-psm-language-element-references.md) · [전체 목차](../README.md) · [32. Built-in Package →](32-built-in-package.md)
 
@@ -65,9 +65,7 @@ SQL 표준에서는 CREATE를 수행할 때 지정된 characteristic들을 변�
 **SQL 표준 호환성**
 
 <a id="6bda7b2ad3b31aa5"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F381 | Extended schema manipulation | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F381</td><td align="left">Extended schema manipulation</td><td align="center">O</td></tr></tbody></table>
 
 <a id="10d106f3bae1231e"></a>
 ### 참조
@@ -78,7 +76,7 @@ SQL 표준에서는 CREATE를 수행할 때 지정된 characteristic들을 변�
 - [DROP FUNCTION](#799b77ea31fecf81)
 
 <a id="9412a5205d4edae2"></a>
-## ALTER PACKAGE
+## ALTER PACKAGE 
 
 <a id="7e90b3fdbdb650d4"></a>
 ### 기능
@@ -266,9 +264,7 @@ SQL 표준에서는 CREATE를 수행할 때 지정된 characteristic들을 변�
 **SQL 표준 호환성**
 
 <a id="be2d364be08762e9"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F381 | Extended schema manipulation | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F381</td><td align="left">Extended schema manipulation</td><td align="center">O</td></tr></tbody></table>
 
 <a id="c4a097a0dc78c845"></a>
 ### 참조
@@ -279,7 +275,7 @@ SQL 표준에서는 CREATE를 수행할 때 지정된 characteristic들을 변�
 - [DROP PROCEDURE](#47bed13ab733e3a0)
 
 <a id="7ef86e0333181a4e"></a>
-## ALTER TRIGGER name COMPILE
+## ALTER TRIGGER name COMPILE 
 
 <a id="5ebb67f8661b4caa"></a>
 ### 기능
@@ -977,42 +973,7 @@ SQL 표준에서는 OR REPLACE 절을 정의하지 않고 있다.
 **SQL 표준 호환성**
 
 <a id="37353d1264fd3e31"></a>
-| Feature ID | 설명 | 지원여부 |
-| --- | --- | --- |
-| T471 | Result sets return value | X |
-| T341 | Overloading of SQL-invoked functions and SQL-invoked procedures | X |
-| S023 | Basic structured types | X |
-| S241 | Transform functions | X |
-| S024 | Enhanced structured types | X |
-| T571 | Array-returning external SQL-invoked functions | X |
-| T572 | Multiset-returning external SQL-invoked functions | X |
-| S201 | SQL routines on arrays | X |
-| S202 | SQL-invoked routines on multisets | X |
-| T323 | Explicit security for external routines | X |
-| S231 | Structured type locators | X |
-| S232 | Array locators | X |
-| S233 | Multiset locators | X |
-| T041 | Basic LOB data type support | X |
-| S027 | Create method by specific method name | X |
-| T041 | Basic LOB data type support | X |
-| T324 | Explicit security for SQL routines | O |
-| T326 | Table functions | O |
-| T651 | SQL-schema statements in SQL routines | X |
-| T652 | SQL-dynamic statements in SQL routines | O |
-| T653 | SQL-schema statements in external routines | X |
-| T654 | SQL-dynamic statements in external routines | X |
-| T655 | Cyclically dependent routines | X |
-| T272 | Enhanced savepoint management | X |
-| T522 | Default values for IN parameters of SQL-invoked procedures | O |
-| B121 | Routine language Ada | X |
-| B122 | Routine language C | O |
-| B123 | Routine language COBOL | X |
-| B124 | Routine language Fortran | X |
-| B125 | Routine language MUMPS | X |
-| B126 | Routine language Pascal | X |
-| B127 | Routine language PL/I | X |
-| B128 | Routine language SQL | O |
-| B129 | Routine language Ada: VARCHAR and NUMERIC support | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원여부</th></tr></thead><tbody><tr><td align="left" valign="middle">T471</td><td align="left" valign="middle">Result sets return value</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T341</td><td align="left" valign="middle">Overloading of SQL-invoked functions and SQL-invoked procedures</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S023</td><td align="left" valign="middle">Basic structured types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S241</td><td align="left" valign="middle">Transform functions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S024</td><td align="left" valign="middle">Enhanced structured types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T571</td><td align="left" valign="middle">Array-returning external SQL-invoked functions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T572</td><td align="left" valign="middle">Multiset-returning external SQL-invoked functions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S201</td><td align="left" valign="middle">SQL routines on arrays</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S202</td><td align="left" valign="middle">SQL-invoked routines on multisets</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T323</td><td align="left" valign="middle">Explicit security for external routines</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S231</td><td align="left" valign="middle">Structured type locators</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S232</td><td align="left" valign="middle">Array locators</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S233</td><td align="left" valign="middle">Multiset locators</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T041</td><td align="left" valign="middle">Basic LOB data type support</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S027</td><td align="left" valign="middle">Create method by specific method name</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T041</td><td align="left" valign="middle">Basic LOB data type support</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T324</td><td align="left" valign="middle">Explicit security for SQL routines</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T326</td><td align="left" valign="middle">Table functions</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T651</td><td align="left" valign="middle">SQL-schema statements in SQL routines</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T652</td><td align="left" valign="middle">SQL-dynamic statements in SQL routines</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T653</td><td align="left" valign="middle">SQL-schema statements in external routines</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T654</td><td align="left" valign="middle">SQL-dynamic statements in external routines</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T655</td><td align="left" valign="middle">Cyclically dependent routines</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T272</td><td align="left" valign="middle">Enhanced savepoint management</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T522</td><td align="left" valign="middle">Default values for IN parameters of SQL-invoked procedures</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">B121</td><td align="left" valign="middle">Routine language Ada</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">B122</td><td align="left" valign="middle">Routine language C</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">B123</td><td align="left" valign="middle">Routine language COBOL</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">B124</td><td align="left" valign="middle">Routine language Fortran</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">B125</td><td align="left" valign="middle">Routine language MUMPS</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">B126</td><td align="left" valign="middle">Routine language Pascal</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">B127</td><td align="left" valign="middle">Routine language PL/I</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">B128</td><td align="left" valign="middle">Routine language SQL</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">B129</td><td align="left" valign="middle">Routine language Ada: VARCHAR and NUMERIC support</td><td align="center" valign="middle">X</td></tr></tbody></table>
 
 <a id="a9c8c550aefc23f0"></a>
 ### 참조
@@ -1585,42 +1546,7 @@ SQL 표준에서는 다음과 같은 절을 정의하지 않고 있다.
 **SQL 표준 호환성**
 
 <a id="2f01b2b14687a28b"></a>
-| Feature ID | 설명 | 지원여부 |
-| --- | --- | --- |
-| T471 | Result sets return value | X |
-| T341 | Overloading of SQL-invoked functions and SQL-invoked procedures | X |
-| S023 | Basic structured types | X |
-| S241 | Transform functions | X |
-| S024 | Enhanced structured types | X |
-| T571 | Array-returning external SQL-invoked functions | X |
-| T572 | Multiset-returning external SQL-invoked functions | X |
-| S201 | SQL routines on arrays | X |
-| S202 | SQL-invoked routines on multisets | X |
-| T323 | Explicit security for external routines | X |
-| S231 | Structured type locators | X |
-| S232 | Array locators | X |
-| S233 | Multiset locators | X |
-| T041 | Basic LOB data type support | X |
-| S027 | Create method by specific method name | X |
-| T041 | Basic LOB data type support | X |
-| T324 | Explicit security for SQL routines | O |
-| T326 | Table functions | O |
-| T651 | SQL-schema statements in SQL routines | X |
-| T652 | SQL-dynamic statements in SQL routines | O |
-| T653 | SQL-schema statements in external routines | X |
-| T654 | SQL-dynamic statements in external routines | X |
-| T655 | Cyclically dependent routines | X |
-| T272 | Enhanced savepoint management | X |
-| T522 | Default values for IN parameters of SQL-invoked procedures | O |
-| B121 | Routine language Ada | X |
-| B122 | Routine language C | O |
-| B123 | Routine language COBOL | X |
-| B124 | Routine language Fortran | X |
-| B125 | Routine language MUMPS | X |
-| B126 | Routine language Pascal | X |
-| B127 | Routine language PL/I | X |
-| B128 | Routine language SQL | O |
-| B129 | Routine language Ada: VARCHAR and NUMERIC support | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원여부</th></tr></thead><tbody><tr><td align="left" valign="middle">T471</td><td align="left" valign="middle">Result sets return value</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T341</td><td align="left" valign="middle">Overloading of SQL-invoked functions and SQL-invoked procedures</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S023</td><td align="left" valign="middle">Basic structured types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S241</td><td align="left" valign="middle">Transform functions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S024</td><td align="left" valign="middle">Enhanced structured types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T571</td><td align="left" valign="middle">Array-returning external SQL-invoked functions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T572</td><td align="left" valign="middle">Multiset-returning external SQL-invoked functions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S201</td><td align="left" valign="middle">SQL routines on arrays</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S202</td><td align="left" valign="middle">SQL-invoked routines on multisets</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T323</td><td align="left" valign="middle">Explicit security for external routines</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S231</td><td align="left" valign="middle">Structured type locators</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S232</td><td align="left" valign="middle">Array locators</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S233</td><td align="left" valign="middle">Multiset locators</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T041</td><td align="left" valign="middle">Basic LOB data type support</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S027</td><td align="left" valign="middle">Create method by specific method name</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T041</td><td align="left" valign="middle">Basic LOB data type support</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T324</td><td align="left" valign="middle">Explicit security for SQL routines</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T326</td><td align="left" valign="middle">Table functions</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T651</td><td align="left" valign="middle">SQL-schema statements in SQL routines</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T652</td><td align="left" valign="middle">SQL-dynamic statements in SQL routines</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T653</td><td align="left" valign="middle">SQL-schema statements in external routines</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T654</td><td align="left" valign="middle">SQL-dynamic statements in external routines</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T655</td><td align="left" valign="middle">Cyclically dependent routines</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T272</td><td align="left" valign="middle">Enhanced savepoint management</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T522</td><td align="left" valign="middle">Default values for IN parameters of SQL-invoked procedures</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">B121</td><td align="left" valign="middle">Routine language Ada</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">B122</td><td align="left" valign="middle">Routine language C</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">B123</td><td align="left" valign="middle">Routine language COBOL</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">B124</td><td align="left" valign="middle">Routine language Fortran</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">B125</td><td align="left" valign="middle">Routine language MUMPS</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">B126</td><td align="left" valign="middle">Routine language Pascal</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">B127</td><td align="left" valign="middle">Routine language PL/I</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">B128</td><td align="left" valign="middle">Routine language SQL</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">B129</td><td align="left" valign="middle">Routine language Ada: VARCHAR and NUMERIC support</td><td align="center" valign="middle">X</td></tr></tbody></table>
 
 <a id="fe9d4146fd8822ba"></a>
 ### 참조
@@ -1783,7 +1709,7 @@ REFERENCING 구문 뒤에는 다음과 같이 선언할 수 있으며, 중복 �
     - INSERT 또는 UPDATE가 수행된 이후의 개별 row 데이터를 참조할 수 있는 변수이다.
 
 OLD transition table, NEW transition table, OLD transition variable, NEW transition variable 이름은 중복해서 지정할 수 없다.  
-사용자가 선언한 transition table 또는 transition varible은 &lt;triggered action&gt; 내에서만 사용할 수 있다.
+사용자가 선언한 transition table 또는 transition variable은 &lt;triggered action&gt; 내에서만 사용할 수 있다.
 
 - Transition table
     - DML 수행으로 변경된 row들의 집합을 table 형태로 제공한다.
@@ -2209,17 +2135,7 @@ EMP_ID OLD_SALARY NEW_SALARY LOG_TIME
 **SQL 표준 호환성**
 
 <a id="95ed281934a71530"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T200 | Trigger DDL | O |
-| T211 | Basic trigger capability | O |
-| T212 | Enhanced trigger capability | O |
-| T213 | INSTEAD OF triggers | X |
-| T214 | BEFORE triggers | O |
-| T215 | AFTER triggers | O |
-| T216 | Ability to require true search condition before trigger is invoked | O |
-| T217 | TRIGGER privilege | O |
-| T218 | Multiple triggers for the same event executed in the order created | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left" valign="middle">T200</td><td align="left" valign="middle">Trigger DDL</td><td align="center" valign="middle">O</td></tr><tr><td valign="middle">T211</td><td valign="middle">Basic trigger capability</td><td align="center" valign="middle">O</td></tr><tr><td valign="middle">T212</td><td valign="middle">Enhanced trigger capability</td><td align="center" valign="middle">O</td></tr><tr><td valign="middle">T213</td><td valign="middle">INSTEAD OF triggers</td><td align="center" valign="middle">X</td></tr><tr><td valign="middle">T214</td><td valign="middle">BEFORE triggers</td><td align="center" valign="middle">O</td></tr><tr><td valign="middle">T215</td><td valign="middle">AFTER triggers</td><td align="center" valign="middle">O</td></tr><tr><td valign="middle">T216</td><td valign="middle">Ability to require true search condition before trigger is invoked</td><td align="center" valign="middle">O</td></tr><tr><td valign="middle">T217</td><td valign="middle">TRIGGER privilege</td><td align="center" valign="middle">O</td></tr><tr><td valign="middle">T218</td><td valign="middle">Multiple triggers for the same event executed in the order created</td><td align="center" valign="middle">O</td></tr></tbody></table>
 
 <a id="0ae64b63c3189659"></a>
 ### 참조
@@ -2471,7 +2387,7 @@ Package dropped.
 <a id="cefbb985f7c306f1"></a>
 ### 호환성
 
-SQL 표준에서는 DRO MODULE 구문이다.
+SQL 표준에서는 DROP MODULE 구문이다.
 
 <a id="4a711c883e1ecd40"></a>
 ### 참조
@@ -2655,9 +2571,7 @@ Trigger dropped.
 **SQL 표준 호환성**
 
 <a id="070c77b42c49db85"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T200 | Trigger DDL | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T200</td><td align="left">Trigger DDL</td><td align="center">O</td></tr></tbody></table>
 
 <a id="cdcb3812e462eae0"></a>
 ### 참조

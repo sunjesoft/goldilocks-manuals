@@ -3,7 +3,7 @@
 # 11. SQL Elements
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/2626851844143001)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 10. Server Property](../part-02-administration-manual/10-server-property.md) · [Table of contents](../README.md) · [12. SQL Languages →](12-sql-languages.md)
 
@@ -925,30 +925,7 @@ The SQL standard compatibility for syntax element is as follows.
 **SQL standard compatibility for syntax element**
 
 <a id="53bfea8cda59b289"></a>
-| Feature ID | Description | Availability |
-| --- | --- | --- |
-| E021-03 | Character literals | O |
-| E131 | Null value support (nulls in lieu of values) | O |
-| E161 | SQL comments using leading double minus | O |
-| F051-01 | DATE data type (including support of DATE literal) | O |
-| F051-02 | TIME data type (including support of TIME literal) with fractional seconds precision of at least 0 | O |
-| F051-03 | TIMESTAMP data type (including support of TIMESTAMP literal) with fractional seconds precision of at least 0 and 6 | O |
-| F271 | Compound character literals | X |
-| F383 | Set column not null clause | O |
-| F391 | Long identifiers | X |
-| F392 | Unicode escapes in identifiers | X |
-| F393 | Unicode escapes in literals | X |
-| T023 | Compound binary literals | X |
-| T024 | Spaces in binary literals | X |
-| T101 | Enhanced nullability determination | X |
-| T351 | Bracketed comments | X |
-| T591 | UNIQUE constraints of possibly null columns | O |
-| X041 | Basic table mapping: null absent | X |
-| X042 | Basic table mapping: null as nil | X |
-| X051 | Advanced table mapping: null absent | X |
-| X052 | Advanced table mapping: null as nil | X |
-| X170 | XML null handling options | X |
-| X400 | Name and identifier mapping | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Availability</th></tr></thead><tbody><tr><td align="left" valign="middle">E021-03</td><td align="left" valign="middle">Character literals</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E131</td><td align="left" valign="middle">Null value support (nulls in lieu of values)</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E161</td><td align="left" valign="middle">SQL comments using leading double minus</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F051-01</td><td align="left" valign="middle">DATE data type (including support of DATE literal)</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F051-02</td><td align="left" valign="middle">TIME data type (including support of TIME literal) with fractional seconds precision of at least 0</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F051-03</td><td align="left" valign="middle">TIMESTAMP data type (including support of TIMESTAMP literal) with fractional seconds precision of at least 0 and 6</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F271</td><td align="left" valign="middle">Compound character literals</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">F383</td><td align="left" valign="middle">Set column not null clause</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F391</td><td align="left" valign="middle">Long identifiers</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">F392</td><td align="left" valign="middle">Unicode escapes in identifiers</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">F393</td><td align="left" valign="middle">Unicode escapes in literals</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T023</td><td align="left" valign="middle">Compound binary literals</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T024</td><td align="left" valign="middle">Spaces in binary literals</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T101</td><td align="left" valign="middle">Enhanced nullability determination</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T351</td><td align="left" valign="middle">Bracketed comments</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T591</td><td align="left" valign="middle">UNIQUE constraints of possibly null columns</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">X041</td><td align="left" valign="middle">Basic table mapping: null absent</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X042</td><td align="left" valign="middle">Basic table mapping: null as nil</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X051</td><td align="left" valign="middle">Advanced table mapping: null absent</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X052</td><td align="left" valign="middle">Advanced table mapping: null as nil</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X170</td><td align="left" valign="middle">XML null handling options</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X400</td><td align="left" valign="middle">Name and identifier mapping</td><td align="center" valign="middle">X</td></tr></tbody></table>
 
 <a id="d31560e2b64a41fa"></a>
 ## Data Type
@@ -987,22 +964,7 @@ The decimal fixed-point number type is defined in SQL.
 **Decimal fixed-point number type**
 
 <a id="c9f804f24750e741"></a>
-| Type | Decimal precision | Decimal scale | Refer to |
-| --- | --- | --- | --- |
-| NUMBER( p ) | p | 0 | [NUMBER](16-built-in-data-type-references.md#2f8065df8574cbef) |
-| NUMBER( p, s ) | p | s | [NUMBER](16-built-in-data-type-references.md#2f8065df8574cbef) |
-| NUMERIC( p ) | p | 0 | [NUMERIC](16-built-in-data-type-references.md#0c1a790db2a97db2) |
-| NUMERIC( p, s ) | p | s | [NUMERIC](16-built-in-data-type-references.md#0c1a790db2a97db2) |
-| DECIMAL( p ) | p | 0 | [NUMERIC](16-built-in-data-type-references.md#0c1a790db2a97db2) type alias |
-| DECIMAL( p, s ) | p | s | [NUMERIC](16-built-in-data-type-references.md#0c1a790db2a97db2) type alias |
-| DEC( p ) | p | 0 | [NUMERIC](16-built-in-data-type-references.md#0c1a790db2a97db2) type alias |
-| DEC( p, s ) | p | s | [NUMERIC](16-built-in-data-type-references.md#0c1a790db2a97db2) type alias |
-| SMALLINT | 5 | 0 | [NUMBER](16-built-in-data-type-references.md#2f8065df8574cbef) type alias |
-| INTEGER | 10 | 0 | [NUMBER](16-built-in-data-type-references.md#2f8065df8574cbef) type alias |
-| BIGINT | 19 | 0 | [NUMBER](16-built-in-data-type-references.md#2f8065df8574cbef) type alias |
-| INT2 | 5 | 0 | [NUMBER](16-built-in-data-type-references.md#2f8065df8574cbef) type alias |
-| INT4 | 10 | 0 | [NUMBER](16-built-in-data-type-references.md#2f8065df8574cbef) type alias |
-| INT8 | 19 | 0 | [NUMBER](16-built-in-data-type-references.md#2f8065df8574cbef) type alias |
+<table><thead><tr><th align="center">Type</th><th align="center">Decimal precision</th><th align="center">Decimal scale</th><th align="center">Refer to</th></tr></thead><tbody><tr><td align="left" valign="middle">NUMBER( p )</td><td align="center" valign="middle">p</td><td align="center" valign="middle">0</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#2f8065df8574cbef">NUMBER</a></td></tr><tr><td align="left" valign="middle">NUMBER( p, s )</td><td align="center" valign="middle">p</td><td align="center" valign="middle">s</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#2f8065df8574cbef">NUMBER</a></td></tr><tr><td align="left" valign="middle">NUMERIC( p )</td><td align="center" valign="middle">p</td><td align="center" valign="middle">0</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#0c1a790db2a97db2">NUMERIC</a></td></tr><tr><td align="left" valign="middle">NUMERIC( p, s )</td><td align="center" valign="middle">p</td><td align="center" valign="middle">s</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#0c1a790db2a97db2">NUMERIC</a></td></tr><tr><td valign="middle">DECIMAL( p )</td><td align="center" valign="middle">p</td><td align="center" valign="middle">0</td><td valign="middle"><a href="16-built-in-data-type-references.md#0c1a790db2a97db2">NUMERIC</a>&nbsp;type alias</td></tr><tr><td valign="middle">DECIMAL( p, s )</td><td align="center" valign="middle">p</td><td align="center" valign="middle">s</td><td valign="middle"><a href="16-built-in-data-type-references.md#0c1a790db2a97db2">NUMERIC</a>&nbsp;type alias</td></tr><tr><td valign="middle">DEC( p )</td><td align="center" valign="middle">p</td><td align="center" valign="middle">0</td><td valign="middle"><a href="16-built-in-data-type-references.md#0c1a790db2a97db2">NUMERIC</a>&nbsp;type alias</td></tr><tr><td valign="middle">DEC( p, s )</td><td align="center" valign="middle">p</td><td align="center" valign="middle">s</td><td valign="middle"><a href="16-built-in-data-type-references.md#0c1a790db2a97db2">NUMERIC</a>&nbsp;type alias</td></tr><tr><td align="left" valign="middle">SMALLINT</td><td align="center" valign="middle">5</td><td align="center" valign="middle">0</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#2f8065df8574cbef">NUMBER</a>&nbsp;type alias</td></tr><tr><td align="left" valign="middle">INTEGER</td><td align="center" valign="middle">10</td><td align="center" valign="middle">0</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#2f8065df8574cbef">NUMBER</a>&nbsp;type alias</td></tr><tr><td align="left" valign="middle">BIGINT</td><td align="center" valign="middle">19</td><td align="center" valign="middle">0</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#2f8065df8574cbef">NUMBER</a>&nbsp;type alias</td></tr><tr><td align="left" valign="middle">INT2</td><td align="center" valign="middle">5</td><td align="center" valign="middle">0</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#2f8065df8574cbef">NUMBER</a>&nbsp;type alias</td></tr><tr><td align="left" valign="middle">INT4</td><td align="center" valign="middle">10</td><td align="center" valign="middle">0</td><td valign="middle"><a href="16-built-in-data-type-references.md#2f8065df8574cbef">NUMBER</a>&nbsp;type alias</td></tr><tr><td align="left" valign="middle">INT8</td><td align="center" valign="middle">19</td><td align="center" valign="middle">0</td><td valign="middle"><a href="16-built-in-data-type-references.md#2f8065df8574cbef">NUMBER</a>&nbsp;type alias</td></tr></tbody></table>
 
 <a id="6514aa7e695e83e5"></a>
 ##### Decimal Floating Point Number Type
@@ -1012,14 +974,7 @@ The decimal floating-point number type is defined in SQL.
 **Decimal floating-point number type**
 
 <a id="12958c06a75c68b9"></a>
-| Type | Decimal precision | Decimal scale | Refer to |
-| --- | --- | --- | --- |
-| NUMBER | 38 | N/A | [NUMBER](16-built-in-data-type-references.md#2f8065df8574cbef) |
-| FLOAT( p ) | ceil( log<sub>10</sub> 2<sup>p</sup> ) | N/A | [FLOAT](16-built-in-data-type-references.md#0ef612f8546e2023) |
-| REAL | ceil( log<sub>10</sub> 2<sup>24</sup> ) = 8 | N/A | [FLOAT](16-built-in-data-type-references.md#0ef612f8546e2023) type alias |
-| DOUBLE | ceil( log<sub>10</sub> 2<sup>53</sup> ) = 16 | N/A | [FLOAT](16-built-in-data-type-references.md#0ef612f8546e2023) type alias |
-| FLOAT4 | ceil( log<sub>10</sub> 2<sup>24</sup> ) = 8 | N/A | [FLOAT](16-built-in-data-type-references.md#0ef612f8546e2023) type alias |
-| FLOAT8 | ceil( log<sub>10</sub> 2<sup>53</sup> ) = 16 | N/A | [FLOAT](16-built-in-data-type-references.md#0ef612f8546e2023) type alias |
+<table><thead><tr><th align="center" valign="middle">Type</th><th align="center" valign="middle">Decimal precision</th><th align="center" valign="middle">Decimal scale</th><th align="center" valign="middle">Refer to</th></tr></thead><tbody><tr><td align="left" valign="middle">NUMBER</td><td align="left" valign="middle">38</td><td align="left" valign="middle">N/A</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#2f8065df8574cbef">NUMBER</a></td></tr><tr><td align="left" valign="middle">FLOAT( p )</td><td align="left" valign="middle">ceil( log<sub>10</sub>&nbsp;2<sup>p</sup>&nbsp;)</td><td align="left" valign="middle">N/A</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#0ef612f8546e2023">FLOAT</a></td></tr><tr><td align="left" valign="middle">REAL</td><td align="left" valign="middle">ceil( log<sub>10</sub>&nbsp;2<sup>24</sup>&nbsp;) = 8</td><td align="left" valign="middle">N/A</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#0ef612f8546e2023">FLOAT</a>&nbsp;type alias</td></tr><tr><td align="left" valign="middle">DOUBLE</td><td align="left" valign="middle">ceil( log<sub>10</sub>&nbsp;2<sup>53</sup>&nbsp;) = 16</td><td align="left" valign="middle">N/A</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#0ef612f8546e2023">FLOAT</a>&nbsp;type alias</td></tr><tr><td align="left" valign="middle">FLOAT4</td><td align="left" valign="middle">ceil( log<sub>10</sub>&nbsp;2<sup>24</sup>&nbsp;) = 8</td><td align="left" valign="middle">N/A</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#0ef612f8546e2023">FLOAT</a>&nbsp;type alias</td></tr><tr><td align="left" valign="middle">FLOAT8</td><td align="left" valign="middle">ceil( log<sub>10</sub>&nbsp;2<sup>53</sup>&nbsp;) = 16</td><td align="left" valign="middle">N/A</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#0ef612f8546e2023">FLOAT</a>&nbsp;type alias</td></tr></tbody></table>
 
 <a id="a9a4d1448aa9d210"></a>
 #### Binary Number Type
@@ -1035,11 +990,7 @@ The binary fixed-point number type refers to the signed integer data type in the
 **Binary fixed-point number type**
 
 <a id="32ccc6af024c03b0"></a>
-| Type | Binary precision | Binary scale | Refer to |
-| --- | --- | --- | --- |
-| NATIVE_SMALLINT | 15 | 0 | [NATIVE_SMALLINT](16-built-in-data-type-references.md#e9fdbaf1b1795369) |
-| NATIVE_INTEGER | 31 | 0 | [NATIVE_INTEGER](16-built-in-data-type-references.md#b54b66a89b51d7b5) |
-| NATIVE_BIGINT | 63 | 0 | [NATIVE_BIGINT](16-built-in-data-type-references.md#a1fa84b35b583bfd) |
+<table><thead><tr><th align="center">Type</th><th align="center">Binary precision</th><th align="center">Binary scale</th><th align="center">Refer to</th></tr></thead><tbody><tr><td align="left" valign="middle">NATIVE_SMALLINT</td><td align="center" valign="middle">15</td><td align="center" valign="middle">0</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#e9fdbaf1b1795369">NATIVE_SMALLINT</a></td></tr><tr><td align="left" valign="middle">NATIVE_INTEGER</td><td align="center" valign="middle">31</td><td align="center" valign="middle">0</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#b54b66a89b51d7b5">NATIVE_INTEGER</a></td></tr><tr><td align="left" valign="middle">NATIVE_BIGINT</td><td align="center" valign="middle">63</td><td align="center" valign="middle">0</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#a1fa84b35b583bfd">NATIVE_BIGINT</a></td></tr></tbody></table>
 
 <a id="bcb7f05af96d215b"></a>
 ##### Binary Floating-Point Number Type
@@ -1050,10 +1001,7 @@ The binary floating-point type refers to the float and double data types in the 
 **Binary floating-point number type**
 
 <a id="582b3df1100be6c6"></a>
-| Type | Binary precision | Binary scale | Refer to |
-| --- | --- | --- | --- |
-| NATIVE_REAL | 23 | 8 | [NATIVE_REAL](16-built-in-data-type-references.md#e668050ffd2fe5d3) |
-| NATIVE_DOUBLE | 52 | 11 | [NATIVE_DOUBLE](16-built-in-data-type-references.md#b8657b67d632227e) |
+<table><thead><tr><th align="center">Type</th><th align="center">Binary precision</th><th align="center">Binary scale</th><th align="center">Refer to</th></tr></thead><tbody><tr><td align="left" valign="middle">NATIVE_REAL</td><td align="center" valign="middle">23</td><td align="center" valign="middle">8</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#e668050ffd2fe5d3">NATIVE_REAL</a></td></tr><tr><td align="left" valign="middle">NATIVE_DOUBLE</td><td align="center" valign="middle">52</td><td align="center" valign="middle">11</td><td align="left" valign="middle"><a href="16-built-in-data-type-references.md#b8657b67d632227e">NATIVE_DOUBLE</a></td></tr></tbody></table>
 
 > The precision and scale of the binary floating-point type can vary depending on the compiler and OS.
 
@@ -1757,96 +1705,7 @@ The SQL standard compatibility for data type is as follows.
 **SQL standard compatibility for data types**
 
 <a id="9559368953dad960"></a>
-| Feature ID | Description | Availability |
-| --- | --- | --- |
-| B033 | Untyped SQL-invoked function arguments | X |
-| E011-01 | INTEGER and SMALLINT data types | O |
-| E011-02 | REAL, DOUBLE PRECISION, and FLOAT data types | O |
-| E011-03 | DECIMAL and NUMERIC data types | X |
-| E011-04 | Arithmetic operators | O |
-| E011-05 | Numeric comparison | O |
-| E011-06 | Implicit casting among the numeric data types | O |
-| E021-01 | CHARACTER data type | O |
-| E021-02 | CHARACTER VARYING data type | O |
-| E021-03 | Character literals | O |
-| E021-04 | CHARACTER_LENGTH function | O |
-| E021-05 | OCTET_LENGTH function | O |
-| E021-06 | SUBSTRING function | O |
-| E021-07 | Character concatenation | O |
-| E021-08 | UPPER and LOWER functions | O |
-| E021-09 | TRIM function | O |
-| E021-10 | Implicit casting among the fixed-length and variable-length character string types | O |
-| E021-11 | POSITION function | O |
-| E021-12 | Character comparison | O |
-| E071-05 | Columns combined via table operators need not have exactly the same data type | O |
-| F051-01 | DATE data type (including support of DATE literal) | O |
-| F051-02 | TIME data type (including support of TIME literal) with fractional seconds precision of at least 0 | O |
-| F051-03 | TIMESTAMP data type (including support of TIMESTAMP literal) with fractional seconds precision of at least 0 and 6 | O |
-| F051-04 | Comparison predicate on DATE, TIME, and TIMESTAMP data types | X |
-| F051-05 | Explicit CAST between datetime types and character string types | O |
-| F054 | TIMESTAMP in DATE type precedence list | X |
-| F382 | Alter column data type | O |
-| F611 | Indicator data types | X |
-| F741 | Referential MATCH types | X |
-| J521 | JDBC data types | X |
-| J622 | external Java types | X |
-| S011-01 | USER_DEFINED_TYPES view | X |
-| S023 | Basic structured types | X |
-| S024 | Enhanced structured types | X |
-| S025 | Final structured types | X |
-| S026 | Self-referencing structured types | X |
-| S041 | Basic reference types | X |
-| S043 | Enhanced reference types | X |
-| S051 | Create table of type | X |
-| S071 | SQL paths in function and type name resolution | X |
-| S091-01 | Arrays of built-in data types | X |
-| S091-02 | Arrays of distinct types | X |
-| S092 | Arrays of user-defined types | X |
-| S094 | Arrays of reference types | X |
-| S161 | Subtype treatment | X |
-| S162 | Subtype treatment for references | X |
-| S201-02 | Array as result type of functions | X |
-| S231 | Structured type locators | X |
-| S261 | Specific type method | X |
-| S272 | Multisets of user-defined types | X |
-| S274 | Multisets of reference types | X |
-| S281 | Nested collection types | X |
-| S401 | Distinct types based on array types | X |
-| S402 | Distinct types based on distinct types | X |
-| T021 | BINARY and VARBINARY data types | O |
-| T022 | Advanced support for BINARY and VARBINARY data types | O |
-| T031 | BOOLEAN data type | O |
-| T041 | Basic LOB data type support | X |
-| T042 | Extended LOB data type support | X |
-| T051 | Row types | X |
-| T071 | BIGINT data type | O |
-| T201 | Comparable data types for referential constraints | X |
-| T322 | Declared data type attributes | X |
-| X010 | XML type | X |
-| X011 | Arrays of XML type | X |
-| X012 | XMultisets of XML type | X |
-| X013 | Distinct types of XML type | X |
-| X014 | Attributes of XML type | X |
-| X015 | Fields of XML type | X |
-| X181 | XML(DOCUMENT(UNTYPED)) type | X |
-| X182 | XML(DOCUMENT(ANY)) type | X |
-| X190 | XML(SEQUENCE) type | X |
-| X191 | XML(DOCUMENT(XMLSCHEMA)) type | X |
-| X192 | XML(CONTENT(XMLSCHEMA)) type | X |
-| X231 | XML(CONTENT(UNTYPED)) type | X |
-| X232 | XML(CONTENT(ANY)) type | X |
-| X251 | Persistent XML values of XML(DOCUMENT(UNTYPED)) type | X |
-| X252 | Persistent XML values of XML(DOCUMENT(ANY)) type | X |
-| X253 | Persistent XML values of XML(CONTENT(UNTYPED)) type | X |
-| X254 | Persistent XML values of XML(CONTENT(ANY)) type | X |
-| X255 | Persistent XML values of XML(SEQUENCE) type | X |
-| X256 | Persistent XML values of XML(DOCUMENT(XMLSCHEMA)) type | X |
-| X257 | Persistent XML values of XML(CONTENT(XMLSCHEMA)) type | X |
-| X260 | XML type: ELEMENT clause | X |
-| X261 | XML type: NAMESPACE without ELEMENT clause | X |
-| X263 | XML type: NO NAMESPACE with ELEMENT clause | X |
-| X264 | XML type: schema location | X |
-| X410 | Alter column data type: XML type | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Availability</th></tr></thead><tbody><tr><td align="left" valign="middle">B033</td><td align="left" valign="middle">Untyped SQL-invoked function arguments</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">E011-01</td><td align="left" valign="middle">INTEGER and SMALLINT data types</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E011-02</td><td align="left" valign="middle">REAL, DOUBLE PRECISION, and FLOAT data types</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E011-03</td><td align="left" valign="middle">DECIMAL and NUMERIC data types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">E011-04</td><td align="left" valign="middle">Arithmetic operators</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E011-05</td><td align="left" valign="middle">Numeric comparison</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E011-06</td><td align="left" valign="middle">Implicit casting among the numeric data types</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E021-01</td><td align="left" valign="middle">CHARACTER data type</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E021-02</td><td align="left" valign="middle">CHARACTER VARYING data type</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E021-03</td><td align="left" valign="middle">Character literals</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E021-04</td><td align="left" valign="middle">CHARACTER_LENGTH function</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E021-05</td><td align="left" valign="middle">OCTET_LENGTH function</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E021-06</td><td align="left" valign="middle">SUBSTRING function</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E021-07</td><td align="left" valign="middle">Character concatenation</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E021-08</td><td align="left" valign="middle">UPPER and LOWER functions</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E021-09</td><td align="left" valign="middle">TRIM function</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E021-10</td><td align="left" valign="middle">Implicit casting among the fixed-length and variable-length character string types</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E021-11</td><td align="left" valign="middle">POSITION function</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E021-12</td><td align="left" valign="middle">Character comparison</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E071-05</td><td align="left" valign="middle">Columns combined via table operators need not have exactly the same data type</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F051-01</td><td align="left" valign="middle">DATE data type (including support of DATE literal)</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F051-02</td><td align="left" valign="middle">TIME data type (including support of TIME literal) with fractional seconds precision of at least 0</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F051-03</td><td align="left" valign="middle">TIMESTAMP data type (including support of TIMESTAMP literal) with fractional seconds precision of at least 0 and 6</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F051-04</td><td align="left" valign="middle">Comparison predicate on DATE, TIME, and TIMESTAMP data types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">F051-05</td><td align="left" valign="middle">Explicit CAST between datetime types and character string types</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F054</td><td align="left" valign="middle">TIMESTAMP in DATE type precedence list</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">F382</td><td align="left" valign="middle">Alter column data type</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F611</td><td align="left" valign="middle">Indicator data types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">F741</td><td align="left" valign="middle">Referential MATCH types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">J521</td><td align="left" valign="middle">JDBC data types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">J622</td><td align="left" valign="middle">external Java types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S011-01</td><td align="left" valign="middle">USER_DEFINED_TYPES view</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S023</td><td align="left" valign="middle">Basic structured types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S024</td><td align="left" valign="middle">Enhanced structured types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S025</td><td align="left" valign="middle">Final structured types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S026</td><td align="left" valign="middle">Self-referencing structured types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S041</td><td align="left" valign="middle">Basic reference types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S043</td><td align="left" valign="middle">Enhanced reference types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S051</td><td align="left" valign="middle">Create table of type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S071</td><td align="left" valign="middle">SQL paths in function and type name resolution</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S091-01</td><td align="left" valign="middle">Arrays of built-in data types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S091-02</td><td align="left" valign="middle">Arrays of distinct types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S092</td><td align="left" valign="middle">Arrays of user-defined types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S094</td><td align="left" valign="middle">Arrays of reference types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S161</td><td align="left" valign="middle">Subtype treatment</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S162</td><td align="left" valign="middle">Subtype treatment for references</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S201-02</td><td align="left" valign="middle">Array as result type of functions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S231</td><td align="left" valign="middle">Structured type locators</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S261</td><td align="left" valign="middle">Specific type method</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S272</td><td align="left" valign="middle">Multisets of user-defined types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S274</td><td align="left" valign="middle">Multisets of reference types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S281</td><td align="left" valign="middle">Nested collection types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S401</td><td align="left" valign="middle">Distinct types based on array types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S402</td><td align="left" valign="middle">Distinct types based on distinct types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T021</td><td align="left" valign="middle">BINARY and VARBINARY data types</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T022</td><td align="left" valign="middle">Advanced support for BINARY and VARBINARY data types</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T031</td><td align="left" valign="middle">BOOLEAN data type</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T041</td><td align="left" valign="middle">Basic LOB data type support</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T042</td><td align="left" valign="middle">Extended LOB data type support</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T051</td><td align="left" valign="middle">Row types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T071</td><td align="left" valign="middle">BIGINT data type</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T201</td><td align="left" valign="middle">Comparable data types for referential constraints</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T322</td><td align="left" valign="middle">Declared data type attributes</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X010</td><td align="left" valign="middle">XML type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X011</td><td align="left" valign="middle">Arrays of XML type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X012</td><td align="left" valign="middle">XMultisets of XML type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X013</td><td align="left" valign="middle">Distinct types of XML type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X014</td><td align="left" valign="middle">Attributes of XML type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X015</td><td align="left" valign="middle">Fields of XML type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X181</td><td align="left" valign="middle">XML(DOCUMENT(UNTYPED)) type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X182</td><td align="left" valign="middle">XML(DOCUMENT(ANY)) type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X190</td><td align="left" valign="middle">XML(SEQUENCE) type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X191</td><td align="left" valign="middle">XML(DOCUMENT(XMLSCHEMA)) type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X192</td><td align="left" valign="middle">XML(CONTENT(XMLSCHEMA)) type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X231</td><td align="left" valign="middle">XML(CONTENT(UNTYPED)) type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X232</td><td align="left" valign="middle">XML(CONTENT(ANY)) type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X251</td><td align="left" valign="middle">Persistent XML values of XML(DOCUMENT(UNTYPED)) type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X252</td><td align="left" valign="middle">Persistent XML values of XML(DOCUMENT(ANY)) type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X253</td><td align="left" valign="middle">Persistent XML values of XML(CONTENT(UNTYPED)) type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X254</td><td align="left" valign="middle">Persistent XML values of XML(CONTENT(ANY)) type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X255</td><td align="left" valign="middle">Persistent XML values of XML(SEQUENCE) type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X256</td><td align="left" valign="middle">Persistent XML values of XML(DOCUMENT(XMLSCHEMA)) type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X257</td><td align="left" valign="middle">Persistent XML values of XML(CONTENT(XMLSCHEMA)) type</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X260</td><td align="left" valign="middle">XML type: ELEMENT clause</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X261</td><td align="left" valign="middle">XML type: NAMESPACE without ELEMENT clause</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X263</td><td align="left" valign="middle">XML type: NO NAMESPACE with ELEMENT clause</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X264</td><td align="left" valign="middle">XML type: schema location</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">X410</td><td align="left" valign="middle">Alter column data type: XML type</td><td align="center" valign="middle">X</td></tr></tbody></table>
 
 <a id="19f3f91083d596f3"></a>
 ## Format String
@@ -2573,31 +2432,7 @@ The SQL standard compatibility for expressions is as follows.
 **SQL standard compatibility for expressions**
 
 <a id="3409ec74d2258e8c"></a>
-| Feature ID | Description | Availability |
-| --- | --- | --- |
-| E121-03 | Value expressions in ORDER BY clause | O |
-| F051-05 | Basic date and time Explicit CAST between datetime types and character string types | O |
-| F201 | CAST function | O |
-| F261-01 | Simple CASE | O |
-| F261-02 | Searched CASE | O |
-| F261-03 | NULLIF | O |
-| F261-04 | COALESCE | O |
-| F263 | Comma-separated predicates in simple CASE expression | X |
-| F301 | CORRESPONDING in query expressions | X |
-| F385 | Drop column generation expression clause | X |
-| F561 | Full value expressions | X |
-| F846 | Octet support in regular expression operators | X |
-| F847 | Nonconstant regular expressions | X |
-| F850 | Top-level &lt;order by clause&gt; in &lt;query expression&gt; | O |
-| F855 | Nested &lt;order by clause&gt; in &lt;query expression&gt; | O |
-| F856 | Nested &lt;fetch first clause&gt; in &lt;query expression&gt; | O |
-| F857 | Top-level &lt;fetch first clause&gt; in &lt;query expression&gt; | O |
-| F861 | Top-level &lt;result offset clause&gt; in &lt;query expression&gt; | O |
-| F863 | Nested &lt;result offset clause&gt; in &lt;query expression&gt; | O |
-| S091-03 | Arrays expressions | X |
-| S111 | ONLY in query expressions | X |
-| T121 | WITH (excluding RECURSIVE) in query expression | O |
-| T581 | Regular expression substring function | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Availability</th></tr></thead><tbody><tr><td align="left" valign="middle">E121-03</td><td align="left" valign="middle">Value expressions in ORDER BY clause</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F051-05</td><td align="left" valign="middle">Basic date and time Explicit CAST between datetime types and character string types</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F201</td><td align="left" valign="middle">CAST function</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F261-01</td><td align="left" valign="middle">Simple CASE</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F261-02</td><td align="left" valign="middle">Searched CASE</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F261-03</td><td align="left" valign="middle">NULLIF</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F261-04</td><td align="left" valign="middle">COALESCE</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F263</td><td align="left" valign="middle">Comma-separated predicates in simple CASE expression</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">F301</td><td align="left" valign="middle">CORRESPONDING in query expressions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">F385</td><td align="left" valign="middle">Drop column generation expression clause</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">F561</td><td align="left" valign="middle">Full value expressions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">F846</td><td align="left" valign="middle">Octet support in regular expression operators</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">F847</td><td align="left" valign="middle">Nonconstant regular expressions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">F850</td><td align="left" valign="middle">Top-level &lt;order by clause&gt; in &lt;query expression&gt;</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F855</td><td align="left" valign="middle">Nested &lt;order by clause&gt; in &lt;query expression&gt;</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F856</td><td align="left" valign="middle">Nested &lt;fetch first clause&gt; in &lt;query expression&gt;</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F857</td><td align="left" valign="middle">Top-level &lt;fetch first clause&gt; in &lt;query expression&gt;</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F861</td><td align="left" valign="middle">Top-level &lt;result offset clause&gt; in &lt;query expression&gt;</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F863</td><td align="left" valign="middle">Nested &lt;result offset clause&gt; in &lt;query expression&gt;</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">S091-03</td><td align="left" valign="middle">Arrays expressions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S111</td><td align="left" valign="middle">ONLY in query expressions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T121</td><td align="left" valign="middle">WITH (excluding RECURSIVE) in query expression</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T581</td><td align="left" valign="middle">Regular expression substring function</td><td align="center" valign="middle">X</td></tr></tbody></table>
 
 <a id="f67e0c248cd3d29d"></a>
 ## Pseudo Columns
@@ -3249,50 +3084,7 @@ The SQL standard compatibility for functions is as follows.
 **SQL standard compatibility for functions**
 
 <a id="3f008d1abca5b649"></a>
-| Feature ID | Description | Availability |
-| --- | --- | --- |
-| B033 | Untyped SQL-invoked function arguments | X |
-| E021-04 | CHARACTER_LENGTH function | O |
-| E021-05 | OCTET_LENGTH function | O |
-| E021-06 | SUBSTRING function | O |
-| E021-08 | UPPER and LOWER functions | O |
-| E021-09 | TRIM function | O |
-| E021-11 | POSITION function | O |
-| E091-01 | AVG | O |
-| E091-02 | COUNT | O |
-| E091-03 | MAX | O |
-| E091-04 | MIN | O |
-| E091-05 | SUM | O |
-| E091-06 | ALL quantifier | O |
-| E091-07 | DISTINCT quantifier | O |
-| F131-03 | Set functions supported in queries with grouped views | O |
-| F201 | CAST function | O |
-| F441 | Extended set function support | O |
-| F442 | Mixed column references in set functions | X |
-| F801 | Full set function | X |
-| F842 | OCCURRENCES_REGEX function | X |
-| F843 | POSITION_REGEX function | X |
-| S071 | SQL paths in function and type name resolution | X |
-| S201-02 | Array as result type of functions | X |
-| S211 | User-defined cast functions | X |
-| S241 | Transform functions | X |
-| T041-03 | POSITION, LENGTH, LOWER, TRIM, UPPER, and SUBSTRING functions for LOB data types | X |
-| T312 | OVERLAY function | O |
-| T321-01 | User-defined functions with no overloading | O |
-| T326 | Table functions | X |
-| T341 | Overloading of SQL-invoked functions and SQL-invoked procedures | X |
-| T433 | Multiargument GROUPING function | X |
-| T441 | ABS and MOD functions | O |
-| T571 | Array-returning external SQL-invoked functions | X |
-| T572 | Multiset-returning external SQL-invoked functions | X |
-| T581 | Regular expression substring function | X |
-| T614 | NTILE function | O |
-| T615 | LEAD and LAG functions | O |
-| T616 | Null treatment option for LEAD and LAG functions | O |
-| T617 | FIRST_VALUE and LAST_VALUE functions | O |
-| T618 | NTH_VALUE function | O |
-| T619 | Nested window functions | X |
-| T621 | Enhanced numeric functions | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Availability</th></tr></thead><tbody><tr><td align="left" valign="middle">B033</td><td align="left" valign="middle">Untyped SQL-invoked function arguments</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">E021-04</td><td align="left" valign="middle">CHARACTER_LENGTH function</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E021-05</td><td align="left" valign="middle">OCTET_LENGTH function</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E021-06</td><td align="left" valign="middle">SUBSTRING function</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E021-08</td><td align="left" valign="middle">UPPER and LOWER functions</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E021-09</td><td align="left" valign="middle">TRIM function</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E021-11</td><td align="left" valign="middle">POSITION function</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E091-01</td><td align="left" valign="middle">AVG</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E091-02</td><td align="left" valign="middle">COUNT</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E091-03</td><td align="left" valign="middle">MAX</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E091-04</td><td align="left" valign="middle">MIN</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E091-05</td><td align="left" valign="middle">SUM</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E091-06</td><td align="left" valign="middle">ALL quantifier</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">E091-07</td><td align="left" valign="middle">DISTINCT quantifier</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F131-03</td><td align="left" valign="middle">Set functions supported in queries with grouped views</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F201</td><td align="left" valign="middle">CAST function</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F441</td><td align="left" valign="middle">Extended set function support</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">F442</td><td align="left" valign="middle">Mixed column references in set functions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">F801</td><td align="left" valign="middle">Full set function</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">F842</td><td align="left" valign="middle">OCCURRENCES_REGEX function</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">F843</td><td align="left" valign="middle">POSITION_REGEX function</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S071</td><td align="left" valign="middle">SQL paths in function and type name resolution</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S201-02</td><td align="left" valign="middle">Array as result type of functions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S211</td><td align="left" valign="middle">User-defined cast functions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">S241</td><td align="left" valign="middle">Transform functions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T041-03</td><td align="left" valign="middle">POSITION, LENGTH, LOWER, TRIM, UPPER, and SUBSTRING functions for LOB data types</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T312</td><td align="left" valign="middle">OVERLAY function</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T321-01</td><td align="left" valign="middle">User-defined functions with no overloading</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T326</td><td align="left" valign="middle">Table functions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T341</td><td align="left" valign="middle">Overloading of SQL-invoked functions and SQL-invoked procedures</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T433</td><td align="left" valign="middle">Multiargument GROUPING function</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T441</td><td align="left" valign="middle">ABS and MOD functions</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T571</td><td align="left" valign="middle">Array-returning external SQL-invoked functions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T572</td><td align="left" valign="middle">Multiset-returning external SQL-invoked functions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T581</td><td align="left" valign="middle">Regular expression substring function</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T614</td><td align="left" valign="middle">NTILE function</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T615</td><td align="left" valign="middle">LEAD and LAG functions</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T616</td><td align="left" valign="middle">Null treatment option for LEAD and LAG functions</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T617</td><td align="left" valign="middle">FIRST_VALUE and LAST_VALUE functions</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T618</td><td align="left" valign="middle">NTH_VALUE function</td><td align="center" valign="middle">O</td></tr><tr><td align="left" valign="middle">T619</td><td align="left" valign="middle">Nested window functions</td><td align="center" valign="middle">X</td></tr><tr><td align="left" valign="middle">T621</td><td align="left" valign="middle">Enhanced numeric functions</td><td align="center" valign="middle">O</td></tr></tbody></table>
 
 <a id="e7913ce53ce3e011"></a>
 ## Conditions
@@ -3966,47 +3758,7 @@ The SQL standard compatibility for conditions is as follows.
 **SQL standard compatibility for conditions**
 
 <a id="47677936dc650064"></a>
-| Feature ID | Description | Availability |
-| --- | --- | --- |
-| E061-01 | Comparison predicate | O |
-| E061-02 | BETWEEN predicate | O |
-| E061-03 | IN predicate with list of values | O |
-| E061-04 | LIKE predicate | O |
-| E061-05 | LIKE predicate: ESCAPE clause | O |
-| E061-06 | NULL predicate | O |
-| E061-07 | Quantified comparison predicate | O |
-| E061-08 | EXISTS predicate | O |
-| E061-09 | Subqueries in comparison predicate | O |
-| E061-11 | Subqueries in IN predicate | O |
-| E061-12 | Subqueries in quantified comparison predicate | O |
-| E061-13 | Correlated subqueries | O |
-| E061-14 | Search condition | O |
-| F051-04 | Comparison predicate on DATE, TIME, and TIMESTAMP data types | X |
-| F053 | OVERLAPS predicate | X |
-| F263 | Comma-separated predicates in simple CASE expression | X |
-| F291 | UNIQUE predicate | X |
-| F481 | Expanded NULL predicate | O |
-| F841 | LIKE_REGEX predicate | X |
-| P008 | Comma-separated predicates in a CASE statement Extended CASE | X |
-| S151 | Type predicate | X |
-| T141 | SIMILAR predicate | X |
-| T151 | DISTINCT predicate | X |
-| T152 | DISTINCT predicate with negation | X |
-| T461 | Symmetric BETWEEN predicate | O |
-| T501 | Enhanced EXISTS predicate | O |
-| T631 | IN predicate with one list element | X |
-| X090 | XML document predicate | X |
-| X091 | XML content predicate | X |
-| X141 | IS VALID predicate: data-driven case | X |
-| X142 | IS VALID predicate: ACCORDING TO clause | X |
-| X143 | IS VALID predicate: ELEMENT clause | X |
-| X144 | IS VALID predicate: schema location | X |
-| X145 | IS VALID predicate outside check constraints | X |
-| X151 | IS VALID predicate with DOCUMENT option | X |
-| X152 | IS VALID predicate with CONTENT option | X |
-| X153 | IS VALID predicate with SEQUENCE option | X |
-| X155 | IS VALID predicate: NAMESPACE without ELEMENT clause | X |
-| X157 | IS VALID predicate: NO NAMESPACE with ELEMENT clause | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Availability</th></tr></thead><tbody><tr><td align="left">E061-01</td><td align="left">Comparison predicate</td><td align="center">O</td></tr><tr><td align="left">E061-02</td><td align="left">BETWEEN predicate</td><td align="center">O</td></tr><tr><td align="left">E061-03</td><td align="left">IN predicate with list of values</td><td align="center">O</td></tr><tr><td align="left">E061-04</td><td align="left">LIKE predicate</td><td align="center">O</td></tr><tr><td align="left">E061-05</td><td align="left">LIKE predicate: ESCAPE clause</td><td align="center">O</td></tr><tr><td align="left">E061-06</td><td align="left">NULL predicate</td><td align="center">O</td></tr><tr><td align="left">E061-07</td><td align="left">Quantified comparison predicate</td><td align="center">O</td></tr><tr><td align="left">E061-08</td><td align="left">EXISTS predicate</td><td align="center">O</td></tr><tr><td align="left">E061-09</td><td align="left">Subqueries in comparison predicate</td><td align="center">O</td></tr><tr><td align="left">E061-11</td><td align="left">Subqueries in IN predicate</td><td align="center">O</td></tr><tr><td align="left">E061-12</td><td align="left">Subqueries in quantified comparison predicate</td><td align="center">O</td></tr><tr><td align="left">E061-13</td><td align="left">Correlated subqueries</td><td align="center">O</td></tr><tr><td align="left">E061-14</td><td align="left">Search condition</td><td align="center">O</td></tr><tr><td align="left">F051-04</td><td align="left">Comparison predicate on DATE, TIME, and TIMESTAMP data types</td><td align="center">X</td></tr><tr><td align="left">F053</td><td align="left">OVERLAPS predicate</td><td align="center">X</td></tr><tr><td align="left">F263</td><td align="left">Comma-separated predicates in simple CASE expression</td><td align="center">X</td></tr><tr><td align="left">F291</td><td align="left">UNIQUE predicate</td><td align="center">X</td></tr><tr><td align="left">F481</td><td align="left">Expanded NULL predicate</td><td align="center">O</td></tr><tr><td align="left">F841</td><td align="left">LIKE_REGEX predicate</td><td align="center">X</td></tr><tr><td align="left">P008</td><td align="left">Comma-separated predicates in a CASE statement Extended CASE</td><td align="center">X</td></tr><tr><td align="left">S151</td><td align="left">Type predicate</td><td align="center">X</td></tr><tr><td align="left">T141</td><td align="left">SIMILAR predicate</td><td align="center">X</td></tr><tr><td align="left">T151</td><td align="left">DISTINCT predicate</td><td align="center">X</td></tr><tr><td align="left">T152</td><td align="left">DISTINCT predicate with negation</td><td align="center">X</td></tr><tr><td align="left">T461</td><td align="left">Symmetric BETWEEN predicate</td><td align="center">O</td></tr><tr><td align="left">T501</td><td align="left">Enhanced EXISTS predicate</td><td align="center">O</td></tr><tr><td align="left">T631</td><td align="left">IN predicate with one list element</td><td align="center">X</td></tr><tr><td align="left">X090</td><td align="left">XML document predicate</td><td align="center">X</td></tr><tr><td>X091</td><td>XML content predicate</td><td align="center">X</td></tr><tr><td>X141</td><td>IS VALID predicate: data-driven case</td><td align="center">X</td></tr><tr><td>X142</td><td>IS VALID predicate: ACCORDING TO clause</td><td align="center">X</td></tr><tr><td>X143</td><td>IS VALID predicate: ELEMENT clause</td><td align="center">X</td></tr><tr><td>X144</td><td>IS VALID predicate: schema location</td><td align="center">X</td></tr><tr><td>X145</td><td>IS VALID predicate outside check constraints</td><td align="center">X</td></tr><tr><td>X151</td><td>IS VALID predicate with DOCUMENT option</td><td align="center">X</td></tr><tr><td>X152</td><td>IS VALID predicate with CONTENT option</td><td align="center">X</td></tr><tr><td>X153</td><td>IS VALID predicate with SEQUENCE option</td><td align="center">X</td></tr><tr><td>X155</td><td>IS VALID predicate: NAMESPACE without ELEMENT clause</td><td align="center">X</td></tr><tr><td>X157</td><td>IS VALID predicate: NO NAMESPACE with ELEMENT clause</td><td align="center">X</td></tr></tbody></table>
 
 <a id="c7aeceb78ecfda89"></a>
 ## Regular Expression
@@ -5385,13 +5137,7 @@ The SQL standard compatibility for the JSON string constructor is as follows.
 **SQL standard compatibility for functions**
 
 <a id="191491454a722d06"></a>
-| Feature ID | Description | Availability |
-| --- | --- | --- |
-| T811 | Basic SQL/JSON constructor functions | O |
-| T812 | SQL/JSON: JSON_OBJECTAGG | O |
-| T813 | SQL/JSON: JSON_ARRAYAGG with ORDER BY | O |
-| T814 | Colon in JSON_OBJECT or JSON_OBJECTAGG | O |
-| T830 | Enforcing unique keys in SQL/JSON constructor functions | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Availability</th></tr></thead><tbody><tr><td align="left">T811</td><td align="left">Basic SQL/JSON constructor functions</td><td align="center">O</td></tr><tr><td align="left">T812</td><td align="left">SQL/JSON: JSON_OBJECTAGG</td><td align="center">O</td></tr><tr><td align="left">T813</td><td align="left">SQL/JSON: JSON_ARRAYAGG with ORDER BY</td><td align="center">O</td></tr><tr><td align="left">T814</td><td align="left">Colon in JSON_OBJECT or JSON_OBJECTAGG</td><td align="center">O</td></tr><tr><td align="left">T830</td><td align="left">Enforcing unique keys in SQL/JSON constructor functions</td><td align="center">O</td></tr></tbody></table>
 
 ---
 

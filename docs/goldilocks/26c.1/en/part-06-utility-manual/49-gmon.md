@@ -3,7 +3,7 @@
 # 49. gmon
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/56128d6ab4d8ee05)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 48. gsyncher](48-gsyncher.md) · [Table of contents](../README.md) · [50. gtrclogger →](50-gtrclogger.md)
 

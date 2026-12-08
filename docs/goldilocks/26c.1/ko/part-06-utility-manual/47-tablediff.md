@@ -3,7 +3,7 @@
 # 47. tablediff
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/e75b8e1d3cefa9b7)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 46. gdump](46-gdump.md) · [전체 목차](../README.md) · [48. gsyncher →](48-gsyncher.md)
 

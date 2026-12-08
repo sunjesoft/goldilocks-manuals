@@ -3,7 +3,7 @@
 # 10. Server Property
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/e95fbf953ce3e17d)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 9. Database Information](9-database-information.md) · [전체 목차](../README.md) · [11. SQL Elements →](../part-03-sql-manual/11-sql-elements.md)
 
@@ -63,12 +63,12 @@ Property alias 목록은 [Property Alias](../part-01-getting-started/4-what-s-ne
 [CLUSTER_COMMIT_SLAVE_CSERVERS](#f9eab795d94a2e32)의 alias이다.
 
 <a id="c4d356685410c45b"></a>
-### CLUSTER_SERVER_RESPONSE_ QUEUE_SIZE
+### CLUSTER_SERVER_RESPONSE_QUEUE_SIZE
 
 [CLUSTER_GSERVER_RESPONSE_QUEUE_SIZE](#e863ea26d4e81ba4)의 alias이다.
 
 <a id="234b69b409a7bbb4"></a>
-### CSERVER
+### CSERVERS
 
 [CLUSTER_LOCKABLE_CSERVERS](#6ed3923f99bf28ff)의 alias이다.
 
@@ -201,7 +201,7 @@ ADMIN_SESSION_POOL_INIT_SIZE가 0보다 큰 경우에만 유효하다.
 <a id="051f8adb3c7d4eff"></a>
 ### 설명
 
-MVCC 기반의 database에서 이전 버전의 데이터를 지우는 ager thread가 처리할 job이 없을 때의 유휴 시간 (초)을 설정한다.
+MVCC 기반의 database에서 이전 버전의 데이터를 지우는 ager thread가 처리할 job이 없을 때의 유휴 시간 (밀리초)을 설정한다.
 
 <a id="057ca3b036d23605"></a>
 ## AGING_PLAN_INTERVAL
@@ -737,31 +737,6 @@ BUFFER_DIRTY_PAGE_LIMIT와 [INCREMENTAL_DATAFILE_HEADER_UPDATE_CRITERIA](#956149
 
 시스템에서 즉시 사용 가능한 free 버퍼가 없을 때, 디스크 테이블스페이스 페이지를 버퍼에 캐싱하기 위해 lru list에서 재사용 가능한 버퍼를 구한다. Lru list에서 재사용 가능한 버퍼를 구하기 위해 검사하는 페이지 수를 결정하기 위해, BUFFER_LRU_SCAN_PERCENT는 [BUFFER_CACHE_SIZE](#e0636338226aa458)에 설정된 버퍼 페이지의 퍼센트를 설정한다.
 
-<a id="ab69691b2057d271"></a>
-## BUFFER_MULTIPAGE_READ_COUNT
-
-<a id="aa6f4d11a46396a4"></a>
-### 기본 정보
-
-<a id="f0efb4d35a3aa4a7"></a>
-| 항목 | 설명 |
-| --- | --- |
-| 이름 | BUFFER_MULTIPAGE_READ_COUNT |
-| 요약 | maximum number of pages read in one I/O operation during a full scan |
-| Data type | BIGINT |
-| 적용단계 | NO_MOUNT 이상 |
-| 변경가능 여부 | TRUE |
-| ALTER SESSION 여부 | TRUE |
-| ALTER SYSTEM 여부 | DEFERRED |
-| MIN | 1 |
-| MAX | 128 |
-| 기본값 | 32 |
-
-<a id="0619a40343f996c7"></a>
-### 설명
-
-디스크 테이블을 full scan 할 때 한 번의 디스크 IO에 사용할 최대 페이지 수를 설정한다.
-
 <a id="d57e81e66f62000b"></a>
 ## BUFFER_PREFETCH_PAGE_COUNT
 
@@ -909,7 +884,7 @@ Lockless 데이터 송수신자의 cdispatcher thread 개수를 설정한다. Lo
 | 항목 | 설명 |
 | --- | --- |
 | 이름 | CDISPATCHER_MAX_PACKET_BUFFER_SIZE |
-| 요약 | maximum packet buffer size for cdipatcher sender and receiver threads |
+| 요약 | maximum packet buffer size for cdispatcher sender and receiver threads |
 | Data type | BIGINT |
 | 적용단계 | NO_MOUNT 이상 |
 | 변경가능 여부 | TRUE |
@@ -1219,7 +1194,7 @@ C/S dedicate 환경에서 client가 접속을 강제로 종료했을 경우, 이
 | 항목 | 설명 |
 | --- | --- |
 | 이름 | CLIENT_NUMA_POLICY |
-| 요약 | client numa policy( 0: by modualar, 1: by statistics , 2: by manunal ) |
+| 요약 | client numa policy( 0: by modular, 1: by statistics , 2: by manual ) |
 | Data type | BIGINT |
 | 적용단계 | NO_MOUNT 이상 |
 | 변경가능 여부 | TRUE |
@@ -1545,7 +1520,7 @@ Cluster dispatcher의 out-queue 크기이다.
 | 적용단계 | NO_MOUNT 이상 |
 | 변경가능 여부 | TRUE |
 | ALTER SESSION 여부 | TRUE |
-| ALTER SYSTEM 여부 | TRUE |
+| ALTER SYSTEM 여부 | IMMEDIATE |
 | MIN | 0 |
 | MAX | 2 |
 | 기본값 | 0 |
@@ -3566,7 +3541,7 @@ Fetch failover를 활성화한다.
 
 디스크 테이블스페이스에 생성된 테이블을 전체 스캔할 때 버퍼 캐쉬에 캐싱할지 여부는 테이블 크기의 threshold에 따라 결정된다. FULL_TABLE_SCAN_CACHING_THRESHOLD는 바로 이 threshold 값을 설정한다. 기본값은 20이며, 이 경우 [BUFFER_CACHE_SIZE](#e0636338226aa458)의 2.0% 보다 작거나 같은 수의 페이지를 사용 중인 테이블들만 캐싱한다. 이 값이 1000 (100%)이면 전체 스캔을 수행할 때 모든 테이블을 버퍼에 캐싱한다.
 
-예를 들어 BUFFER_CACHE_SIZE 값이 8192이고 FULL_TABLE_SCAN_CACHING_THRESHOLD 값이 509 (50.9%)인 경우, 사용 중인 페이지의 수가 4169 (8192의 50.9%)보다 작거나 같은 테이블들만 전체 스캔 시 버퍼에 캐싱된다.
+예를 들어 BUFFER_CACHE_SIZE 값이 67108864 (8192 페이지) 이고 FULL_TABLE_SCAN_CACHING_THRESHOLD 값이 509 (50.9%) 인 경우, 사용 중인 페이지의 수가 4169 (8192의 50.9%) 보다 작거나 같은 테이블들만 전체 스캔 시 버퍼에 캐싱된다.
 
 <a id="98ff44ebcb1f810d"></a>
 ## GLOBAL_CONNECTION_ALLOW_SESSION_DEPENDENCY
@@ -3722,7 +3697,7 @@ Global transaction의 commit write mode를 변경하기 위한 프로퍼티이�
 
 Transaction이 두 개 이상의 cluster group에 걸쳐 데이터를 변경한 경우 이를 global transaction으로 처리할지 다수의 domain transaction으로 처리할지 결정하는 프로퍼티이다.
 
-- 0: Global tranaction으로 처리
+- 0: Global transaction으로 처리
 - 1: 다수의 domain transaction으로 처리
 
 > 이 프로퍼티가 1인 경우에는 cluster group마다 독립적인 트랜잭션으로 commit하기 때문에 트랜잭션 원자성 (transaction atomicity)을 보장하지 않는다.
@@ -6962,8 +6937,8 @@ Shared 모드를 활성화할지 여부를 설정한다. 이 값을 NO로 설정
 | ALTER SESSION 여부 | FALSE |
 | ALTER SYSTEM 여부 | IMMEDIATE |
 | MIN | 1 |
-| MAX | 22118400 ( 1 year ) |
-| 기본값 | 22118400 ( 1 year ) |
+| MAX | 31536000 ( 1 year ) |
+| 기본값 | 31536000 ( 1 year ) |
 
 <a id="b881bb7ca0b2c51d"></a>
 ### 설명

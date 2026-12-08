@@ -3,7 +3,7 @@
 # 47. tablediff
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/a09af6b724e09c68)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 46. gdump](46-gdump.md) · [Table of contents](../README.md) · [48. gsyncher →](48-gsyncher.md)
 

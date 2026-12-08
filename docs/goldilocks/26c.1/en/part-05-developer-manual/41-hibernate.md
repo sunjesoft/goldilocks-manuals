@@ -3,7 +3,7 @@
 # 41. Hibernate
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/9fe1189a8e2aec90)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 40. SQLAlchemy](40-sqlalchemy.md) · [Table of contents](../README.md) · [42. gcreatedb →](../part-06-utility-manual/42-gcreatedb.md)
 

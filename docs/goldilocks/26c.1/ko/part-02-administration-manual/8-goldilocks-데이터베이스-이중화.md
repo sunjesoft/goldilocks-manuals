@@ -3,7 +3,7 @@
 # 8. GOLDILOCKS 데이터베이스 이중화
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/7cc96a95ca07ac01)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 7. GOLDILOCKS 데이터베이스의 백업과 복구](7-goldilocks-데이터베이스의-백업과-복구.md) · [전체 목차](../README.md) · [9. Database Information →](9-database-information.md)
 
@@ -456,7 +456,7 @@ Trace log에 대한 자세한 정보는 다음과 같다.
 | --- | --- |
 | Service is not available | GOLDILOCKS가 정상적으로 실행되어 있는지 확인한다. |
 | Invalid Protocol value | 해당 상세 메시지를 확인한다. |
-| file does not eixst | 해당 파일이 정상적으로 존재하는지 확인한다. |
+| file does not exist | 해당 파일이 정상적으로 존재하는지 확인한다. |
 | invalid Control file | 컨트롤 파일이 손상된 상태이다. LOGMIRROR를 초기화하고 재시작해야 한다. |
 | Communication link failure | 네트워크 상태를 확인한다. LOGMIRROR를 재시작해야 한다. |
 | GOLDILOCKS_DATA system environment is invalid | GOLDILOCKS_DATA 환경 변수가 설정되어 있는지 확인한다. |

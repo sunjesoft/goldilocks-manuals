@@ -3,7 +3,7 @@
 # 12. SQL Languages
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/ed2cc2eb0680e661)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 11. SQL Elements](11-sql-elements.md) · [전체 목차](../README.md) · [13. SQL Objects →](13-sql-objects.md)
 
@@ -57,11 +57,7 @@ Data Definition Language (DDL)는 SQL 객체를 생성 (CREATE), 제거 (DROP), 
 데이터베이스를 구성하는 SQL 객체는 다음 표와 같으며 각 객체에 대한 자세한 설명은 참조 링크 항목을 참조한다.
 
 <a id="1abd58dc368df75c"></a>
-<table class="table column_count_4"><caption>SQL 객체의 종류</caption><thead><tr><th class="to_center"><div>구분</div></th><th class="to_center"><div>객체</div></th><th class="to_center"><div>객체 설명</div></th><th class="to_center"><div>참조</div></th></tr></thead><tbody><tr><td class="to_left to_middle" rowspan="7"><div>Non-schema
-객체</div></td><td class="to_middle"><div>Profile</div></td><td class="to_middle"><div>Password 관리 정책을 정의한 객체</div></td><td class="to_middle"><div><a class="reference text" href="13-sql-objects.md#bb8ed3fa480046e0">Profile</a></div></td></tr><tr><td class="to_middle"><div>Audit policy</div></td><td class="to_middle"><div>SQL 감사 정책을 정의한 객체</div></td><td class="to_middle"><div><a class="reference text" href="13-sql-objects.md#7679bc1ee27d9062">Audit Policy</a></div></td></tr><tr><td><div>Role</div></td><td><div>권한의 집합으로 이루어진 role 객체</div></td><td><div><a class="reference text" href="13-sql-objects.md#aed0c98fdcd8c325">Authorization</a></div></td></tr><tr><td class="to_middle"><div>User</div></td><td class="to_middle"><div>권한의 집합으로 이루어진 사용자 객체</div></td><td class="to_middle"><div><a class="reference text" href="13-sql-objects.md#aed0c98fdcd8c325">Authorization</a></div></td></tr><tr><td class="to_middle"><div>Schema</div></td><td class="to_middle"><div>테이블 등 SQL schema 객체를 포함하는 논리적 위치</div></td><td class="to_middle"><div><a class="reference text" href="13-sql-objects.md#21d2a5c20a806672">Schema</a></div></td></tr><tr><td class="to_middle"><div>Tablespace</div></td><td class="to_middle"><div>테이블, 인덱스 등의 객체를 저장하는 물리적 저장소</div></td><td class="to_middle"><div><a class="reference text" href="13-sql-objects.md#4f795755e58e8b74">Tablespace</a></div></td></tr><tr><td class="to_middle"><div>Public synonym</div></td><td class="to_middle"><div>공용 synonym</div></td><td class="to_middle"><div><a class="reference text" href="13-sql-objects.md#6c5a65cd54279a92">Public Synonym</a></div></td></tr><tr><td class="to_left to_middle" rowspan="10"><div>SQL schema 
-객체</div></td><td class="to_middle"><div>Table</div></td><td class="to_middle"><div>데이터가 저장되는 물리적 릴레이션</div></td><td class="to_middle"><div><a class="reference text" href="13-sql-objects.md#d4d089923374f397">Table</a></div></td></tr><tr><td class="to_middle"><div>View</div></td><td class="to_middle"><div>질의로 구성된 논리적 릴레이션</div></td><td class="to_middle"><div><a class="reference text" href="13-sql-objects.md#318d0dfe4bf11c81">View</a></div></td></tr><tr><td class="to_middle"><div>Index</div></td><td class="to_middle"><div>질의 성능을 향상시키기 위한 색인 객체</div></td><td class="to_middle"><div><a class="reference text" href="13-sql-objects.md#4b3078d45eb8bdba">Index</a></div></td></tr><tr><td class="to_middle"><div>Sequence</div></td><td class="to_middle"><div>순차 번호를 생성하는 객체</div></td><td class="to_middle"><div><a class="reference text" href="13-sql-objects.md#daa9c19fdf547c6a">Sequence</a></div></td></tr><tr><td class="to_middle"><div>Synonym</div></td><td class="to_middle"><div>객체에 대한 대체명을 선언한 객체</div></td><td class="to_middle"><div><a class="reference text" href="13-sql-objects.md#1e8f367cb95feccb">Synonym</a></div></td></tr><tr><td class="to_middle"><div>Stored procedure</div></td><td class="to_middle"><div>사용자 정의 procedure 객체</div></td><td class="to_middle"><div><a class="reference text" href="13-sql-objects.md#845722112d7a3c72">Stored Procedure</a></div></td></tr><tr><td class="to_middle"><div>Stored function</div></td><td class="to_middle"><div>사용자 정의 function 객체</div></td><td class="to_middle"><div><a class="reference text" href="13-sql-objects.md#a0b56ca5cf278a21">Stored Function</a></div></td></tr><tr><td class="to_middle"><div>Package</div></td><td class="to_middle"><div>사용자 정의 package 객체</div></td><td class="to_middle"><div><a class="reference text" href="13-sql-objects.md#18887342a98b2859">Package</a></div></td></tr><tr><td class="to_middle"><div>Library</div></td><td class="to_middle"><div>외부 shared library 파일을 지칭하는 library 객체</div></td><td class="to_middle"><div><a class="reference text" href="13-sql-objects.md#4b3d29da5c35a967">Library</a></div></td></tr><tr><td class="to_middle"><div>Trigger</div></td><td class="to_middle"><div>특정 테이블에서 DML이 수행될 때마다 자동으로 실행될 동작을 정의하는 trigger 객체</div></td><td class="to_middle"><div><a class="reference text" href="13-sql-objects.md#fc24a6abcc73e7a3">Trigger</a></div></td></tr><tr><td class="to_left to_middle" rowspan="5"><div>Cluster 
-객체</div></td><td class="to_middle"><div>Cluster group</div></td><td class="to_middle"><div>Cluster member의 집합</div></td><td class="to_middle"><div><a class="reference text" href="14-cluster-objects.md#d7bac7aaac54e37f">Cluster Group</a></div></td></tr><tr><td class="to_middle"><div>Cluster member</div></td><td class="to_middle"><div>Cluster system을 구성하는 data server</div></td><td class="to_middle"><div><a class="reference text" href="14-cluster-objects.md#913c85789cf20a65">Cluster Member</a></div></td></tr><tr><td class="to_middle"><div>Cluster location</div></td><td class="to_middle"><div>Cluster member의 위치 정보 객체</div></td><td class="to_middle"><div><a class="reference text" href="14-cluster-objects.md#a0fd2fae0029a6d5">Cluster Location</a></div></td></tr><tr><td class="to_middle"><div>Shard</div></td><td class="to_middle"><div>Cluster table을 수평으로 분할한 row들의 집합</div></td><td class="to_middle"><div><a class="reference text" href="14-cluster-objects.md#daaa25a5e8a42038">Cluster Table과 Shard</a></div></td></tr><tr><td class="to_middle"><div>Global secondary
-index</div></td><td class="to_middle"><div>Cluster의 row 식별자를 위한 색인</div></td><td class="to_middle"><div><a class="reference text" href="14-cluster-objects.md#296a6643d4240187">Global Secondary Index</a></div></td></tr></tbody></table>
+<table><caption>SQL 객체의 종류</caption><thead><tr><th align="center">구분</th><th align="center">객체</th><th align="center">객체 설명</th><th align="center">참조</th></tr></thead><tbody><tr><td rowspan="7" align="left" valign="middle">Non-schema<br>객체</td><td valign="middle">Profile</td><td valign="middle">Password 관리 정책을 정의한 객체</td><td valign="middle"><a href="13-sql-objects.md#bb8ed3fa480046e0">Profile</a></td></tr><tr><td valign="middle">Audit policy</td><td valign="middle">SQL 감사 정책을 정의한 객체</td><td valign="middle"><a href="13-sql-objects.md#7679bc1ee27d9062">Audit Policy</a></td></tr><tr><td>Role</td><td>권한의 집합으로 이루어진 role 객체</td><td><a href="13-sql-objects.md#aed0c98fdcd8c325">Authorization</a></td></tr><tr><td valign="middle">User</td><td valign="middle">권한의 집합으로 이루어진 사용자 객체</td><td valign="middle"><a href="13-sql-objects.md#aed0c98fdcd8c325">Authorization</a></td></tr><tr><td valign="middle">Schema</td><td valign="middle">테이블 등 SQL schema 객체를 포함하는 논리적 위치</td><td valign="middle"><a href="13-sql-objects.md#21d2a5c20a806672">Schema</a></td></tr><tr><td valign="middle">Tablespace</td><td valign="middle">테이블, 인덱스 등의 객체를 저장하는 물리적 저장소</td><td valign="middle"><a href="13-sql-objects.md#4f795755e58e8b74">Tablespace</a></td></tr><tr><td valign="middle">Public synonym</td><td valign="middle">공용 synonym</td><td valign="middle"><a href="13-sql-objects.md#6c5a65cd54279a92">Public Synonym</a></td></tr><tr><td rowspan="10" align="left" valign="middle">SQL schema<br>객체</td><td valign="middle">Table</td><td valign="middle">데이터가 저장되는 물리적 릴레이션</td><td valign="middle"><a href="13-sql-objects.md#d4d089923374f397">Table</a></td></tr><tr><td valign="middle">View</td><td valign="middle">질의로 구성된 논리적 릴레이션</td><td valign="middle"><a href="13-sql-objects.md#318d0dfe4bf11c81">View</a></td></tr><tr><td valign="middle">Index</td><td valign="middle">질의 성능을 향상시키기 위한 색인 객체</td><td valign="middle"><a href="13-sql-objects.md#4b3078d45eb8bdba">Index</a></td></tr><tr><td valign="middle">Sequence</td><td valign="middle">순차 번호를 생성하는 객체</td><td valign="middle"><a href="13-sql-objects.md#daa9c19fdf547c6a">Sequence</a></td></tr><tr><td valign="middle">Synonym</td><td valign="middle">객체에 대한 대체명을 선언한 객체</td><td valign="middle"><a href="13-sql-objects.md#1e8f367cb95feccb">Synonym</a></td></tr><tr><td valign="middle">Stored procedure</td><td valign="middle">사용자 정의 procedure 객체</td><td valign="middle"><a href="13-sql-objects.md#845722112d7a3c72">Stored Procedure</a></td></tr><tr><td valign="middle">Stored function</td><td valign="middle">사용자 정의 function 객체</td><td valign="middle"><a href="13-sql-objects.md#a0b56ca5cf278a21">Stored Function</a></td></tr><tr><td valign="middle">Package</td><td valign="middle">사용자 정의 package 객체</td><td valign="middle"><a href="13-sql-objects.md#18887342a98b2859">Package</a></td></tr><tr><td valign="middle">Library</td><td valign="middle">외부 shared library 파일을 지칭하는 library 객체</td><td valign="middle"><a href="13-sql-objects.md#4b3d29da5c35a967">Library</a></td></tr><tr><td valign="middle">Trigger</td><td valign="middle">특정 테이블에서 DML이 수행될 때마다 자동으로 실행될 동작을 정의하는 trigger 객체</td><td valign="middle"><a href="13-sql-objects.md#fc24a6abcc73e7a3">Trigger</a></td></tr><tr><td rowspan="5" align="left" valign="middle">Cluster<br>객체</td><td valign="middle">Cluster group</td><td valign="middle">Cluster member의 집합</td><td valign="middle"><a href="14-cluster-objects.md#d7bac7aaac54e37f">Cluster Group</a></td></tr><tr><td valign="middle">Cluster member</td><td valign="middle">Cluster system을 구성하는 data server</td><td valign="middle"><a href="14-cluster-objects.md#913c85789cf20a65">Cluster Member</a></td></tr><tr><td valign="middle">Cluster location</td><td valign="middle">Cluster member의 위치 정보 객체</td><td valign="middle"><a href="14-cluster-objects.md#a0fd2fae0029a6d5">Cluster Location</a></td></tr><tr><td valign="middle">Shard</td><td valign="middle">Cluster table을 수평으로 분할한 row들의 집합</td><td valign="middle"><a href="14-cluster-objects.md#daaa25a5e8a42038">Cluster Table과 Shard</a></td></tr><tr><td valign="middle">Global secondary<br>index</td><td valign="middle">Cluster의 row 식별자를 위한 색인</td><td valign="middle"><a href="14-cluster-objects.md#296a6643d4240187">Global Secondary Index</a></td></tr></tbody></table>
 
 <a id="feac41653e950308"></a>
 ### DDL과 트랜잭션
@@ -495,6 +491,7 @@ ID NAME
     - [DELETE FROM name RETURNING](19-sql-references-c-g.md#15099108ca59435a)
     - [DELETE FROM name RETURNING .. INTO](19-sql-references-c-g.md#6812b7918be1752a)
     - [DELETE FROM name WHERE CURRENT OF cursor_name](19-sql-references-c-g.md#47f32633f37e2242)
+    - [BULK DELETE FROM](18-sql-references-a-b.md#4a4e3de7b335ecf1) 
 
 - MERGE 관련 구문
     - [MERGE](20-sql-references-h-z.md#bc136bf193bf403b)
@@ -1085,7 +1082,7 @@ ERR-42000(14052): segment is unusable - object name(t1), physical id(35948876267
 <a id="27e2b4a59db66eb8"></a>
 ##### STATEMENT_NOFORCE 옵션
 
-디스크 테이블에 대해 APPEND INSERT를 수행하면 버퍼를 사용하지 않으므로, 사용한 페이지가 데이터 파일에 직접 기록된다. 기본적으로는 APPEND INSERT statement 가 완료될 때 해당 페이지가 디스크까지 반영된다. STATEMENT_NOFORCE 옵션은 각 statement 가 완료될 때 디스크 반영이 끝날 때까지 기다리지 않고, 트랜젹션이 완료되는 시점에 사용한 페이지를 디스크에 반영한다. 이를 통해 대용량 데이터를 추가하는 경우 비동기 디스크 IO를 활용하여 성능을 향상시킬 수 있다.   
+디스크 테이블에 대해 APPEND INSERT를 수행하면 버퍼를 사용하지 않으므로, 사용한 페이지가 데이터 파일에 직접 기록된다. 기본적으로는 APPEND INSERT statement 가 완료될 때 해당 페이지가 디스크까지 반영된다. STATEMENT_NOFORCE 옵션은 각 statement 가 완료될 때 디스크 반영이 끝날 때까지 기다리지 않고, 트랜잭션이 완료되는 시점에 사용한 페이지를 디스크에 반영한다. 이를 통해 대용량 데이터를 추가하는 경우 비동기 디스크 IO를 활용하여 성능을 향상시킬 수 있다.   
 단, STATEMENT_NOFORCE 옵션 사용 중 비동기 디스크 IO가 실패하면 트랜잭션은 롤백된다.
 
 - 테이블 t1 에 STATEMENT_NOFORCE 옵션을 사용하여 APPEND INSERT 방식으로 데이터를 추가한다.
@@ -1132,11 +1129,11 @@ COUNT(*)
 - SKIP_INDEX_MAINTENANCE
     - 테이블에 생성된 모든 인덱스를 unusable 세그먼트로 설정한다.
 
-인덱스 관리 옵션을 생략하면 내부적으로 기본 옵션이 적용된다. Serial 방식의 기본 옵션은 IMMEDIATE_INDEX_MAINTENANCE 이며, parallel 방식의 기본 옵션은 DEFERRED_INDEX_MAINTENANCE 이다.
+인덱스 관리 옵션을 생략하면 내부적으로 기본 옵션이 적용된다. Serial 방식의 기본 옵션은 IMMEDIATE_INDEX_MAINTENANCE 이며, parallel 방식의 기본 옵션은 SKIP_INDEX_MAINTENANCE 이다.
 
 IMMEDIATE_INDEX_MAINTENANCE 옵션은 인덱스에 즉시 반영하므로 테이블 데이터와 인덱스의 무결성이 유지된다. 다만, 대용량 데이터를 추가하는 경우에는 인덱스를 즉시 갱신해야 하므로 성능이 저하될 수 있다.   
-반면, DEFERRED_INDEX_MAINTENANCE 옵션은 인덱스를 일괄적으로 반영하므로 대용량 데이터 추가 시 더 나은 성능을 제공한다. 그러나 인덱스가 unusable 상태가 되면 rebuild 하기 전까지는 dml 을 수행하거나 해당 인덱스를 사용할 수 없다.   
-SKIP_INDEX_MAINTENANCE 옵션은 모든 인덱스를 unusable로 변경하므로, 데이터 추가 후 서비스를 시작하기 전에 모든 unusable 인덱스를 rebuild 해야 한다.   
+반면, DEFERRED_INDEX_MAINTENANCE 옵션은 인덱스를 일괄적으로 반영하므로 대용량 데이터 추가 시 더 나은 성능을 제공한다.  
+SKIP_INDEX_MAINTENANCE 옵션은 모든 인덱스를 unusable로 변경하므로, 데이터 추가 후 서비스를 시작하기 전에 모든 unusable 인덱스를 rebuild 해야 한다.  
 unusable 상태의 인덱스는 다음과 같이 V$RELATION을 조회하여 확인할 수 있다.
 
 ```
@@ -1278,14 +1275,15 @@ gloader 에서 APPEND INSERT 방식으로 데이터를 추가하려면 gloader�
 
 merge 옵션과 함께 index maintenance 옵션과 nologging 옵션을 사용할 수 있다.
 
-gloader 에서 APPEND INSERT 방식으로 데이터를 추가하는 경우, 인덱스 관리 옵션의 기본값은 DEFERRED_INDEX_MAINTENANCE이다. 또는, 옵션을 지정하여 SKIP_INDEX_MAINTENANCE 방식으로 수행할 수도 있다.
+gloader 에서 APPEND INSERT 방식으로 데이터를 추가하는 경우, 인덱스 관리 옵션의 기본값은 SKIP_INDEX_MAINTENANCE이다. 또는, 옵션을 지정하여 DEFERRED_INDEX_MAINTENANCE 방식으로 수행할 수도 있다.
 
 - merge
     - EXTENT: 타겟 테이블에 이미 할당된 저장 공간 중 아직 사용되지 않은 공간을 사용하여 데이터를 추가한다. Parallel 옵션이나 여러 개의 gloader를 사용한 동시 수행은 지원하지 않는다.
     - SEGMENT: 타겟 테이블에 이미 할당된 저장 공간을 사용하지 않고 새로운 저장 공간을 사용하여 데이터를 추가한다. Parallel 옵션이나 여러 개의 gloader를 사용한 동시 수행이 가능하다.
-- skip_index_maintenance
+- index_maintenance
     - merge 옵션과 함께 사용할 때만 유효하다.
-    - gloader 를 이용한 데이터 추가가 완료되면 테이블에 생성된 모든 인덱스를 unusable 세그먼트로 설정한다.
+    - 생략 시 SKIP_INDEX_MAINTENANCE 가 적용되어 테이블에 생성된 모든 인덱스가 unusable 세그먼트로 설정된다.
+    - DEFERRED_INDEX_MAINTENANCE 옵션을 사용하면 gloader를 통해 추가된 대량의 데이터를 인덱스에 일괄 반영한다. 이 과정에서 로깅 작업으로 인해 처리가 지연될 수 있으며, undo 공간 부족으로 트랜잭션이 실패하는 예외 사항이 발생할 수도 있다.
 - nologging
     - SEGMENT merge 옵션과 함께 사용할 때만 유효하다.
     - gloader 를 이용한 데이터 추가 시 로그 기록을 최소화 한다.
@@ -3483,15 +3481,7 @@ Table sampling에 대한 자세한 내용은 [sample clause](20-sql-references-h
 **트랜잭션 제어 구문**
 
 <a id="b5de957e22ace1d7"></a>
-| 구문 | 설명 | 참조 |
-| --- | --- | --- |
-| COMMIT | 트랜잭션 정상 종료 | [COMMIT](19-sql-references-c-g.md#9d9942a1324d8ced) |
-| ROLLBACK | 트랜잭션 철회 | [ROLLBACK](20-sql-references-h-z.md#1ba3b433854d9411) |
-| SAVEPOINT | 저장점 생성 | [SAVEPOINT savepoint_specifier](20-sql-references-h-z.md#903816d217929cbc) |
-| RELEASE SAVEPOINT | 저장점 제거 | [RELEASE SAVEPOINT savepoint_specifier](20-sql-references-h-z.md#820eff57a94d3af0) |
-| LOCK TABLE | Table-level lock 설정 | [LOCK TABLE](20-sql-references-h-z.md#aa7af8e829d2f1c4) |
-| SET TRANSACTION | 트랜잭션 속성 제어  (읽기/ 쓰기, isolation level) | [SET TRANSACTION transaction_mode](20-sql-references-h-z.md#b1f1b95a2b4bce4e) |
-| SET CONSTRAINTS | 지연가능한 제약 조건의 검사시점 제어 | [SET CONSTRAINTS](20-sql-references-h-z.md#b6ece05278d045fb) |
+<table><thead><tr><th align="center">구문</th><th align="center">설명</th><th align="center">참조</th></tr></thead><tbody><tr><td valign="middle">COMMIT</td><td valign="middle">트랜잭션 정상 종료</td><td valign="middle"><a href="19-sql-references-c-g.md#9d9942a1324d8ced">COMMIT</a></td></tr><tr><td valign="middle">ROLLBACK</td><td valign="middle">트랜잭션 철회</td><td valign="middle"><a href="20-sql-references-h-z.md#1ba3b433854d9411">ROLLBACK</a></td></tr><tr><td valign="middle">SAVEPOINT</td><td valign="middle">저장점 생성</td><td valign="middle"><a href="20-sql-references-h-z.md#903816d217929cbc">SAVEPOINT savepoint_specifier</a></td></tr><tr><td valign="middle">RELEASE SAVEPOINT</td><td valign="middle">저장점 제거</td><td valign="middle"><a href="20-sql-references-h-z.md#820eff57a94d3af0">RELEASE SAVEPOINT savepoint_specifier</a></td></tr><tr><td valign="middle">LOCK TABLE</td><td valign="middle">Table-level lock 설정</td><td valign="middle"><a href="20-sql-references-h-z.md#aa7af8e829d2f1c4">LOCK TABLE</a></td></tr><tr><td valign="middle">SET TRANSACTION</td><td valign="middle">트랜잭션 속성 제어<br>(읽기/ 쓰기, isolation level)</td><td valign="middle"><a href="20-sql-references-h-z.md#b1f1b95a2b4bce4e">SET TRANSACTION transaction_mode</a></td></tr><tr><td valign="middle">SET CONSTRAINTS</td><td valign="middle">지연가능한 제약 조건의 검사시점 제어</td><td valign="middle"><a href="20-sql-references-h-z.md#b6ece05278d045fb">SET CONSTRAINTS</a></td></tr></tbody></table>
 
 트랜잭션은 데이터를 갱신하는 DML이나 SQL 객체를 변경하는 DDL 구문을 최초로 실행할 때 자동으로 생성된다. 단, SELECT나 제어 구문을 실행할 때는 트랜잭션이 생성되지 않는다.
 
@@ -3603,14 +3593,7 @@ ID NAME
 **세션 제어 구문**
 
 <a id="afd4933134705bff"></a>
-| 구문 | 설명 | 참조 |
-| --- | --- | --- |
-| SET SESSION CHARACTERISTICS | 세션 내의 트랜잭션 속성을 제어한다. | [SET SESSION CHARACTERISTICS AS transaction_mode](20-sql-references-h-z.md#f5827be020a921bc) |
-| SET TIME ZONE | 세션 time zone을 변경한다. | [SET TIME ZONE](20-sql-references-h-z.md#abedf122216a7d1b) |
-| SET ROLE | 세션 role을 변경한다. | [SET ROLE role_name](20-sql-references-h-z.md#0af7a3d47e76664e) |
-| SET SESSION AUTHORIZATION | 세션 사용자를 변경한다. | [SET SESSION AUTHORIZATION user_identifier](20-sql-references-h-z.md#784d7fcc74c83d43) |
-| SET SCHEMA | 세션 schema를 변경한다. | [SET SCHEMA schema_name](20-sql-references-h-z.md#de7f734a7dde68ea) |
-| ALTER SESSION SET | 세션 프로퍼티 값을 변경한다. | [ALTER SESSION SET property_name](18-sql-references-a-b.md#2a4ad434eedabea8) |
+<table><thead><tr><th align="center">구문</th><th align="center">설명</th><th align="center">참조</th></tr></thead><tbody><tr><td valign="middle">SET SESSION CHARACTERISTICS</td><td valign="middle">세션 내의 트랜잭션 속성을 제어한다.</td><td valign="middle"><a href="20-sql-references-h-z.md#f5827be020a921bc">SET SESSION CHARACTERISTICS AS transaction_mode</a></td></tr><tr><td valign="middle">SET TIME ZONE</td><td valign="middle">세션 time zone을 변경한다.</td><td valign="middle"><a href="20-sql-references-h-z.md#abedf122216a7d1b">SET TIME ZONE</a></td></tr><tr><td valign="middle">SET ROLE</td><td valign="middle">세션 role을 변경한다.</td><td valign="middle"><a href="20-sql-references-h-z.md#0af7a3d47e76664e">SET ROLE role_name</a></td></tr><tr><td valign="middle">SET SESSION AUTHORIZATION</td><td valign="middle">세션 사용자를 변경한다.</td><td valign="middle"><a href="20-sql-references-h-z.md#784d7fcc74c83d43">SET SESSION AUTHORIZATION user_identifier</a></td></tr><tr><td valign="middle">SET SCHEMA</td><td valign="middle">세션 schema를 변경한다.</td><td valign="middle"><a href="20-sql-references-h-z.md#de7f734a7dde68ea">SET SCHEMA schema_name</a></td></tr><tr><td valign="middle">ALTER SESSION SET</td><td valign="middle">세션 프로퍼티 값을 변경한다.</td><td valign="middle"><a href="18-sql-references-a-b.md#2a4ad434eedabea8">ALTER SESSION SET property_name</a></td></tr></tbody></table>
 
 트랜잭션 제어 구문인 SET TRANSACTION 구문과 세션 제어 구문인 SET SESSION CHARACTERISTICS 모두 트랜잭션의 속성을 제어하는 구문이지만 다음과 같은 차이가 있다. SET TRANSACTION 구문은 다음에 수행할 하나의 트랜잭션에만 적용되는 반면, SET SESSION CHARACTERISTICS 구문은 해당 세션에서 이후 발생하는 모든 트랜잭션에 적용된다.
 
@@ -5225,7 +5208,7 @@ gSQL> \EXPLAIN PLAN ONLY SELECT c1 FROM t_shard_1 WHERE shard_key = random( c1, 
 > 상수화할 수 있는 부질의는 bind parameter 형태로 generated query 내에 포함된다.  
 > 상수화할 수 없는 부질의는 generated query 내에 포함될 수 없다.
 
-부질의 unnest에 대한 자세한 내용은 [부질의(Subquery)](#2a4a91e92cf40f13)를 참조한다.
+부질의 unnest에 대한 자세한 내용은 [부질의 (Subquery)](#2a4a91e92cf40f13)를 참조한다.
 
 - Generated query는 unnest되지 않은 부질의를 포함할 수 없다.
 - 부질의는 cluster puller node 또는 상위 노드에서 처리된다.
@@ -6561,12 +6544,7 @@ Part#4          3
 **부질의 (subquery)를 포함하는 join**
 
 <a id="61b5609befe2ea27"></a>
-| Join 연산 | 부질의를 포함한 연산자 |
-| --- | --- |
-| INNER JOIN | [&lt; Group Comparison Conditions &gt;](11-sql-elements.md#8566e597aacfba36)를 제외한 모든 연산자 |
-| OUTER JOIN | [&lt; Group Comparison Conditions &gt;](11-sql-elements.md#8566e597aacfba36)를 제외한 모든 연산자 |
-| SEMI JOIN | EXISTS, IN, ANY quantifier를 가지는 [&lt; Group Comparison Conditions &gt;](11-sql-elements.md#8566e597aacfba36) |
-| ANTI-SEMI JOIN | NOT EXISTS, NOT IN, ALL quantifier를 가지는 [&lt; Group Comparison Conditions &gt;](11-sql-elements.md#8566e597aacfba36) |
+<table><thead><tr><th align="center">Join 연산</th><th align="center">부질의를 포함한 연산자</th></tr></thead><tbody><tr><td>INNER JOIN</td><td><a href="11-sql-elements.md#8566e597aacfba36">&lt; Group Comparison Conditions &gt;</a>를 제외한 모든 연산자</td></tr><tr><td>OUTER JOIN</td><td><a href="11-sql-elements.md#8566e597aacfba36">&lt; Group Comparison Conditions &gt;</a>를 제외한 모든 연산자</td></tr><tr><td align="left" valign="middle">SEMI JOIN</td><td>EXISTS, IN, ANY quantifier를 가지는 <a href="11-sql-elements.md#8566e597aacfba36">&lt; Group Comparison Conditions &gt;</a></td></tr><tr><td align="left" valign="middle">ANTI-SEMI JOIN</td><td align="left" valign="middle">NOT EXISTS, NOT IN, ALL quantifier를 가지는 <a href="11-sql-elements.md#8566e597aacfba36">&lt; Group Comparison Conditions &gt;</a></td></tr></tbody></table>
 
 조인 연산에 대한 자세한 설명은 [Join](15-sql-tuning.md#c208006afca33f11)을 참조한다.
 

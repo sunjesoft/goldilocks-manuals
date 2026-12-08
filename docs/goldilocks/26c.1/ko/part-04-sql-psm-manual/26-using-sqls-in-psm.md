@@ -3,7 +3,7 @@
 # 26. Using SQLs in PSM
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/bed68c5444868b93)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 25. Using PSM Subprograms](25-using-psm-subprograms.md) · [전체 목차](../README.md) · [27. PSM Packages →](27-psm-packages.md)
 
@@ -424,7 +424,7 @@ EXECUTE IMMEDIATE를 사용하여 조회를 처리할 경우 한 건 이상을 �
 OPEN Cursor_variable FOR dynamic_sql [USING variable_list]
 ```
 
-다음은 dynmaic SQL을 통해 OPEN FOR를 수행하는 예이다.
+다음은 dynamic SQL을 통해 OPEN FOR를 수행하는 예이다.
 
 ```
 gSQL> CREATE TABLE T1 

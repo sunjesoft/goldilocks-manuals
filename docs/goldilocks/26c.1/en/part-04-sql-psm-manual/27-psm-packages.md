@@ -3,7 +3,7 @@
 # 27. PSM Packages
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/4977b86be8d92d81)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 26. Using SQLs in PSM](26-using-sqls-in-psm.md) · [Table of contents](../README.md) · [28. External Routine →](28-external-routine.md)
 

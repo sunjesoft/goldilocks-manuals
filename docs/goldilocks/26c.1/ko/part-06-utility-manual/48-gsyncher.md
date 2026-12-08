@@ -3,7 +3,7 @@
 # 48. gsyncher
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/81f32f04a959c43f)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 47. tablediff](47-tablediff.md) · [전체 목차](../README.md) · [49. gmon →](49-gmon.md)
 

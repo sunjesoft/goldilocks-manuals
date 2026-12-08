@@ -3,7 +3,7 @@
 # 42. gcreatedb
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/7d4adb6d596a32f4)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 41. Hibernate](../part-05-developer-manual/41-hibernate.md) · [Table of contents](../README.md) · [43. glsnr →](43-glsnr.md)
 

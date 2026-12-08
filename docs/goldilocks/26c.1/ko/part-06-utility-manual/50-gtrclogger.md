@@ -3,7 +3,7 @@
 # 50. gtrclogger
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/eee087d69e8ad28d)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 49. gmon](49-gmon.md) · [전체 목차](../README.md) · [51. glocator →](51-glocator.md)
 

@@ -3,7 +3,7 @@
 # 45. gloader/gloadernet (Upload/download Tool)
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/c50a929fc9fb7263)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 44. gsql/gsqlnet (Interactive SQL Tool)](44-gsql-gsqlnet-interactive-sql-tool.md) · [Table of contents](../README.md) · [46. gdump →](46-gdump.md)
 
@@ -1885,7 +1885,7 @@ options:
   --no-copyright                  suppresses the display of the banner
   --silent                        suppresses the display of the result message
   --merge                         import data using new space (EXTENT|SEGMENT, Default NONE) 
-  --skip_index_maintenance        index maintenance option to import data using new space
+  --index_maintenance             index maintenance option to import data using new space (DEFERRED|SKIP, Default SKIP)            
   --nologging                     nologging append insert option to import data using new space
   --help                          print help message
 ```
@@ -2574,21 +2574,23 @@ $ gloader test test --import --control sample.ctl --data sample.dat --merge SEGM
 ```
 
 <a id="c0a82b6402fa92ce"></a>
-#### --skip_index_maintenance
+#### --index_maintenance
 
 <a id="0aa6c28685fdbf1d"></a>
 ##### Description
 
 When loading data using the APPEND INSERT method, this option does not update indexes sets the index segments to UNUSABLE.  
-This option must be used with the --merge option. If this option is omitted, the operation is performed using the DEFERRED_INDEX_MAINTENANCE method.
+This option must be used with the --merge option. If this option is omitted, the operation is performed using the SKIP_INDEX_MAINTENANCE method.
 
 <a id="b7956f40534ab9b8"></a>
 ##### Example
 
-The following is an example of executing gloader using the --skip_index_maintenance option.
+The following is an example of executing gloader using the --index_maintenance option.
 
 ```
-$ gloader test test --import --control sample.ctl --data sample.dat --merge EXTENT --skip_index_maintenance
+$ gloader test test --import --control sample.ctl --data sample.dat --merge EXTENT --index_maintenance=skip
+
+$ gloader test test --import --control sample.ctl --data sample.dat --merge EXTENT --index_maintenance=deferred
 ```
 
 <a id="675744aca3d9fdc3"></a>

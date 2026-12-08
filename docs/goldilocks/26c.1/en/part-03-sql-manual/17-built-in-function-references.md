@@ -3,7 +3,7 @@
 # 17. Built-in Function References
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/5a7f48d77d603569)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 16. Built-in Data Type References](16-built-in-data-type-references.md) · [Table of contents](../README.md) · [18. SQL References (A~B) →](18-sql-references-a-b.md)
 
@@ -3039,13 +3039,14 @@ The input parameter table_name must be specified as an identifier, and an error 
 The input parameter sampling_ratio_value represents the percentage (%) of the total pages owned by the object that will be accessed for analysis.  
 By randomly sampling and analyzing only a subset of pages instead of processing all pages, the operation can be performed more quickly and efficiently.  
 The Used and Fragmented values in the result represent the sizes analyzed based on the sampled pages, not the total allocated pages.  
-If this parameter is omitted, a default value of 100% is applied, and all pages are analyzed.  
+If this argument is omitted, the default value of 100% is applied, and all pages currently in use are analyzed.  
 The valid range of this value is 1 to 100. An error is returned if the value is outside this range.
 
 The result type is VARCHAR and includes the fields Page, Used, and Fragmented.  
-• Page: The total number of pages allocated to the global secondary index.  
+• Page: The number of pages selected for analysis based on the sampling ratio.  
 • Used: The size of the used space, which is the sum of the page header size and the size of the stored data. The unit is bytes.  
-• Fragmented: The size of the fragmented space, in bytes.
+• Fragmented: The size of the fragmented space, in bytes.  
+• Returns NULL if no space is allocated or if the table containing the GSI index to be searched is OFFLINE in a cluster environment.
 
 > This function provides valid information only in a cluster system.  
 > In addition, GLOBAL_DUAL can be used to retrieve this information from all nodes in the cluster.
@@ -3059,21 +3060,21 @@ The result type is VARCHAR and includes the fields Page, Used, and Fragmented.
 
 ```
 gSQL> SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(T1) FROM DUAL;
-CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(T1)                      
-------------------- --------------------------------------------
-G1N1                Page: 384, Used: 1703308, Fragmented: 766659
+CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(T1)                    
+------------------- ------------------------------------------
+G1N1                Page: 68, Used: 340966, Fragmented: 153318
 1 row selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(PUBLIC.T1) FROM DUAL;
-CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(PUBLIC.T1)               
-------------------- --------------------------------------------
-G1N1                Page: 384, Used: 1703308, Fragmented: 766659
+CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(PUBLIC.T1)             
+------------------- ------------------------------------------
+G1N1                Page: 68, Used: 340966, Fragmented: 153318
 1 row selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(PUBLIC.T1, 50) FROM DUAL;
-CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(PUBLIC.T1, 50)          
-------------------- -------------------------------------------
-G1N1                Page: 384, Used: 821311, Fragmented: 368207
+CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(PUBLIC.T1, 50)        
+------------------- -----------------------------------------
+G1N1                Page: 43, Used: 213850, Fragmented: 95910
 1 row selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(T1) FROM DUAL@G1N1
@@ -3083,9 +3084,9 @@ gSQL> SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(T1) FROM DUAL@G1N1
       SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(T1) FROM DUAL@G3N1;
 CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(T1)                         
 ------------------- -----------------------------------------------
-G1N1                Page: 384, Used: 1703308, Fragmented: 766659   
-G2N1                Page: 1088, Used: 5115758, Fragmented: 2300000 
-G3N1                Page: 2080, Used: 10226411, Fragmented: 4600000
+G1N1                Page: 68, Used: 340966, Fragmented: 153318     
+G2N1                Page: 201, Used: 1022160, Fragmented: 460000   
+G3N1                Page: 3433, Used: 17381226, Fragmented: 7820000
 3 rows selected.
 ```
 
@@ -3099,12 +3100,12 @@ gSQL> SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(PUBLIC.T1, 50)
       ORDER BY CLUSTER_MEMBER_NAME;
 CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(PUBLIC.T1, 50)             
 ------------------- ----------------------------------------------
-G1N1                Page: 384, Used: 887714, Fragmented: 398199   
-G1N2                Page: 384, Used: 775345, Fragmented: 347438   
-G2N1                Page: 1088, Used: 2603073, Fragmented: 1175875
-G2N2                Page: 1088, Used: 2669476, Fragmented: 1205867
-G3N1                Page: 2080, Used: 5021814, Fragmented: 2265086
-G3N2                Page: 2080, Used: 5129068, Fragmented: 2313547
+G1N1                Page: 36, Used: 178114, Fragmented: 79741     
+G1N2                Page: 32, Used: 157677, Fragmented: 70518     
+G2N1                Page: 104, Used: 527799, Fragmented: 236670   
+G2N2                Page: 105, Used: 532914, Fragmented: 238970   
+G3N1                Page: 1717, Used: 8755262, Fragmented: 3945098
+G3N2                Page: 1679, Used: 8561145, Fragmented: 3857445
 6 rows selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(PUBLIC.T1, 50)
@@ -3112,9 +3113,9 @@ gSQL> SELECT CLUSTER_MEMBER_NAME, GSI_PHYSICAL_STATS(PUBLIC.T1, 50)
       ORDER BY CLUSTER_MEMBER_NAME;
 CLUSTER_MEMBER_NAME GSI_PHYSICAL_STATS(PUBLIC.T1, 50)             
 ------------------- ----------------------------------------------
-G1N1                Page: 384, Used: 851955, Fragmented: 382053   
-G2N1                Page: 1088, Used: 2700097, Fragmented: 1219736
-G3N1                Page: 2080, Used: 5384404, Fragmented: 2428961
+G1N1                Page: 33, Used: 162792, Fragmented: 72818     
+G2N1                Page: 96, Used: 486948, Fragmented: 218201    
+G3N1                Page: 1701, Used: 8673560, Fragmented: 3908160
 3 rows selected.
 ```
 
@@ -3221,13 +3222,14 @@ The input parameter index_name must be specified as an identifier, and an error 
 The input parameter sampling_ratio_value represents the percentage (%) of the total pages owned by the object that will be accessed for analysis.   
 By randomly sampling and analyzing only a subset of pages instead of processing all pages, the operation can be performed more quickly and efficiently.   
 The Used and Fragmented values in the result represent the sizes analyzed based on the sampled pages, not the total allocated pages.   
-If this parameter is omitted, a default value of 100% is applied, and all pages are analyzed.  
+If this argument is omitted, the default value of 100% is applied, and all pages currently in use are analyzed.  
 The valid range of this value is 1 to 100. An error is returned if the value is outside this range.
 
 The result type is VARCHAR and includes the fields Page, Used, and Fragmented.  
-• Page: The total number of pages allocated to the index.  
+• Page: The number of pages selected for analysis based on the sampling ratio.  
 • Used: The size of the used space, which is the sum of the page header size and the size of the stored data. The unit is bytes.  
-• Fragmented: The size of the fragmented space, in bytes.
+• Fragmented: The size of the fragmented space, in bytes.  
+• Returns NULL if no space is allocated or if the table containing the index to be searched is OFFLINE in a cluster environment.
 
 > GLOBAL_DUAL can be used to retrieve this information from all nodes in the cluster.
 
@@ -3240,21 +3242,21 @@ The result type is VARCHAR and includes the fields Page, Used, and Fragmented.
 
 ```
 gSQL> SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(T1_UIDX1) FROM DUAL;
-CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(T1_UIDX1)              
-------------------- --------------------------------------------
-G1N1                Page: 480, Used: 2026050, Fragmented: 892587
+CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(T1_UIDX1)           
+------------------- -----------------------------------------
+G1N1                Page: 32, Used: 157812, Fragmented: 69927
 1 row selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1) FROM DUAL;
-CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1)       
-------------------- --------------------------------------------
-G1N1                Page: 480, Used: 2026050, Fragmented: 892587
+CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1)    
+------------------- -----------------------------------------
+G1N1                Page: 32, Used: 157812, Fragmented: 69927
 1 row selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1, 50) FROM DUAL;
-CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1, 50)   
-------------------- --------------------------------------------
-G1N1                Page: 480, Used: 1136487, Fragmented: 506293
+CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1, 50)
+------------------- -----------------------------------------
+G1N1                Page: 6, Used: 26252, Fragmented: 11365 
 1 row selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(T1_UIDX1) FROM DUAL@G1N1
@@ -3264,9 +3266,9 @@ gSQL> SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(T1_UIDX1) FROM DUAL@G1N1
       SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(T1_UIDX1) FROM DUAL@G3N1;
 CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(T1_UIDX1)                 
 ------------------- -----------------------------------------------
-G1N1                Page: 480, Used: 2026050, Fragmented: 892587   
-G2N1                Page: 1280, Used: 6097450, Fragmented: 2697980 
-G3N1                Page: 2464, Used: 12182935, Fragmented: 5395960
+G1N1                Page: 32, Used: 157812, Fragmented: 69927      
+G2N1                Page: 98, Used: 495604, Fragmented: 219899     
+G3N1                Page: 3567, Used: 15974936, Fragmented: 7036768
 3 rows selected.
 ```
 
@@ -3280,12 +3282,12 @@ gSQL> SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1, 50)
       ORDER BY CLUSTER_MEMBER_NAME;
 CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1, 50)     
 ------------------- ----------------------------------------------
-G1N1                Page: 480, Used: 1146717, Fragmented: 510879  
-G1N2                Page: 480, Used: 1115998, Fragmented: 497144  
-G2N1                Page: 1280, Used: 3110836, Fragmented: 1371868
-G2N2                Page: 1280, Used: 3142877, Fragmented: 1390133
-G3N1                Page: 2464, Used: 6072430, Fragmented: 2687620
-G3N2                Page: 2464, Used: 6177784, Fragmented: 2737856
+G1N1                Page: 9, Used: 41563, Fragmented: 18187       
+G1N2                Page: 6, Used: 26252, Fragmented: 11365       
+G2N1                Page: 22, Used: 107798, Fragmented: 47147     
+G2N2                Page: 32, Used: 158834, Fragmented: 69862     
+G3N1                Page: 1770, Used: 7430079, Fragmented: 3256395
+G3N2                Page: 1783, Used: 7923572, Fragmented: 3490233
 6 rows selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1, 50)
@@ -3293,9 +3295,9 @@ gSQL> SELECT CLUSTER_MEMBER_NAME, INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1, 50)
       ORDER BY CLUSTER_MEMBER_NAME;
 CLUSTER_MEMBER_NAME INDEX_PHYSICAL_STATS(PUBLIC.T1_UIDX1, 50)     
 ------------------- ----------------------------------------------
-G1N1                Page: 480, Used: 1213355, Fragmented: 540555  
-G2N1                Page: 1280, Used: 3102215, Fragmented: 1369573
-G3N1                Page: 2464, Used: 6347994, Fragmented: 2810966
+G1N1                Page: 5, Used: 21141, Fragmented: 9098        
+G2N1                Page: 20, Used: 97604, Fragmented: 42595      
+G3N1                Page: 1773, Used: 7421677, Fragmented: 3251864
 3 rows selected.
 ```
 
@@ -9597,16 +9599,17 @@ TABLE_PHYSICAL_STATS is a function that returns fragmentation information for th
 
 The input parameter table_name must be specified as an identifier, and an error is raised if the corresponding object is not a base table.
 
-The input parameter sampling_ratio_value represents the percentage (%) of the total pages owned by the object that will be accessed for analysis.   
-By randomly sampling and analyzing only a subset of pages instead of processing all pages, the operation can be performed more quickly and efficiently.   
-The Used and Fragmented values in the result represent the sizes analyzed based on the sampled pages, not the total allocated pages.   
-If this parameter is omitted, a default value of 100% is applied, and all pages are analyzed.  
+The input parameter sampling_ratio_value represents the percentage (%) of the total pages owned by the object that will be accessed for analysis.  
+By randomly sampling and analyzing only a subset of pages instead of processing all pages, the operation can be performed more quickly and efficiently.  
+The Used and Fragmented values in the result represent the sizes analyzed based on the sampled pages, not the total allocated pages.  
+If this argument is omitted, the default value of 100% is applied, and all pages currently in use are analyzed.  
 The valid range of this value is 1 to 100. An error is returned if the value is outside this range.
 
 The result type is VARCHAR and includes the fields Page, Used, and Fragmented.  
-• Page: The total number of pages allocated to the table.  
+• Page: The number of pages selected for analysis based on the sampling ratio.  
 • Used: The size of the used space, which is the sum of the page header size and the size of the stored data. The unit is bytes.  
-• Fragmented: The size of the fragmented space, in bytes.
+• Fragmented: The size of the fragmented space, in bytes.  
+• Returns NULL if no space is allocated or if the table to be searched is OFFLINE in a cluster environment.
 
 > GLOBAL_DUAL can be used to retrieve this information from all nodes in the cluster.
 
@@ -9619,22 +9622,21 @@ The result type is VARCHAR and includes the fields Page, Used, and Fragmented.
 
 ```
 gSQL> SELECT CLUSTER_MEMBER_NAME, TABLE_PHYSICAL_STATS(T1) FROM DUAL;
-CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(T1)                     
-------------------- ---------------------------------------------
-G1N1                Page: 992, Used: 4935498, Fragmented: 2133312
+CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(T1)                   
+------------------- -------------------------------------------
+G1N1                Page: 191, Used: 987216, Fragmented: 426624
 1 row selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, TABLE_PHYSICAL_STATS(PUBLIC.T1) FROM DUAL;
-CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(PUBLIC.T1)              
-------------------- ---------------------------------------------
-G1N1                Page: 992, Used: 4935498, Fragmented: 2133312
+CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(PUBLIC.T1)            
+------------------- -------------------------------------------
+G1N1                Page: 191, Used: 987216, Fragmented: 426624
 1 row selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, TABLE_PHYSICAL_STATS(PUBLIC.T1, 50) FROM DUAL;
-CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(PUBLIC.T1, 50)          
-------------------- ---------------------------------------------
-G1N1                Page: 992, Used: 2497724, Fragmented: 1079680
-1 row selected.
+CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(PUBLIC.T1, 50)        
+------------------- -------------------------------------------
+G1N1                Page: 104, Used: 538928, Fragmented: 232960
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, TABLE_PHYSICAL_STATS(T1) FROM DUAL@G1N1
       UNION ALL
@@ -9643,9 +9645,9 @@ gSQL> SELECT CLUSTER_MEMBER_NAME, TABLE_PHYSICAL_STATS(T1) FROM DUAL@G1N1
       SELECT CLUSTER_MEMBER_NAME, TABLE_PHYSICAL_STATS(T1) FROM DUAL@G3N1;
 CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(T1)                        
 ------------------- ------------------------------------------------
-G1N1                Page: 992, Used: 4935498, Fragmented: 2133312   
-G2N1                Page: 2912, Used: 14806136, Fragmented: 6400000 
-G3N1                Page: 5760, Used: 29611846, Fragmented: 12800000
+G1N1                Page: 191, Used: 987216, Fragmented: 426624     
+G2N1                Page: 572, Used: 2961424, Fragmented: 1280000   
+G3N1                Page: 9715, Used: 50339912, Fragmented: 21760000
 3 rows selected.
 ```
 
@@ -9657,24 +9659,24 @@ G3N1                Page: 5760, Used: 29611846, Fragmented: 12800000
 gSQL> SELECT CLUSTER_MEMBER_NAME, TABLE_PHYSICAL_STATS(PUBLIC.T1, 50)
         FROM GLOBAL_DUAL
       ORDER BY CLUSTER_MEMBER_NAME;
-CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(PUBLIC.T1, 50)            
-------------------- -----------------------------------------------
-G1N1                Page: 992, Used: 2591000, Fragmented: 1120000  
-G1N2                Page: 992, Used: 2290444, Fragmented: 990080   
-G2N1                Page: 2912, Used: 7120068, Fragmented: 3077760 
-G2N2                Page: 2912, Used: 7405078, Fragmented: 3200960 
-G3N1                Page: 5760, Used: 15095166, Fragmented: 6525120
-G3N2                Page: 5760, Used: 14494054, Fragmented: 6265280
+CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(PUBLIC.T1, 50)             
+------------------- ------------------------------------------------
+G1N1                Page: 98, Used: 507836, Fragmented: 219520      
+G1N2                Page: 98, Used: 507836, Fragmented: 219520      
+G2N1                Page: 289, Used: 1497598, Fragmented: 647360    
+G2N2                Page: 278, Used: 1440596, Fragmented: 622720    
+G3N1                Page: 4799, Used: 24868482, Fragmented: 10749696
+G3N2                Page: 4900, Used: 25391864, Fragmented: 10975936
 6 rows selected.
 
 gSQL> SELECT CLUSTER_MEMBER_NAME, TABLE_PHYSICAL_STATS(PUBLIC.T1, 50)
         FROM GLOBAL_DUAL@G1N1|G2N1|G3N1
       ORDER BY CLUSTER_MEMBER_NAME;
-CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(PUBLIC.T1, 50)            
-------------------- -----------------------------------------------
-G1N1                Page: 992, Used: 2399266, Fragmented: 1037120  
-G2N1                Page: 2912, Used: 7353258, Fragmented: 3178560 
-G3N1                Page: 5760, Used: 14633968, Fragmented: 6325760
+CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS(PUBLIC.T1, 50)             
+------------------- ------------------------------------------------
+G1N1                Page: 100, Used: 518200, Fragmented: 224000     
+G2N1                Page: 312, Used: 1616784, Fragmented: 698880    
+G3N1                Page: 4882, Used: 25298588, Fragmented: 10935616
 3 rows selected.
 ```
 

@@ -3,7 +3,7 @@
 # 28. External Routine
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/b4ed5ba13f79f52b)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 27. PSM Packages](27-psm-packages.md) · [Table of contents](../README.md) · [29. Trigger →](29-trigger.md)
 

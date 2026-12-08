@@ -3,7 +3,7 @@
 # 36. Embedded SQL
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/f59932372cc7d664)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 35. JDBC](35-jdbc.md) · [전체 목차](../README.md) · [37. PDO →](37-pdo.md)
 
@@ -2235,7 +2235,7 @@ EXEC SQL CONNECT :sUid IDENTIFIED BY :sPwd USING :sConnStr;
 <a id="542cd53628891d94"></a>
 ###### **INTERVAL Types**
 
-INTERAVAL type들은 두 개 시간 사이의 간격을 나타내는 datatype으로써 크게 year ~ month 계열과 day ~ second 계열로 구분되며 각 계열별로 다시 세분화된 type으로 구분된다.   
+INTERVAL type들은 두 개 시간 사이의 간격을 나타내는 datatype으로써 크게 year ~ month 계열과 day ~ second 계열로 구분되며 각 계열별로 다시 세분화된 type으로 구분된다.   
 INTERVAL type의 상세한 구분은 다음 표와 같다
 
 <a id="b7fc3a7cb884fdc3"></a>
@@ -5182,7 +5182,7 @@ EXEC SQL INCLUDE SQLCA;
 
 이 문장은 첫 번째 embedded SQL 문장이 사용되기 전에 미리 쓰여야 하며 통상적으로 소스 코드의 상단에 배치하도록 권장한다.
 
-GOLDILOCKS의 embedded SQL 응용 프로그램은 기본적으로 sqlca를 전역으로 가지고 있다. 따라서 single thread program에서는 별다른 선언 없이 sqlca를 사용할 수 있다. 그러나 multi thread program에서는 동시에 sqlca에 접근할 경우 동시성 문제가 발생하기 때문에 별도의 선언 방법을 가져야 한다. 이에 대한 내용은 [Multithread Applications](#ba9ed1e193ec310e)에서 설명한다.
+GOLDILOCKS의 embedded SQL 응용 프로그램은 기본적으로 sqlca를 전역으로 가지고 있다. 따라서 single thread program에서는 별다른 선언 없이 sqlca를 사용할 수 있다. 그러나 multi thread program에서는 동시에 sqlca에 접근할 경우 동시성 문제가 발생하기 때문에 별도의 선언 방법을 가져야 한다. 이에 대한 내용은 [Multi-threaded Application](#ba9ed1e193ec310e)에서 설명한다.
 
 <a id="0e543e5126e184b5"></a>
 ##### SQLCA 구조
@@ -5999,18 +5999,18 @@ int main(int argc, char **argv)
     }
 ```
 
-- Print RND employee increate 20% salary where salary < 2000
+- Print RND employee increase 20% salary where salary < 2000
 
 ```
-printf("print RND employee increate 20%% salary where salary < 2000\n");
+printf("print RND employee increase 20%% salary where salary < 2000\n");
 UpdateSalary( "RND", 2000, 1.2 );
 printf("\n\n");
 ```
 
-- Print SUPPORT employee increate 10% salary where salary < 3000
+- Print SUPPORT employee increase 10% salary where salary < 3000
 
 ```
-printf("print SUPPORT employee increate 10%% salary where salary < 3000\n");
+printf("print SUPPORT employee increase 10%% salary where salary < 3000\n");
 UpdateSalary( "SUPPORT", 3000, 1.1 );
 printf("\n\n");
  
@@ -7289,7 +7289,7 @@ Column 이름의 실제 길이이다.
 
 본 절에서는 SQLDA 구조체의 데이터 타입 변수 T와 데이터 변환에 대해 설명한다. 데이터 타입을 의미하는 T는 매개 변수일 때와 column일 때 사용법이 다르다.
 
-Column에 대해 DESCRIBIE SELECT LIST 구문을 수행하면 SQL type을 T에 얻을 수 있다. 이 SQL type은 [ANSI dynamic SQL method 4. data type](#c4f6d4f47de1ca83)에서 확인할 수 있다. T에 저장된 SQL type을 기반으로 FETCH 구문을 실행하기 전에 SQLDA 외부 타입을 설정해야 한다.
+Column에 대해 DESCRIBE SELECT LIST 구문을 수행하면 SQL type을 T에 얻을 수 있다. 이 SQL type은 [ANSI dynamic SQL method 4. data type](#c4f6d4f47de1ca83)에서 확인할 수 있다. T에 저장된 SQL type을 기반으로 FETCH 구문을 실행하기 전에 SQLDA 외부 타입을 설정해야 한다.
 
 매개 변수를 위해서 EXECUTE 또는 OPEN 구문 이전에 T를 SQLDA 외부 타입으로 설정해야 한다.
 
@@ -9278,7 +9278,7 @@ Host variable 선언 영역을 지정하는 precompiler 지시자로써 항상 E
 
 관련 내용은 다음을 참조한다.
 
-- [Host Variable의 선언](#8219fec12c2a057b)
+- [Host Variable 선언](#8219fec12c2a057b)
 - [EXEC SQL END DECLARE SECTION](#d89aad39d28ffa15)
 
 <a id="0455785095d9b648"></a>
@@ -9630,7 +9630,7 @@ Host variable 선언 영역을 지정하는 precompiler 지시자로써 항상 E
 
 관련 내용은 다음을 참조한다.
 
-- [Host Variable의 선언](#8219fec12c2a057b)
+- [Host Variable 선언](#8219fec12c2a057b)
 - [EXEC SQL BEGIN DECLARE SECTION](#c3865906b9d03a04)
 
 <a id="3e4f0d5c15588316"></a>

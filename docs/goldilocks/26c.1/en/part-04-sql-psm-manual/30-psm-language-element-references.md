@@ -3,7 +3,7 @@
 # 30. PSM Language Element References
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/e55138d4a45c4fa0)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 29. Trigger](29-trigger.md) · [Table of contents](../README.md) · [31. PSM SQL References →](31-psm-sql-references.md)
 
@@ -206,9 +206,7 @@ Anonymous PL block executed.
 **SQL standard compatibility**
 
 <a id="c6a5105b90d8ab0e"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| P002 | Computational completeness | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">P002</td><td align="left">Computational completeness</td><td align="center">O</td></tr></tbody></table>
 
 <a id="af375d6573a3773c"></a>
 ### For More Information
@@ -1740,11 +1738,14 @@ Other exceptions are classified into an internally defined exception and a user-
 | Name | Description |
 | --- | --- |
 | CASE_NOT_FOUND | It can not satisfy all conditions of CASE WHEN, or ELSE clause is not defined. |
+| CURSOR_ALREADY_OPEN | An attempt was made to open an already open cursor. |
 | DUP_VAL_ON_INDEX | INDEX duplicated error occurred. |
 | INVALID_CURSOR | A cursor status is incorrect. |
 | INVALID_NUMBER | It can not be converted to a number. |
 | NO_DATA_FOUND | SELECT statement returns zero data. |
 | ROWTYPE_MISMATCH | Field types of two RowType variables are different each other. |
+| SYS_INVALID_ROWID | The ROWID value is invalid. |
+| TIMEOUT_ON_RESOURCE | A lock timeout occurred while waiting for the required resource. |
 | TOO_MANY_ROWS | It returns two or more rows. |
 | VALUE_ERROR | It is an error such as type mismatch and invalid casting. |
 | ZERO_DIVIDE | It tries dividing by 0. |
@@ -2989,9 +2990,7 @@ Anonymous PL block executed.
 **SQL standard compatibility**
 
 <a id="537937cab370a0ea"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| P002 | Computational completeness | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">P002</td><td align="left">Computational completeness</td><td align="center">O</td></tr></tbody></table>
 
 <a id="5efebbcaf29ca1ad"></a>
 ## Implicit Cursor Attribute

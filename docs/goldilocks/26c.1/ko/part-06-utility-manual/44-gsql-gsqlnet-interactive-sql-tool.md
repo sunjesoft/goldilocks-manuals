@@ -3,7 +3,7 @@
 # 44. gsql/gsqlnet (Interactive SQL Tool)
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/775292360ce2ccd9)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 43. glsnr](43-glsnr.md) · [전체 목차](../README.md) · [45. gloader/gloadernet (Upload/download Tool) →](45-gloader-gloadernet-upload-download-tool.md)
 
@@ -298,12 +298,7 @@ Release Name.X.X.X revision(XXXXX)
 **참조 옵션**
 
 <a id="e8495d3735dbd8d6"></a>
-| 옵션 | 설명 |
-| --- | --- |
-| [Username Password](#70e550bb73dc99f0) | 접속 사용자와 패스워드이다. |
-| [--as {SYSDBA\|ADMIN}](#c40db372e54be750) | 접속 role을 지정한다. |
-| [--conn-string](#be8090b08ac48074) | Connection string을 지정한다. |
-| [--dsn](#e6e1883972f06d69) | Data Source Name (DSN)을 지정한다. |
+<table><thead><tr><th align="center">옵션</th><th align="center">설명</th></tr></thead><tbody><tr><td><a href="#70e550bb73dc99f0">Username Password</a></td><td>접속 사용자와 패스워드이다.</td></tr><tr><td><a href="#c40db372e54be750">--as role_name</a></td><td>접속 role을 지정한다.</td></tr><tr><td><a href="#be8090b08ac48074">--conn-string</a></td><td>Connection string을 지정한다.</td></tr><tr><td><a href="#e6e1883972f06d69">--dsn</a></td><td>Data Source Name (DSN)을 지정한다.</td></tr></tbody></table>
 
 <a id="941e0ca8b6a5f53a"></a>
 #### 사용자 접속
@@ -1877,7 +1872,6 @@ CREATE TABLE "PUBLIC"."ORDERS"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
         MAXSIZE 35184372088832
     ) 
     TABLESPACE "MEM_DATA_TBS" 
@@ -1909,7 +1903,6 @@ ALTER TABLE "PUBLIC"."ORDERS"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
     ) 
     TABLESPACE "MEM_TEMP_TBS" 
     NOT DEFERRABLE
@@ -3590,7 +3583,6 @@ CREATE TABLE "H_USER"."REGION"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
         MAXSIZE 35184372088832
     ) 
     TABLESPACE "TEST_TBS" 
@@ -3612,7 +3604,6 @@ CREATE TABLE "H_USER"."NATION"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
         MAXSIZE 35184372088832
     ) 
     TABLESPACE "TEST_TBS" 
@@ -3726,7 +3717,7 @@ COMMIT;
 | `\ddl_schema name LIBRARY` | 스키마에 속한 library들의 CREATE LIBRARY 구문을 출력한다. |
 | `\ddl_schema name PROCEDURE` | 스키마에 속한 procedure와 function들의 CREATE PROCEDURE/ FUNCTION 구문을 출력한다. |
 | `\ddl_schema name PACKAGE` | 스키마에 속한 package들의 CREATE PACKAGE/PACKAGE BODY 구문을 출력한다. |
-| `\ddl_schema name TRIGGER` | 스키마에 속한 tirgger들의 CREATE TRIGGER 구문을 출력한다. |
+| `\ddl_schema name TRIGGER` | 스키마에 속한 trigger들의 CREATE TRIGGER 구문을 출력한다. |
 | `\ddl_schema name GRANT` | 스키마의 권한 정보에 대한 GRANT .. ON SCHEMA 구문을 출력한다. |
 | `\ddl_schema name COMMENT` | 스키마의 주석에 해당하는 COMMENT ON SCHEMA 구문을 출력한다. |
 
@@ -3766,7 +3757,6 @@ ALTER TABLE "H_USER"."REGION"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
     ) 
     TABLESPACE "TEMP_TBS" 
     NOT DEFERRABLE
@@ -3788,7 +3778,6 @@ ALTER TABLE "H_USER"."NATION"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
     ) 
     TABLESPACE "TEMP_TBS" 
     NOT DEFERRABLE
@@ -3810,7 +3799,6 @@ ALTER TABLE "H_USER"."SUPPLIER"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
     ) 
     TABLESPACE "TEMP_TBS" 
     NOT DEFERRABLE
@@ -3965,8 +3953,7 @@ CREATE TABLE "H_USER"."ORDERS"
     STORAGE 
     ( 
         INITIAL 524288 
-        NEXT    262144 
-        MINSIZE 524288 
+        NEXT    262144  
         MAXSIZE 35184372088832
     ) 
     TABLESPACE "TEST_TBS" 
@@ -4051,7 +4038,6 @@ ALTER TABLE "H_USER"."LINEITEM"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
     ) 
     TABLESPACE "TEMP_TBS" 
     NOT DEFERRABLE
@@ -4110,7 +4096,6 @@ CREATE INDEX "PUBLIC"."IDX2"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
     ) 
     TABLESPACE "MEM_TEMP_TBS" 
 ;
@@ -5342,7 +5327,7 @@ gsql 프로그램을 수행한 이후의 SQL 구문 수행 목록을 보여준�
 <a id="131f3a65b0a5deb1"></a>
 #### 사용 예
 
-다음은 SQL 구문 수행 이력를 조회하고 8번 SQL 구문을 다시 수행하는 예이다.
+다음은 SQL 구문 수행 이력을 조회하고 8번 SQL 구문을 다시 수행하는 예이다.
 
 ```
 gSQL> \history

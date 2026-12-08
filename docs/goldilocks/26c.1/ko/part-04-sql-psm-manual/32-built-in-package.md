@@ -3,7 +3,7 @@
 # 32. Built-in Package
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/8174ffb49e90200d)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 31. PSM SQL References](31-psm-sql-references.md) · [전체 목차](../README.md) · [33. Database Connection →](../part-05-developer-manual/33-database-connection.md)
 

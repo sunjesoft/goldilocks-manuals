@@ -3,7 +3,7 @@
 # Appendix A. SQLSTATE
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/f2720e7b1374cc6a)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 57. CYFILE](../part-07-replication/57-cyfile.md) · [Table of contents](../README.md) · [Appendix B. Error Codes →](appendix-02-appendix-b-error-codes.md)
 

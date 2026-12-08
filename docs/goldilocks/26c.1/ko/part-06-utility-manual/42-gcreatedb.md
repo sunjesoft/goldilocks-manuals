@@ -3,7 +3,7 @@
 # 42. gcreatedb
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/070b6679f923fc0d)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 41. Hibernate](../part-05-developer-manual/41-hibernate.md) · [전체 목차](../README.md) · [43. glsnr →](43-glsnr.md)
 

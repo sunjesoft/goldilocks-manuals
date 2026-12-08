@@ -3,7 +3,7 @@
 # 19. SQL References (C~G)
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/d67bce1008c3a9d5)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 18. SQL References (A~B)](18-sql-references-a-b.md) · [Table of contents](../README.md) · [20. SQL References (H~Z) →](20-sql-references-h-z.md)
 
@@ -87,9 +87,7 @@ Cursor closed.
 **SQL standard compatibility**
 
 <a id="495365966559022e"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| B031 | Basic dynamic SQL | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">B031</td><td align="left">Basic dynamic SQL</td><td align="center">O</td></tr></tbody></table>
 
 <a id="f1513570e0aac534"></a>
 ### For More Information
@@ -1110,7 +1108,7 @@ The length of the tablespace name must be shorter than 128 bytes.
 - SIZE &lt;size clause&gt; 
     - If the file is new, the initial size is specified using the SIZE clause.
     - If the file already exists, an error occurs. 
-    - The file size can be specified in the range from 1 M to 30 G.
+    - The file size can be specified in the range from 4 M to 30 G.
 
 - REUSE 
     - If the file exists, use the REUSE clause.
@@ -1354,24 +1352,7 @@ However, the following is an extension of the standard.
 **SQL standard compatibility**
 
 <a id="2054cd8639aed648"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T171 | LIKE clause in table definition | X |
-| T172 | AS subquery clause in table definition | O |
-| F531 | Temporary tables | X |
-| S051 | Create table of type | X |
-| S043 | Enhanced reference types | X |
-| S081 | Subtables | X |
-| T173 | Extended LIKE clause in table definition | X |
-| T180 | System-versioned tables | X |
-| F692 | Extended collation support | X |
-| T174 | Identity columns | O |
-| T175 | Generated columns | X |
-| S071 | SQL paths in function and type name resolution | X |
-| F321 | User authorization | O |
-| T322 | Extended roles | X |
-| F762 | CURRENT_CATALOG | O |
-| F763 | CURRENT_SCHEMA | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T171</td><td align="left">LIKE clause in table definition</td><td align="center">X</td></tr><tr><td align="left">T172</td><td align="left">AS subquery clause in table definition</td><td align="center">O</td></tr><tr><td align="left">F531</td><td align="left">Temporary tables</td><td align="center">X</td></tr><tr><td align="left">S051</td><td align="left">Create table of type</td><td align="center">X</td></tr><tr><td align="left">S043</td><td align="left">Enhanced reference types</td><td align="center">X</td></tr><tr><td align="left">S081</td><td align="left">Subtables</td><td align="center">X</td></tr><tr><td align="left">T173</td><td align="left">Extended LIKE clause in table definition</td><td align="center">X</td></tr><tr><td align="left">T180</td><td align="left">System-versioned tables</td><td align="center">X</td></tr><tr><td align="left">F692</td><td align="left">Extended collation support</td><td align="center">X</td></tr><tr><td align="left">T174</td><td align="left">Identity columns</td><td align="center">O</td></tr><tr><td align="left">T175</td><td align="left">Generated columns</td><td align="center">X</td></tr><tr><td align="left">S071</td><td align="left">SQL paths in function and type name resolution</td><td align="center">X</td></tr><tr><td align="left">F321</td><td align="left">User authorization</td><td align="center">O</td></tr><tr><td align="left">T322</td><td align="left">Extended roles</td><td align="center">X</td></tr><tr><td align="left">F762</td><td align="left">CURRENT_CATALOG</td><td align="center">O</td></tr><tr><td align="left">F763</td><td align="left">CURRENT_SCHEMA</td><td align="center">O</td></tr></tbody></table>
 
 <a id="789b8ff9bcde530e"></a>
 ### For More Information
@@ -1906,7 +1887,7 @@ The length of the tablespace name must be less than 128 bytes.
 - SIZE &lt;size clause&gt; 
     - The initial size of a new file is specified using the SIZE clause.
     - An error occurs if the file already exists.
-    - The file size can be specified between a minimum of 1M and a maximum of 30G.
+    - The file size can be specified between a minimum of 4 M and a maximum of 30 G.
 
 - REUSE 
     - If the file already exists, the REUSE clause is used. 
@@ -2051,7 +2032,7 @@ The name must be less than 128 bytes in length.
     - Its length must be shorter than 1024 bytes.
 - SIZE &lt;size clause&gt; 
     - It specifies the initial size.
-    - The size must be between 1M and 30G.
+    - The size must be between 4 M and 30 G.
 
 <a id="53919728a1aee6fa"></a>
 #### &lt;size clause&gt;
@@ -2820,10 +2801,7 @@ gSQL> INSERT INTO t1 VALUES( 1 , 2 );
 **SQL standard compatibility**
 
 <a id="43d16b0fed50dd15"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T331 | Basic roles | O |
-| T332 | Extended roles | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T331</td><td>Basic roles</td><td align="center">O</td></tr><tr><td align="left">T332</td><td>Extended roles</td><td align="center">X</td></tr></tbody></table>
 
 <a id="474a60053210b73c"></a>
 ### For More Information
@@ -2996,12 +2974,7 @@ Schema created.
 **SQL standard compatibility**
 
 <a id="3780a383434ef23f"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| S071 | SQL paths in function and type name resolution | X |
-| F461 | Named character sets | X |
-| F171 | Multiple schemas per user | O |
-| T332 | Extended roles | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">S071</td><td align="left">SQL paths in function and type name resolution</td><td align="center">X</td></tr><tr><td align="left">F461</td><td align="left">Named character sets</td><td align="center">X</td></tr><tr><td align="left">F171</td><td align="left">Multiple schemas per user</td><td align="center">O</td></tr><tr><td align="left">T332</td><td align="left">Extended roles</td><td align="center">X</td></tr></tbody></table>
 
 <a id="a8f614b213f12388"></a>
 ### For More Information
@@ -3245,9 +3218,7 @@ The SQL standard does not define the &lt;sequence generator cache option&gt; cla
 **SQL standard compatibility**
 
 <a id="f8b47df0f539dbb9"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T176 | Sequence generator support | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T176</td><td align="left">Sequence generator support</td><td align="center">O</td></tr></tbody></table>
 
 <a id="6102beb06cd82b63"></a>
 ### For More Information
@@ -5403,69 +5374,32 @@ The SQL standard does not define the following clauses.
 **&lt;table definition&gt;**
 
 <a id="9baf3d883e665b88"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T171 | LIKE clause in table definition | X |
-| F531 | Temporary tables | X |
-| S051 | Create table of type | X |
-| S043 | Enhanced reference types | X |
-| S081 | Subtables | X |
-| T172 | AS subquery clause in table definition | O |
-| T173 | Extended LIKE clause in table definition | X |
-| T180 | System-versioned tables | X |
-| T181 | Application-time period tables | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T171</td><td align="left">LIKE clause in table definition</td><td align="center">X</td></tr><tr><td align="left">F531</td><td align="left">Temporary tables</td><td align="center">X</td></tr><tr><td align="left">S051</td><td align="left">Create table of type</td><td align="center">X</td></tr><tr><td align="left">S043</td><td align="left">Enhanced reference types</td><td align="center">X</td></tr><tr><td align="left">S081</td><td align="left">Subtables</td><td align="center">X</td></tr><tr><td>T172</td><td>AS subquery clause in table definition</td><td align="center">O</td></tr><tr><td align="left">T173</td><td align="left">Extended LIKE clause in table definition</td><td align="center">X</td></tr><tr><td align="left">T180</td><td align="left">System-versioned tables</td><td align="center">X</td></tr><tr><td>T181</td><td>Application-time period tables</td><td align="center">X</td></tr></tbody></table>
 
 **&lt;column definition&gt;**
 
 <a id="f3465f329b5e513a"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F692 | Extended collation support | X |
-| T174 | Identity columns | O |
-| T175 | Generated columns | X |
-| T180 | System-versioned tables | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F692</td><td align="left">Extended collation support</td><td align="center">X</td></tr><tr><td align="left">T174</td><td align="left">Identity columns</td><td align="center">O</td></tr><tr><td align="left">T175</td><td align="left">Generated columns</td><td align="center">X</td></tr><tr><td align="left">T180</td><td align="left">System-versioned tables</td><td align="center">X</td></tr></tbody></table>
 
 **&lt;default clause&gt;**
 
 <a id="9ef0f03a9a50ff18"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| S071 | SQL paths in function and type name resolution | X |
-| F321 | User authorization | O |
-| T322 | Extended roles | X |
-| F762 | CURRENT_CATALOG | O |
-| F763 | CURRENT_SCHEMA | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">S071</td><td align="left">SQL paths in function and type name resolution</td><td align="center">X</td></tr><tr><td align="left">F321</td><td align="left">User authorization</td><td align="center">O</td></tr><tr><td align="left">T322</td><td align="left">Extended roles</td><td align="center">X</td></tr><tr><td>F762</td><td>CURRENT_CATALOG</td><td align="center">O</td></tr><tr><td align="left">F763</td><td align="left">CURRENT_SCHEMA</td><td align="center">O</td></tr></tbody></table>
 
 **&lt;unique constraint definition&gt;**
 
 <a id="609709e7c50735fa"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| S291 | Unique constraint on entire row | X |
-| T591 | UNIQUE constraints of possibly null columns | O |
-| T181 | Application-time period tables | X |
-| F292 | UNIQUE null treatment | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">S291</td><td align="left">Unique constraint on entire row</td><td align="center">X</td></tr><tr><td align="left">T591</td><td align="left">UNIQUE constraints of possibly null columns</td><td align="center">O</td></tr><tr><td align="left">T181</td><td align="left">Application-time period tables</td><td align="center">X</td></tr><tr><td>F292</td><td>UNIQUE null treatment</td><td align="center">X</td></tr></tbody></table>
 
 **&lt;referential constraint definition&gt;**
 
 <a id="8cf02849643b9a75"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T191 | Referential action RESTRICT | O |
-| F741 | Referential MATCH types | X |
-| F191 | Referential delete actions | O |
-| F701 | Referential update actions | O |
-| T201 | Comparable data types for referential constraints | O |
-| T181 | Application-time period tables | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T191</td><td align="left">Referential action RESTRICT</td><td align="center">O</td></tr><tr><td align="left">F741</td><td align="left">Referential MATCH types</td><td align="center">X</td></tr><tr><td align="left">F191</td><td align="left">Referential delete actions</td><td align="center">O</td></tr><tr><td align="left">F701</td><td align="left">Referential update actions</td><td align="center">O</td></tr><tr><td align="left">T201</td><td align="left">Comparable data types for referential constraints</td><td align="center">O</td></tr><tr><td>T181</td><td>Application-time period tables</td><td align="center">X</td></tr></tbody></table>
 
 **&lt;check constraint definition&gt;**
 
 <a id="b0f06fb8256a4d10"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F671 | Subqueries in CHECK constraints | X |
-| F672 | Retrospective CHECK constraints | O |
-| F673 | Reads SQL-data routine invocations in CHECK constraints | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F671</td><td align="left">Subqueries in CHECK constraints</td><td align="center">X</td></tr><tr><td align="left">F672</td><td align="left">Retrospective CHECK constraints</td><td align="center">O</td></tr><tr><td align="left">F673</td><td align="left">Reads SQL-data routine invocations in CHECK constraints</td><td align="center">X</td></tr></tbody></table>
 
 <a id="b2584f89c9c0ffde"></a>
 ### For More Information
@@ -5756,9 +5690,7 @@ The CREATE TABLE AS SELECT statement follows the SQL standard. However, the foll
 **SQL standard compatibility**
 
 <a id="dbf91523e99fd8b1"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T172 | AS subquery clause in table definition | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T172</td><td align="left">AS subquery clause in table definition</td><td align="center">O</td></tr></tbody></table>
 
 <a id="09f8b8420ca0b4fc"></a>
 ### For More Information
@@ -6335,16 +6267,7 @@ The SQL standard does not define the following clauses.
 **SQL standard compatibility**
 
 <a id="5f6c34d1b10b6efa"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T131 | Recursive query | O |
-| F751 | View CHECK enhancements | X |
-| S043 | Enhanced reference types | X |
-| T111 | Updatable joins, unions, and columns | X |
-| F852 | Top-level &lt;order by clause&gt; in views | O |
-| F864 | Top-level &lt;result offset clause&gt; in views | O |
-| F859 | Top-level &lt;fetch first clause&gt; in views | O |
-| S081 | Subtables | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T131</td><td align="left">Recursive query</td><td align="center">O</td></tr><tr><td align="left">F751</td><td align="left">View CHECK enhancements</td><td align="center">X</td></tr><tr><td align="left">S043</td><td align="left">Enhanced reference types</td><td align="center">X</td></tr><tr><td align="left">T111</td><td align="left">Updatable joins, unions, and columns</td><td align="center">X</td></tr><tr><td align="left">F852</td><td align="left">Top-level &lt;order by clause&gt; in views</td><td align="center">O</td></tr><tr><td align="left">F864</td><td align="left">Top-level &lt;result offset clause&gt; in views</td><td align="center">O</td></tr><tr><td align="left">F859</td><td align="left">Top-level &lt;fetch first clause&gt; in views</td><td align="center">O</td></tr><tr><td align="left">S081</td><td align="left">Subtables</td><td align="center">X</td></tr></tbody></table>
 
 <a id="8ea84a6252d880b2"></a>
 ### For More Information
@@ -6931,16 +6854,7 @@ The &lt;declare cursor&gt; statement differs from the SQL standard in the follow
 **SQL standard compatibility**
 
 <a id="25f7efcd98ff3f85"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F831 | Full cursor update | O |
-| T231 | Sensitive cursors | O |
-| F791 | Insensitive cursors | O |
-| F431 | Read-only scrollable cursors | O |
-| T471 | Result sets return value | X |
-| T551 | Optional key words for default syntax | O |
-| T111 | Updatable joins, unions, and columns | X |
-| B031 | Basic dynamic SQL | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F831</td><td align="left">Full cursor update</td><td align="center">O</td></tr><tr><td align="left">T231</td><td align="left">Sensitive cursors</td><td align="center">O</td></tr><tr><td align="left">F791</td><td align="left">Insensitive cursors</td><td align="center">O</td></tr><tr><td align="left">F431</td><td align="left">Read-only scrollable cursors</td><td align="center">O</td></tr><tr><td align="left">T471</td><td align="left">Result sets return value</td><td align="center">X</td></tr><tr><td align="left">T551</td><td align="left">Optional key words for default syntax</td><td align="center">O</td></tr><tr><td align="left">T111</td><td align="left">Updatable joins, unions, and columns</td><td align="center">X</td></tr><tr><td align="left">B031</td><td align="left">Basic dynamic SQL</td><td align="center">O</td></tr></tbody></table>
 
 <a id="a8fea00001504032"></a>
 ### For More Information
@@ -7639,10 +7553,7 @@ ID DATA
 **SQL standard compatibility**
 
 <a id="256a9a336269e85c"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| S111 | ONLY in query expressions | X |
-| B031 | Basic dynamic SQL | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">S111</td><td align="left">ONLY in query expressions</td><td align="center">X</td></tr><tr><td align="left">B031</td><td align="left">Basic dynamic SQL</td><td align="center">O</td></tr></tbody></table>
 
 <a id="2ddacd6f7022b054"></a>
 ### For More Information
@@ -8144,10 +8055,7 @@ The SQL standard does not define the IF EXISTS clause.
 **SQL standard compatibility**
 
 <a id="61a09d439184a906"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T331 | Basic roles | O |
-| T332 | Extended roles | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T331</td><td>Basic roles</td><td align="center">O</td></tr><tr><td align="left">T332</td><td>Extended roles</td><td align="center">X</td></tr></tbody></table>
 
 <a id="1fe4a90d7735ba23"></a>
 ### For More Information
@@ -8241,10 +8149,7 @@ The SQL standard does not define the IF EXISTS clause.
 **SQL standard compatibility**
 
 <a id="79ea905b4887e523"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F032 | CASCADE drop behavior | O |
-| F381 | Extended schema manipulation | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F032</td><td align="left">CASCADE drop behavior</td><td align="center">O</td></tr><tr><td align="left">F381</td><td align="left">Extended schema manipulation</td><td align="center">O</td></tr></tbody></table>
 
 <a id="480687aac174180a"></a>
 ### For More Information
@@ -8331,9 +8236,7 @@ The SQL standard does not define the IF EXISTS clause.
 **SQL standard compatibility**
 
 <a id="3fd597b1206be322"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T176 | Sequence generator support | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td>T176</td><td>Sequence generator support</td><td align="center">O</td></tr></tbody></table>
 
 <a id="138d50665556cba8"></a>
 ### For More Information
@@ -8579,9 +8482,7 @@ The SQL standard does not define the following clauses.
 **SQL standard compatibility**
 
 <a id="e2a54e93916f4c8d"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F032 | CASCADE drop behavior | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F032</td><td align="left">CASCADE drop behavior</td><td align="center">O</td></tr></tbody></table>
 
 <a id="adcb6af426be4315"></a>
 ### For More Information
@@ -9034,9 +8935,7 @@ The full source code that uses EXECUTE IMMEDIATE 'sql_string' can be found in th
 **SQL standard compatibility**
 
 <a id="71dd2393684cdadd"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| B031 | Basic Dynamic SQL | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">B031</td><td align="left">Basic Dynamic SQL</td><td align="center">O</td></tr></tbody></table>
 
 <a id="459681b712cd2b42"></a>
 ### For More Information
@@ -9226,10 +9125,7 @@ The full source code that uses EXECUTE statement_name can be found in the [Dynam
 **SQL standard compatibility**
 
 <a id="885c083dea15227c"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| B031 | Basic Dynamic SQL | O |
-| B032 | Extended dynamic SQL | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">B031</td><td align="left">Basic Dynamic SQL</td><td align="center">O</td></tr><tr><td align="left">B032</td><td align="left">Extended dynamic SQL</td><td align="center">X</td></tr></tbody></table>
 
 <a id="e9dcb9505a2cce00"></a>
 ### For More Information
@@ -9541,10 +9437,7 @@ The SQL standard does not define CURRENT among &lt;fetch orientation&gt; options
 **SQL standard compatibility**
 
 <a id="f1b6a4d1dc2d4fdd"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| F431 | Read-only scrollable cursors | O |
-| B031 | Basic dynamic SQL | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">F431</td><td align="left">Read-only scrollable cursors</td><td align="center">O</td></tr><tr><td align="left">B031</td><td align="left">Basic dynamic SQL</td><td align="center">O</td></tr></tbody></table>
 
 <a id="84d5d6c03fd319c9"></a>
 ### For More Information
@@ -10273,15 +10166,7 @@ The SQL standard does not define the following privileges.
 **SQL standard compatibility**
 
 <a id="fd17ed5697bd5ef1"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| S023 | Basic structured types | X |
-| S024 | Enhanced structured types | X |
-| S081 | Subtables | X |
-| T211 | Basic trigger capability | O |
-| T281 | SELECT privilege with column granularity | O |
-| T332 | Extended Roles | X |
-| F731 | INSERT column privileges | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">S023</td><td align="left">Basic structured types</td><td align="center">X</td></tr><tr><td align="left">S024</td><td align="left">Enhanced structured types</td><td align="center">X</td></tr><tr><td align="left">S081</td><td align="left">Subtables</td><td align="center">X</td></tr><tr><td align="left">T211</td><td align="left">Basic trigger capability</td><td align="center">O</td></tr><tr><td align="left">T281</td><td align="left">SELECT privilege with column granularity</td><td align="center">O</td></tr><tr><td align="left">T332</td><td align="left">Extended Roles</td><td align="center">X</td></tr><tr><td align="left">F731</td><td align="left">INSERT column privileges</td><td align="center">O</td></tr></tbody></table>
 
 <a id="e99406714c050886"></a>
 ### For More Information
@@ -10442,10 +10327,7 @@ Grant succeeded.
 **SQL standard compatibility**
 
 <a id="2bc6831085e93006"></a>
-| Feature ID | Description | Compatibility |
-| --- | --- | --- |
-| T331 | Basic roles | O |
-| T332 | Extended roles | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">Description</th><th align="center">Compatibility</th></tr></thead><tbody><tr><td align="left">T331</td><td>Basic roles</td><td align="center">O</td></tr><tr><td align="left">T332</td><td>Extended roles</td><td align="center">X</td></tr></tbody></table>
 
 <a id="d1ab56281ceb2216"></a>
 ### For More Information

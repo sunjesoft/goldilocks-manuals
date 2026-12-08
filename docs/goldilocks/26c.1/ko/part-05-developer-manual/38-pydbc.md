@@ -3,7 +3,7 @@
 # 38. PyDBC
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/a088f981bef813f3)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 37. PDO](37-pdo.md) · [전체 목차](../README.md) · [39. aiogoldilocks →](39-aiogoldilocks.md)
 

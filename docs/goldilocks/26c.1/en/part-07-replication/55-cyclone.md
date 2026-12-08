@@ -3,7 +3,7 @@
 # 55. CYCLONE
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/c0dd6c17daab1472)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 54. Overview](54-overview.md) · [Table of contents](../README.md) · [56. LOGMIRROR →](56-logmirror.md)
 
@@ -1671,7 +1671,7 @@ Operations performed during runtime can be monitored through the trace log.
 | Cyclone slave | $GOLDILOCKS_DATA/trc/cyclone_slave.trc |
 | Conflict log | $GOLDILOCKS_DATA/trc/cyclone_conflict.log |
 
-> For more information about error message and its handling method stored in trace log, refer to [Troubleshooting of CYCLONE](../part-02-administration-manual/8-goldilocks-database-replication.md#ac20cf143b39651b).
+> For more information about error message and its handling method stored in trace log, refer to [Troubleshooting for CYCLONE](../part-02-administration-manual/8-goldilocks-database-replication.md#ac20cf143b39651b).
 
 <a id="07d9e3a5933fd7a1"></a>
 ### GOLDILOCKS Connection Policy
@@ -1698,7 +1698,7 @@ The config properties relating to GOLDILOCKS connection are DSN, PROTOCOL, HOST_
 
 - HOST_EXTERNAL_IP can be configured on the slave.
 
-**Even when connecting via DA, HOST_EXTERNAL_IP can still be configured on the slave.**
+**HOST_EXTERNAL_IP can be configured on the slave.**
 
 <a id="b9092110a602bd4c"></a>
 | Item | File |
@@ -1744,7 +1744,7 @@ CYCLONE should be used with the following options at run-time.
 | --master \| -m | It is performed in master mode. | It should be used together with --start \| --stop. |
 | --slave \| -l | It is performed in slave mode. | It should be used together with --start \| --stop. |
 | --status \| -u | It displays the operating status of CYCLONE. | It should be used together with --master \| --slave. |
-| --conf \| -c | It sets the path of configuration file which is required when executing CYCLONE. | It is input in --conf CONFIG_FILE format. It should be used together with --start. If it is not explicitly set, master uses $GOLDILOCKS_DATA/cyclone.master.conf, and slave uses $GOLDILOCKS_DATA/cyclone.slave.conf. |
+| --conf \| -c | It sets the path of configuration file which is required when executing CYCLONE. | It is input in --conf CONFIG_FILE format. It should be used together with --start. If it is not explicitly set, master uses $GOLDILOCKS_DATA/conf/cyclone.master.conf, and slave uses $GOLDILOCKS_DATA/conf/cyclone.slave.conf. |
 | --silent \| -i | It sets not to output messages. | - |
 | --reset \| -r | It resets operational information of the replication. | It is input in --reset TABLE_NAME or --reset all format. It should be described within a single quote (') when resetting multiple tables. |
 | --group \| -g | It sets a specific group. | It is input in --group GROUP_NAME format. |
@@ -2378,8 +2378,25 @@ CYMON periodically updates the operating information of CYCLONE to the CYCLONE_M
 | CAPTURE_TX_COUNT | It is the number of all transactions in which the replication targets are included among the transactions captured by CYCLONE master. |
 | CAPTURE_COMMIT_LSN | It is the commit log number of the last transaction which was captured in CYCLONE master. It is not updated if there is not a transaction to be captured any more. |
 | APPLY_COMMIT_LSN | It is the commit log number of the transaction being processed in CYCLONE slave. It is not updated if there is not a transaction to be processed any more. |
+| NET_MASTER_SEND_TIMESTAMP | It calculates the Clock Offset and RTT, and indicates the time when the master transmits the packet. |
+| NET_SLAVE_RECV_TIMESTAMP | It calculates  the Clock Offset and RTT, and indicates the time when the slave receives the packet. |
+| NET_SLAVE_SEND_TIMESTAMP | It calculates  the Clock Offset and RTT, and indicates the time when the slave transmits the packet. |
+| CLOCKOFFSET | It indicates the time difference between the master and slave systems and is used to compensate for the Tx timestamp. (Unit: milliseconds) |
+| RTT | It indicates the communication round-trip time between the master and slave and represents the network latency. (Unit: milliseconds) |
+| TX_COMMIT_TIMESTAMP | It is the timestamp when the Tx is committed on the master. |
+| TX_COMMIT_TIME | It is the time when the Tx is committed on the master. |
+| TX_CAPTURE_TIMESTAMP | It is the timestamp when Cyclone captures the Tx on the master. |
+| TX_CAPTURE_TIME | It is the time when Cyclone captures the Tx on the master. |
+| TX_RECV_TIMESTAMP | It is the timestamp when the Tx is received by the slave. |
+| TX_RECV_TIME | It is the time when the Tx is received by the slave. |
+| TX_APPLY_TIMESTAMP | It is the timestamp when the Tx is applied on the slave. |
+| TX_APPLY_TIME | It is the time when the Tx is applied on the slave. |
 
-> INTERVAL information is the CAPTURE information for analyzing the redo log file of CYCLONE operated as master, and it is not the information reflected by APPLIER in CYCLONE SLAVE.
+
+> 
+> - The INTERVAL information is CAPTURE information obtained by analyzing the redo log files of CYCLONE operating as the master. It does not represent information applied by the APPLIER on the CYCLONE SLAVE.
+> - TX_COMMIT_TIMESTAMP through TX_APPLY_TIME contain information for the same Tx and represent the information for the most recently applied Tx on the slave.
+> 
 
 <a id="9d5d95246106ae8f"></a>
 ### Executing and Monitoring
@@ -2418,22 +2435,37 @@ cymon --start --cycle 1
 gSQL> \set vertical on
 gSQL> select * from cyclone_monitor_info;
 
-              GROUP_NAME # GROUP1
-                    TIME # 2015-01-13 17:34:53
-            MASTER_STATE # READY
-             SLAVE_STATE # N/A
-             MASTER_PORT # 21102
-                SLAVE_IP # null
-        REDO_LOG_FILESEQ # 0
-       REDO_LOG_BLOCKSEQ # 52392
-         CAPTURE_FILESEQ # 0
-        CAPTURE_BLOCKSEQ # 0
-           APPLY_FILESEQ # 0
-          APPLY_BLOCKSEQ # 0
-        CAPTURE_INTERVAL # 0
-   CAPTURE_INTERVAL_SIZE # 0
-      CAPTURE_COMMIT_LSN # 0
-        APPLY_COMMIT_LSN # 0
+              GROUP_NAME  # GROUP1
+                    TIME  # 2026-09-17 14:01:49
+            MASTER_STATE  # READY
+             SLAVE_STATE  # N/A
+             MASTER_PORT  # 21102
+                SLAVE_IP  # null
+        REDO_LOG_FILESEQ  # 0
+       REDO_LOG_BLOCKSEQ  # 119534
+         CAPTURE_FILESEQ  # 0
+        CAPTURE_BLOCKSEQ  # 0
+           APPLY_FILESEQ  # 0
+          APPLY_BLOCKSEQ  # 0
+        CAPTURE_INTERVAL  # 0
+   CAPTURE_INTERVAL_SIZE  # 0
+          TOTAL_TX_COUNT  # 0
+        CAPTURE_TX_COUNT  # 0
+      CAPTURE_COMMIT_LSN  # 0
+        APPLY_COMMIT_LSN  # 0
+NET_MASTER_SEND_TIMESTAMP # 0
+NET_SLAVE_RECV_TIMESTAMP  # 0
+NET_SLAVE_SEND_TIMESTAMP  # 0
+             CLOCKOFFSET  # 0
+                     RTT  # 0
+     TX_COMMIT_TIMESTAMP  # 0
+          TX_COMMIT_TIME  # null
+    TX_CAPTURE_TIMESTAMP  # 0
+         TX_CAPTURE_TIME  # null
+       TX_RECV_TIMESTAMP  # 0
+            TX_RECV_TIME  # null
+      TX_APPLY_TIMESTAMP  # 0
+           TX_APPLY_TIME  # null
 ```
 
     - The information above describes that only CYCLONE MASTER is being operated and SLAVE is waiting.
@@ -2442,22 +2474,37 @@ gSQL> select * from cyclone_monitor_info;
 gSQL> \set vertical on
 gSQL> select * from cyclone_monitor_info;
 
-              GROUP_NAME # GROUP1
-                    TIME # 2015-01-13 17:36:17
-            MASTER_STATE # RUNNING
-             SLAVE_STATE # RUNNING
-             MASTER_PORT # 21102
-                SLAVE_IP # 127.0.0.1
-        REDO_LOG_FILESEQ # 0
-       REDO_LOG_BLOCKSEQ # 52811
-         CAPTURE_FILESEQ # 0
-        CAPTURE_BLOCKSEQ # 52811
-           APPLY_FILESEQ # 0
-          APPLY_BLOCKSEQ # 52811
-        CAPTURE_INTERVAL # 0
-   CAPTURE_INTERVAL_SIZE # 0
-      CAPTURE_COMMIT_LSN # 1023
-        APPLY_COMMIT_LSN # 1023
+             GROUP_NAME   # GROUP1
+                    TIME  # 2026-09-17 14:04:29
+            MASTER_STATE  # RUNNING
+             SLAVE_STATE  # RUNNING
+             MASTER_PORT  # 21102
+                SLAVE_IP  # 192.168.0.117 
+        REDO_LOG_FILESEQ  # 0
+       REDO_LOG_BLOCKSEQ  # 120368
+         CAPTURE_FILESEQ  # 0
+        CAPTURE_BLOCKSEQ  # 120368
+           APPLY_FILESEQ  # 0
+          APPLY_BLOCKSEQ  # 120363
+        CAPTURE_INTERVAL  # 0
+   CAPTURE_INTERVAL_SIZE  # 0
+          TOTAL_TX_COUNT  # 3
+        CAPTURE_TX_COUNT  # 1
+      CAPTURE_COMMIT_LSN  # 245041
+        APPLY_COMMIT_LSN  # 245041
+NET_MASTER_SEND_TIMESTAMP # 1789621469165921
+NET_SLAVE_RECV_TIMESTAMP  # 1789621469166109
+NET_SLAVE_SEND_TIMESTAMP  # 1789621469166110
+             CLOCKOFFSET  # 0
+                     RTT  # 0
+     TX_COMMIT_TIMESTAMP  # 1789621466253839
+          TX_COMMIT_TIME  # 2026-09-17 14:04:26.253839
+    TX_CAPTURE_TIMESTAMP  # 1789621467691932
+         TX_CAPTURE_TIME  # 2026-09-17 14:04:27.691932
+       TX_RECV_TIMESTAMP  # 1789621467692328
+            TX_RECV_TIME  # 2026-09-17 14:04:27.692328
+      TX_APPLY_TIMESTAMP  # 1789621467692335
+           TX_APPLY_TIME  # 2026-09-17 14:04:27.692335
 ```
 
     - The information above describes that CYCLONE MASTER and SLAVE are being operated.
@@ -2474,22 +2521,22 @@ cymon --start --trace
     - It stores the monitoring information since when the cyclone master is normally executed.
 
 ```
-GROUP_NAME         TIME                MASTER_STATE SLAVE_STATE  MASTER_PORT  SLAVE_IP       CAPTURE_FILESEQ CAPTURE_BLOCKSEQ TOTAL_TX_COUNT CAPTURE_TX_COUNT  CAPTURE_COMMIT_LSN  APPLY_FILESEQ   APPLY_BLOCKSEQ   APPLY_COMMIT_LSN
------------------- ------------------- ------------ ------------ ----------- --------------- --------------- ---------------- -------------- ---------------- -----------------    -------------- ---------------- ------------------
-GROUP1             2016-11-02 15:43:03 READY        N/A                21102 null                          0                0              0                0                0                  0               0                  0 
-GROUP2             2016-11-02 15:43:03 READY        N/A                21103 null                          0                0              0                0                0                  0               0                  0
+GROUP_NAME         TIME                MASTER_STATE SLAVE_STATE  MASTER_PORT  SLAVE_IP       REDO_LOG_FILESEQ REDO_LOG_BLOCKSEQ CAPTURE_FILESEQ CAPTURE_BLOCKSEQ APPLY_FILESEQ   APPLY_BLOCKSEQ   CAPTURE_INTERVAL CAPTURE_INTERVAL_SIZE TOTAL_TX_COUNT CAPTURE_TX_COUNT CAPTURE_COMMIT_LSN APPLY_COMMIT_LSN   NET_MASTER_SEND_TIMESTAMP NET_SLAVE_RECV_TIMESTAMP NET_SLAVE_SEND_TIMESTAMP CLOCKOFFSET        RTT                TX_COMMIT_TIMESTAMP TX_COMMIT_TIME             TX_CAPTURE_TIMESTAMP  TX_CAPTURE_TIME               TX_RECV_TIMESTAMP   TX_RECV_TIME               TX_APPLY_TIMESTAMP TX_APPLY_TIME
+------------------ ------------------- ------------ ------------ ----------- --------------- ---------------- ----------------- --------------- ---------------- --------------- ---------------- ---------------- --------------------- -------------- ---------------- ------------------ ------------------ ------------------------- ------------------------ ------------------------ ------------------ ------------------ ------------------- -------------------------- --------------------- ----------------------------- ------------------- -------------------------- ------------------ --------------------------
+GROUP1             2026-09-17 14:16:05 READY        N/A                21102  null                          0                 0               0                0               0                0                0                     0              0                0                  0                  0                         0                        0                        0                  0                  0                   0                          0                     0                             0                   0                          0                  0                          0
+GROUP2             2026-09-17 14:16:05 READY        N/A                21103  null                          0                 0               0                0               0                0                0                     0              0                0                  0                  0                         0                        0                        0                  0                  0                   0                          0                     0                             0                   0                          0                  0                          0
 ```
 
     - The information above describes that only CYCLONE MASTER is being operated and SLAVE is waiting.
 
 ```
-GROUP_NAME         TIME                MASTER_STATE SLAVE_STATE  MASTER_PORT  SLAVE_IP       CAPTURE_FILESEQ CAPTURE_BLOCKSEQ TOTAL_TX_COUNT CAPTURE_TX_COUNT  CAPTURE_COMMIT_LSN  APPLY_FILESEQ   APPLY_BLOCKSEQ   APPLY_COMMIT_LSN
------------------- ------------------- ------------ ------------ ----------- --------------- --------------- ---------------- -------------- ---------------- -----------------    -------------- ---------------- ------------------
-GROUP1             2016-11-02 15:43:11 RUNNING      RUNNING            21102 192.168.0.206                 7            52779              0                0               15346              7            52779             15346
-GROUP2             2016-11-02 15:43:11 READY        N/A                21103 null                          0                0              0                0                   0              0                0                 0
+GROUP_NAME         TIME                MASTER_STATE SLAVE_STATE  MASTER_PORT  SLAVE_IP       REDO_LOG_FILESEQ REDO_LOG_BLOCKSEQ CAPTURE_FILESEQ CAPTURE_BLOCKSEQ APPLY_FILESEQ   APPLY_BLOCKSEQ   CAPTURE_INTERVAL CAPTURE_INTERVAL_SIZE TOTAL_TX_COUNT CAPTURE_TX_COUNT CAPTURE_COMMIT_LSN APPLY_COMMIT_LSN   NET_MASTER_SEND_TIMESTAMP NET_SLAVE_RECV_TIMESTAMP NET_SLAVE_SEND_TIMESTAMP CLOCKOFFSET        RTT                TX_COMMIT_TIMESTAMP TX_COMMIT_TIME             TX_CAPTURE_TIMESTAMP  TX_CAPTURE_TIME               TX_RECV_TIMESTAMP   TX_RECV_TIME               TX_APPLY_TIMESTAMP TX_APPLY_TIME
+------------------ ------------------- ------------ ------------ ----------- --------------- ---------------- ----------------- --------------- ---------------- --------------- ---------------- ---------------- --------------------- -------------- ---------------- ------------------ ------------------ ------------------------- ------------------------ ------------------------ ------------------ ------------------ ------------------- -------------------------- --------------------- ----------------------------- ------------------- -------------------------- ------------------ --------------------------
+GROUP1             2026-09-17 14:20:01 RUNNING      RUNNING            21102  127.0.0.1                     0            142544               0           142543               0           142515                1                   512              2                0             285362             285362          1789622401221425         1789622401221522         1789622401221533                  0                  0    1789622391563064 2026-09-17 14:19:51.563064      1789622391855095    2026-09-17 14:19:51.855095    1789622391855623 2026-09-17 14:19:51.855623   1789622391855699 2026-09-17 14:19:51.855699
+GROUP2             2026-09-17 14:20:01 RUNNING      RUNNING            21103  127.0.0.1                     0            142544               0           142544               0           142544                0                     0              2                0             300447             300447          1789622401221467         1789622401221533         1789622401221556                  0                  0    1789622391565113 2026-09-17 14:19:51.565113      1789622391982213    2026-09-17 14:19:51.982213    1789622391982342 2026-09-17 14:19:51.982342   1789622391982353 2026-09-17 14:19:51.982353
 ```
 
-    - The information above describes that CYCLONE MASTER (group1) and SLAVE are being operated.
+    - The information above describes that CYCLONE MASTER (group1, group2) and SLAVE are being operated.
 
 - View the operating status of CYMON
 

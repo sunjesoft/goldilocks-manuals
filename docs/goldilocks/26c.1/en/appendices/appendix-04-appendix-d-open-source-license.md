@@ -3,7 +3,7 @@
 # Appendix D. Open Source License
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/b079a648de8aff7f)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← Appendix C. Wait Event](appendix-03-appendix-c-wait-event.md) · [Table of contents](../README.md)
 

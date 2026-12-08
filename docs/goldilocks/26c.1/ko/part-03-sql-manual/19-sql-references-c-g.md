@@ -3,7 +3,7 @@
 # 19. SQL References (C~G)
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/9ddc84012c021155)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 18. SQL References (A~B)](18-sql-references-a-b.md) · [전체 목차](../README.md) · [20. SQL References (H~Z) →](20-sql-references-h-z.md)
 
@@ -87,9 +87,7 @@ Cursor closed.
 **SQL 표준 호환성**
 
 <a id="8f2a35bd76da4a45"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| B031 | Basic dynamic SQL | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">B031</td><td align="left">Basic dynamic SQL</td><td align="center">O</td></tr></tbody></table>
 
 <a id="6598c62cbbd2ac6d"></a>
 ### 참조
@@ -1111,7 +1109,7 @@ SQL 표준에서는 cluster에 대한 개념을 정의하지 않고 있다.
 - SIZE &lt;size clause&gt; 
     - 새로운 파일일 경우 SIZE 절을 이용해 초기 크기를 지정한다. 
     - 파일이 존재할 경우 에러가 발생한다. 
-    - 파일의 크기는 최소 1 M ~ 최대 30 G 까지 지정할 수 있다.
+    - 파일의 크기는 최소 4 M ~ 최대 30 G 까지 지정할 수 있다.
 
 - REUSE 
     - 이미 존재하는 파일일 경우 REUSE 절을 이용한다. 
@@ -1352,24 +1350,7 @@ CREATE GLOBAL TEMPORARY TABLE 및 CREATE GLOBAL TEMPORARY TABLE AS SELECT 구문
 **SQL 표준 호환성**
 
 <a id="4d1c2e8a65c4f029"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T171 | LIKE clause in table definition | X |
-| T172 | AS subquery clause in table definition | O |
-| F531 | Temporary tables | X |
-| S051 | Create table of type | X |
-| S043 | Enhanced reference types | X |
-| S081 | Subtables | X |
-| T173 | Extended LIKE clause in table definition | X |
-| T180 | System-versioned tables | X |
-| F692 | Extended collation support | X |
-| T174 | Identity columns | O |
-| T175 | Generated columns | X |
-| S071 | SQL paths in function and type name resolution | X |
-| F321 | User authorization | O |
-| T322 | Extended roles | X |
-| F762 | CURRENT_CATALOG | O |
-| F763 | CURRENT_SCHEMA | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T171</td><td align="left">LIKE clause in table definition</td><td align="center">X</td></tr><tr><td align="left">T172</td><td align="left">AS subquery clause in table definition</td><td align="center">O</td></tr><tr><td align="left">F531</td><td align="left">Temporary tables</td><td align="center">X</td></tr><tr><td align="left">S051</td><td align="left">Create table of type</td><td align="center">X</td></tr><tr><td align="left">S043</td><td align="left">Enhanced reference types</td><td align="center">X</td></tr><tr><td align="left">S081</td><td align="left">Subtables</td><td align="center">X</td></tr><tr><td align="left">T173</td><td align="left">Extended LIKE clause in table definition</td><td align="center">X</td></tr><tr><td align="left">T180</td><td align="left">System-versioned tables</td><td align="center">X</td></tr><tr><td align="left">F692</td><td align="left">Extended collation support</td><td align="center">X</td></tr><tr><td align="left">T174</td><td align="left">Identity columns</td><td align="center">O</td></tr><tr><td align="left">T175</td><td align="left">Generated columns</td><td align="center">X</td></tr><tr><td align="left">S071</td><td align="left">SQL paths in function and type name resolution</td><td align="center">X</td></tr><tr><td align="left">F321</td><td align="left">User authorization</td><td align="center">O</td></tr><tr><td align="left">T322</td><td align="left">Extended roles</td><td align="center">X</td></tr><tr><td align="left">F762</td><td align="left">CURRENT_CATALOG</td><td align="center">O</td></tr><tr><td align="left">F763</td><td align="left">CURRENT_SCHEMA</td><td align="center">O</td></tr></tbody></table>
 
 <a id="a3958dc5b400f794"></a>
 ### 참조
@@ -1904,7 +1885,7 @@ MEMORY와 DATA 예약어는 생략할 수 있다.
 - SIZE &lt;size clause&gt; 
     - 새로운 파일일 경우 SIZE 절을 이용해 초기 크기를 지정한다. 
     - 파일이 존재할 경우 에러가 발생한다. 
-    - 파일의 크기는 최소 1 M ~ 최대 30 G 까지 지정할 수 있다.
+    - 파일의 크기는 최소 4 M ~ 최대 30 G 까지 지정할 수 있다.
 
 - REUSE 
     - 이미 존재하는 파일일 경우 REUSE 절을 이용한다. 
@@ -2049,7 +2030,7 @@ MEMORY 예약어는 생략할 수 있다.
     - memory_name의 길이는 1024 바이트보다 작아야 한다. 
 - SIZE &lt;size clause&gt; 
     - 초기 크기를 지정한다. 
-    - 최소 1 M ~ 최대 30 G 까지 지정할 수 있다.
+    - 최소 4 M ~ 최대 30 G 까지 지정할 수 있다.
 
 <a id="d39cda08b5ff85c7"></a>
 #### &lt;size clause&gt;
@@ -2819,10 +2800,7 @@ gSQL> INSERT INTO t1 VALUES( 1 , 2 );
 **SQL 표준 호환성**
 
 <a id="f226f590d89100ab"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T331 | Basic roles | O |
-| T332 | Extended roles | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T331</td><td>Basic roles</td><td align="center">O</td></tr><tr><td align="left">T332</td><td>Extended roles</td><td align="center">X</td></tr></tbody></table>
 
 <a id="49cfb532e1ef5a91"></a>
 ### 참조
@@ -2995,12 +2973,7 @@ Schema created.
 **SQL 표준 호환성**
 
 <a id="747eeb28b9eb2fa7"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| S071 | SQL paths in function and type name resolution | X |
-| F461 | Named character sets | X |
-| F171 | Multiple schemas per user | O |
-| T332 | Extended roles | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">S071</td><td align="left">SQL paths in function and type name resolution</td><td align="center">X</td></tr><tr><td align="left">F461</td><td align="left">Named character sets</td><td align="center">X</td></tr><tr><td align="left">F171</td><td align="left">Multiple schemas per user</td><td align="center">O</td></tr><tr><td align="left">T332</td><td align="left">Extended roles</td><td align="center">X</td></tr></tbody></table>
 
 <a id="c77bfd178b37053a"></a>
 ### 참조
@@ -3242,9 +3215,7 @@ SQL 표준에서는 &lt;sequence generator cache option&gt; 절을 정의하지 
 **SQL 표준 호환성**
 
 <a id="5e02ff0a41017977"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T176 | Sequence generator support | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T176</td><td align="left">Sequence generator support</td><td align="center">O</td></tr></tbody></table>
 
 <a id="bbadf4c65e7b6321"></a>
 ### 참조
@@ -4089,7 +4060,7 @@ Referential constraint가 참조하는 테이블을 referenced table 또는 pare
 - Referencing table이 base table인 경우 referenced table은 base table이어야 한다.
     - (X) FOREIGN KEY (fk1) REFERENCES viewed_table
 - Referenced table과 referencing table이 동일한 경우, 이를 self-referencing 이라 한다.
-    - CREATE TABLE t1 ( pk INTEGER PRIMARY KEY, fk INTEGER REFERECNES t1(pk) );
+    - CREATE TABLE t1 ( pk INTEGER PRIMARY KEY, fk INTEGER REFERENCES t1(pk) );
 - Parent table 만 기술할 경우 primary key 가 존재해야 한다.
     - CREATE TABLE parent1( pk INTEGER PRIMARY KEY );
     - CREATE TABLE parent2( uk INTEGER UNIQUE );
@@ -4130,7 +4101,7 @@ Referential constraint가 참조하는 테이블을 referenced table 또는 pare
         - fk1 -> pk1
         - fk2 -> pk2
 - Referenced column 구성이 동일하더라도, 서로 다른 referential constraint를 정의할 수 있다.
-    - (O) CREATE TABLE child ( fk1 INTEGER RERFERENCES parent(pk), fk2 INTEGER REFERENCES parent(pk) );
+    - (O) CREATE TABLE child ( fk1 INTEGER REFERENCES parent(pk), fk2 INTEGER REFERENCES parent(pk) );
 - 연관된 referencing column과 referenced column은 결과 타입 조합이 가능한 data type이어야 한다.
     - 단, CHAR 타입과 VARCHAR 타입 간의 참조, 그리고 BINARY 타입과 VARBINARY 타입 간의 참조는 허용되지 않는다.
     - CREATE TABLE parent( c1 CHAR(10) UNIQUE, c2 VARCHAR(10) UNIQUE);
@@ -4789,7 +4760,7 @@ LIST list_name은 테이블 내에서 유일해야 한다.
 최대 512개의 &lt;list shard definition&gt;을 정의할 수 있다.   
 나열된 &lt;list shard definition&gt;의 모든 &lt;list value&gt; 값이 서로 달라야 한다.
 
-DFFAULT는 나열된 모든 &lt;list value&gt;를 제외한 나머지 값이다.   
+DEFAULT는 나열된 모든 &lt;list value&gt;를 제외한 나머지 값이다.   
 DEFAULT는 다른 값과 함께 지정할 수 없다.   
 DEFAULT를 포함하는 shard를 DEFAULT shard라고 한다.
 
@@ -5401,69 +5372,32 @@ SQL 표준에서는 다음과 같은 절을 정의하지 않고 있다.
 **&lt;table definition&gt;**
 
 <a id="7fa8c4d283ca81a9"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T171 | LIKE clause in table definition | X |
-| F531 | Temporary tables | X |
-| S051 | Create table of type | X |
-| S043 | Enhanced reference types | X |
-| S081 | Subtables | X |
-| T172 | AS subquery clause in table definition | O |
-| T173 | Extended LIKE clause in table definition | X |
-| T180 | System-versioned tables | X |
-| T181 | Application-time period tables | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T171</td><td align="left">LIKE clause in table definition</td><td align="center">X</td></tr><tr><td align="left">F531</td><td align="left">Temporary tables</td><td align="center">X</td></tr><tr><td align="left">S051</td><td align="left">Create table of type</td><td align="center">X</td></tr><tr><td align="left">S043</td><td align="left">Enhanced reference types</td><td align="center">X</td></tr><tr><td align="left">S081</td><td align="left">Subtables</td><td align="center">X</td></tr><tr><td>T172</td><td>AS subquery clause in table definition</td><td align="center">O</td></tr><tr><td align="left">T173</td><td align="left">Extended LIKE clause in table definition</td><td align="center">X</td></tr><tr><td align="left">T180</td><td align="left">System-versioned tables</td><td align="center">X</td></tr><tr><td>T181</td><td>Application-time period tables</td><td align="center">X</td></tr></tbody></table>
 
 **&lt;column definition&gt;**
 
 <a id="4fdb618d1b72e031"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F692 | Extended collation support | X |
-| T174 | Identity columns | O |
-| T175 | Generated columns | X |
-| T180 | System-versioned tables | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F692</td><td align="left">Extended collation support</td><td align="center">X</td></tr><tr><td align="left">T174</td><td align="left">Identity columns</td><td align="center">O</td></tr><tr><td align="left">T175</td><td align="left">Generated columns</td><td align="center">X</td></tr><tr><td align="left">T180</td><td align="left">System-versioned tables</td><td align="center">X</td></tr></tbody></table>
 
 **&lt;default clause&gt;**
 
 <a id="04b262f78c444897"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| S071 | SQL paths in function and type name resolution | X |
-| F321 | User authorization | O |
-| T322 | Extended roles | X |
-| F762 | CURRENT_CATALOG | O |
-| F763 | CURRENT_SCHEMA | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">S071</td><td align="left">SQL paths in function and type name resolution</td><td align="center">X</td></tr><tr><td align="left">F321</td><td align="left">User authorization</td><td align="center">O</td></tr><tr><td align="left">T322</td><td align="left">Extended roles</td><td align="center">X</td></tr><tr><td>F762</td><td>CURRENT_CATALOG</td><td align="center">O</td></tr><tr><td align="left">F763</td><td align="left">CURRENT_SCHEMA</td><td align="center">O</td></tr></tbody></table>
 
 **&lt;unique constraint definition&gt;**
 
 <a id="476473444f018c47"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| S291 | Unique constraint on entire row | X |
-| T591 | UNIQUE constraints of possibly null columns | O |
-| T181 | Application-time period tables | X |
-| F292 | UNIQUE null treatment | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">S291</td><td align="left">Unique constraint on entire row</td><td align="center">X</td></tr><tr><td align="left">T591</td><td align="left">UNIQUE constraints of possibly null columns</td><td align="center">O</td></tr><tr><td align="left">T181</td><td align="left">Application-time period tables</td><td align="center">X</td></tr><tr><td>F292</td><td>UNIQUE null treatment</td><td align="center">X</td></tr></tbody></table>
 
 **&lt;referential constraint definition&gt;**
 
 <a id="cee8128dc7ef2240"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T191 | Referential action RESTRICT | O |
-| F741 | Referential MATCH types | X |
-| F191 | Referential delete actions | O |
-| F701 | Referential update actions | O |
-| T201 | Comparable data types for referential constraints | O |
-| T181 | Application-time period tables | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T191</td><td align="left">Referential action RESTRICT</td><td align="center">O</td></tr><tr><td align="left">F741</td><td align="left">Referential MATCH types</td><td align="center">X</td></tr><tr><td align="left">F191</td><td align="left">Referential delete actions</td><td align="center">O</td></tr><tr><td align="left">F701</td><td align="left">Referential update actions</td><td align="center">O</td></tr><tr><td align="left">T201</td><td align="left">Comparable data types for referential constraints</td><td align="center">O</td></tr><tr><td>T181</td><td>Application-time period tables</td><td align="center">X</td></tr></tbody></table>
 
 **&lt;check constraint definition&gt;**
 
 <a id="48a623936952352c"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F671 | Subqueries in CHECK constraints | X |
-| F672 | Retrospective CHECK constraints | O |
-| F673 | Reads SQL-data routine invocations in CHECK constraints | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F671</td><td align="left">Subqueries in CHECK constraints</td><td align="center">X</td></tr><tr><td align="left">F672</td><td align="left">Retrospective CHECK constraints</td><td align="center">O</td></tr><tr><td align="left">F673</td><td align="left">Reads SQL-data routine invocations in CHECK constraints</td><td align="center">X</td></tr></tbody></table>
 
 <a id="8d347152297a425e"></a>
 ### 참조
@@ -5754,9 +5688,7 @@ CREATE TABLE AS SELECT 구문은 SQL 표준을 따른다. 단, 다음은 표준�
 **SQL 표준 호환성**
 
 <a id="fbed577b5153f8f7"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T172 | AS subquery clause in table definition | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T172</td><td align="left">AS subquery clause in table definition</td><td align="center">O</td></tr></tbody></table>
 
 <a id="e5aedc25b8d4c902"></a>
 ### 참조
@@ -6331,16 +6263,7 @@ SQL 표준에서는 다음과 같은 절을 정의하지 않고 있다.
 **SQL 표준 호환성**
 
 <a id="41ead6a863ad4388"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T131 | Recursive query | O |
-| F751 | View CHECK enhancements | X |
-| S043 | Enhanced reference types | X |
-| T111 | Updatable joins, unions, and columns | X |
-| F852 | Top-level &lt;order by clause&gt; in views | O |
-| F864 | Top-level &lt;result offset clause&gt; in views | O |
-| F859 | Top-level &lt;fetch first clause&gt; in views | O |
-| S081 | Subtables | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T131</td><td align="left">Recursive query</td><td align="center">O</td></tr><tr><td align="left">F751</td><td align="left">View CHECK enhancements</td><td align="center">X</td></tr><tr><td align="left">S043</td><td align="left">Enhanced reference types</td><td align="center">X</td></tr><tr><td align="left">T111</td><td align="left">Updatable joins, unions, and columns</td><td align="center">X</td></tr><tr><td align="left">F852</td><td align="left">Top-level &lt;order by clause&gt; in views</td><td align="center">O</td></tr><tr><td align="left">F864</td><td align="left">Top-level &lt;result offset clause&gt; in views</td><td align="center">O</td></tr><tr><td align="left">F859</td><td align="left">Top-level &lt;fetch first clause&gt; in views</td><td align="center">O</td></tr><tr><td align="left">S081</td><td align="left">Subtables</td><td align="center">X</td></tr></tbody></table>
 
 <a id="bea0f1ae288e8482"></a>
 ### 참조
@@ -6925,16 +6848,7 @@ Cursor closed.
 **SQL 표준 호환성**
 
 <a id="fbabf6cb1398df48"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F831 | Full cursor update | O |
-| T231 | Sensitive cursors | O |
-| F791 | Insensitive cursors | O |
-| F431 | Read-only scrollable cursors | O |
-| T471 | Result sets return value | X |
-| T551 | Optional key words for default syntax | O |
-| T111 | Updatable joins, unions, and columns | X |
-| B031 | Basic dynamic SQL | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F831</td><td align="left">Full cursor update</td><td align="center">O</td></tr><tr><td align="left">T231</td><td align="left">Sensitive cursors</td><td align="center">O</td></tr><tr><td align="left">F791</td><td align="left">Insensitive cursors</td><td align="center">O</td></tr><tr><td align="left">F431</td><td align="left">Read-only scrollable cursors</td><td align="center">O</td></tr><tr><td align="left">T471</td><td align="left">Result sets return value</td><td align="center">X</td></tr><tr><td align="left">T551</td><td align="left">Optional key words for default syntax</td><td align="center">O</td></tr><tr><td align="left">T111</td><td align="left">Updatable joins, unions, and columns</td><td align="center">X</td></tr><tr><td align="left">B031</td><td align="left">Basic dynamic SQL</td><td align="center">O</td></tr></tbody></table>
 
 <a id="bb1b8bbae97756a9"></a>
 ### 참조
@@ -7633,10 +7547,7 @@ ID DATA
 **SQL 표준 호환성**
 
 <a id="d05b5739ebf8ab3c"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| S111 | ONLY in query expressions | X |
-| B031 | Basic dynamic SQL | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">S111</td><td align="left">ONLY in query expressions</td><td align="center">X</td></tr><tr><td align="left">B031</td><td align="left">Basic dynamic SQL</td><td align="center">O</td></tr></tbody></table>
 
 <a id="58c98680216cebdf"></a>
 ### 참조
@@ -8137,10 +8048,7 @@ SQL 표준에서는 IF EXISTS 절을 정의하지 않고 있다.
 **SQL 표준 호환성**
 
 <a id="0244c33d21035506"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T331 | Basic roles | O |
-| T332 | Extended roles | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T331</td><td>Basic roles</td><td align="center">O</td></tr><tr><td align="left">T332</td><td>Extended roles</td><td align="center">X</td></tr></tbody></table>
 
 <a id="5918f5ac35308600"></a>
 ### 참조
@@ -8234,10 +8142,7 @@ SQL 표준에서는 IF EXISTS 절을 정의하지 않고 있다.
 **SQL 표준 호환성**
 
 <a id="9c6c866b7db21855"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F032 | CASCADE drop behavior | O |
-| F381 | Extended schema manipulation | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F032</td><td align="left">CASCADE drop behavior</td><td align="center">O</td></tr><tr><td align="left">F381</td><td align="left">Extended schema manipulation</td><td align="center">O</td></tr></tbody></table>
 
 <a id="9f4d105401922dda"></a>
 ### 참조
@@ -8324,9 +8229,7 @@ SQL 표준에서는 IF EXISTS 절을 정의하지 않고 있다.
 **SQL 표준 호환성**
 
 <a id="c8c1fa5595bd3de6"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T176 | Sequence generator support | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td>T176</td><td>Sequence generator support</td><td align="center">O</td></tr></tbody></table>
 
 <a id="f4de9abbcc1889bc"></a>
 ### 참조
@@ -8572,9 +8475,7 @@ SQL 표준에서는 다음과 같은 절을 정의하지 않고 있다.
 **SQL 표준 호환성**
 
 <a id="fe16e399cc1976d1"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F032 | CASCADE drop behavior | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F032</td><td align="left">CASCADE drop behavior</td><td align="center">O</td></tr></tbody></table>
 
 <a id="7f31b672509219cd"></a>
 ### 참조
@@ -9024,9 +8925,7 @@ EXECUTE IMMEDIATE 'sql_string'이 사용된 전체 소스 코드는 [Dynamic Emb
 **SQL 표준 호환성**
 
 <a id="15732b423e6ef217"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| B031 | Basic Dynamic SQL | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">B031</td><td align="left">Basic Dynamic SQL</td><td align="center">O</td></tr></tbody></table>
 
 <a id="6cdd31c2e6e98a0f"></a>
 ### 참조
@@ -9214,10 +9113,7 @@ EXECUTE statement_name이 사용된 전체 소스 코드는 [Dynamic Embedded SQ
 **SQL 표준 호환성**
 
 <a id="319d1acf9468d3d1"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| B031 | Basic dynamic SQL | O |
-| B032 | Extended dynamic SQL | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">B031</td><td align="left">Basic dynamic SQL</td><td align="center">O</td></tr><tr><td align="left">B032</td><td align="left">Extended dynamic SQL</td><td align="center">X</td></tr></tbody></table>
 
 <a id="5e2342ea703fd903"></a>
 ### 참조
@@ -9529,10 +9425,7 @@ SQL 표준에서는 &lt;fetch orientation&gt; 중에 CURRENT를 정의하지 않
 **SQL 표준 호환성**
 
 <a id="2fad4487733f8dee"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| F431 | Read-only scrollable cursors | O |
-| B031 | Basic dynamic SQL | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">F431</td><td align="left">Read-only scrollable cursors</td><td align="center">O</td></tr><tr><td align="left">B031</td><td align="left">Basic dynamic SQL</td><td align="center">O</td></tr></tbody></table>
 
 <a id="49d9580e8c691848"></a>
 ### 참조
@@ -10260,15 +10153,7 @@ SQL 표준에서는 다음 privilege들을 정의하지 않고 있다.
 **SQL 표준 호환성**
 
 <a id="f13d5111d61e1f0d"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| S023 | Basic structured types | X |
-| S024 | Enhanced structured types | X |
-| S081 | Subtables | X |
-| T211 | Basic trigger capability | O |
-| T281 | SELECT privilege with column granularity | O |
-| T332 | Extended Roles | X |
-| F731 | INSERT column privileges | O |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">S023</td><td align="left">Basic structured types</td><td align="center">X</td></tr><tr><td align="left">S024</td><td align="left">Enhanced structured types</td><td align="center">X</td></tr><tr><td align="left">S081</td><td align="left">Subtables</td><td align="center">X</td></tr><tr><td align="left">T211</td><td align="left">Basic trigger capability</td><td align="center">O</td></tr><tr><td align="left">T281</td><td align="left">SELECT privilege with column granularity</td><td align="center">O</td></tr><tr><td align="left">T332</td><td align="left">Extended Roles</td><td align="center">X</td></tr><tr><td align="left">F731</td><td align="left">INSERT column privileges</td><td align="center">O</td></tr></tbody></table>
 
 <a id="c1a8b599970c32e0"></a>
 ### 참조
@@ -10429,10 +10314,7 @@ Grant succeeded.
 **SQL 표준 호환성**
 
 <a id="e15075d83456b37a"></a>
-| Feature ID | 설명 | 지원 여부 |
-| --- | --- | --- |
-| T331 | Basic roles | O |
-| T332 | Extended roles | X |
+<table><thead><tr><th align="center">Feature ID</th><th align="center">설명</th><th align="center">지원 여부</th></tr></thead><tbody><tr><td align="left">T331</td><td>Basic roles</td><td align="center">O</td></tr><tr><td align="left">T332</td><td>Extended roles</td><td align="center">X</td></tr></tbody></table>
 
 <a id="4a96ea08113aeb8f"></a>
 ### 참조

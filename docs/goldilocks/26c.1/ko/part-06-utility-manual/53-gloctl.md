@@ -3,7 +3,7 @@
 # 53. gloctl
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/a658035d7767fad3)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 52. gagent](52-gagent.md) · [전체 목차](../README.md) · [54. 개요 →](../part-07-replication/54-개요.md)
 

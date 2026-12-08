@@ -3,7 +3,7 @@
 # 23. PSM Control Statements
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/0f2665300e7f381c)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 22. PSM DataTypes](22-psm-datatypes.md) · [전체 목차](../README.md) · [24. PSM Cursor Statements →](24-psm-cursor-statements.md)
 

@@ -3,7 +3,7 @@
 # 25. Using PSM Subprograms
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/31048831dcb5b296)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 24. PSM Cursor Statements](24-psm-cursor-statements.md) · [Table of contents](../README.md) · [26. Using SQLs in PSM →](26-using-sqls-in-psm.md)
 
@@ -26,13 +26,7 @@ END;
 Refer to the following instructions when using an anonymous PL block.
 
 <a id="edab2bfd7edc729c"></a>
-| Interface | Instructions for use |
-| --- | --- |
-| in common | A bind parameter can be used unlike a schema-level procedure/ function.  It also supports a prepare-execute method. |
-| ODBC | It is used completely same as a general SQL. |
-| JDBC | A CallableStatement class should be used if it has a bind parameter with IN-OUT or OUT attribute. (Refer to [CallableStatement](../part-05-developer-manual/35-jdbc.md#a106ab9d7872dfc0).) |
-| Precompiler (gpec) | N/A |
-| Interactive command tool (gsql) | It should notify the end of the statement by entering '/'&lt;Enter&gt; after inputting an anonymous PL block. |
+<table><thead><tr><th align="center">Interface</th><th align="center">Instructions for use</th></tr></thead><tbody><tr><td valign="middle">in common</td><td valign="middle">A bind parameter can be used unlike a schema-level procedure/ function.<br>It also supports a prepare-execute method.</td></tr><tr><td valign="middle">ODBC</td><td valign="middle">It is used completely same as a general SQL.</td></tr><tr><td valign="middle">JDBC</td><td valign="middle">A CallableStatement class should be used if it has a bind parameter with IN-OUT or OUT attribute. (Refer to <a href="../part-05-developer-manual/35-jdbc.md#a106ab9d7872dfc0">CallableStatement</a>.)</td></tr><tr><td valign="middle">Precompiler (gpec)</td><td valign="middle">N/A</td></tr><tr><td valign="middle">Interactive command tool (gsql)</td><td valign="middle">It should notify the end of the statement by entering '/'&lt;Enter&gt; after inputting an anonymous PL block.</td></tr></tbody></table>
 
 <a id="eca431720a5e4890"></a>
 ## Nested Procedure

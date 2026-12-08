@@ -3,7 +3,7 @@
 # 56. LOGMIRROR
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/acaaf24f833b2133)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 55. CYCLONE](55-cyclone.md) · [전체 목차](../README.md) · [57. CYFILE →](57-cyfile.md)
 
@@ -282,7 +282,7 @@ LOGMIRROR의 master/ slave 실행 환경은 다음과 같다.
 | Master | $GOLDILOCKS_DATA/trc/LogMirror_master.trc |
 | Slave | $GOLDILOCKS_DATA/trc/LogMirror_slave.trc |
 
-> Trace log에 저장되는 에러 메시지와 처리방법은 [LOGMIRROR 에러 메시지와 처리 방법](../part-02-administration-manual/8-goldilocks-데이터베이스-이중화.md#5b3790f88671c2b7)을 참조한다.
+> Trace log에 저장되는 에러 메시지와 처리방법은 [LOGMIRROR 에러 메시지와 해결 방법](../part-02-administration-manual/8-goldilocks-데이터베이스-이중화.md#5b3790f88671c2b7)을 참조한다.
 
 <a id="fc8327e6c9df61ca"></a>
 ### LOGMIRROR 운영
@@ -423,7 +423,7 @@ HOST_IP   = 192.168.0.10
 HOST_PORT = 22581
 ```
 
-- 위 단계에서 생성한 CYCYLONE USER를 사용한다.
+- 위 단계에서 생성한 CYCLONE USER를 사용한다.
 
 ```
 USER_ID = cdc_user

@@ -3,7 +3,7 @@
 # 5. Basic Management of GOLDILOCKS Database
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/8440e8f3eb6da330)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 4. What's New](../part-01-getting-started/4-what-s-new.md) · [Table of contents](../README.md) · [6. Structure and Storage Structure of GOLDILOCKS Database →](6-structure-and-storage-structure-of-goldilocks-database.md)
 
@@ -41,7 +41,7 @@ Set the properties for creating or starting the database as follows:
     1. Change the environment variables by typing the commands in the command window where GOLDILOCKS is installed and where the database is created or operated.
     2. Ensure that each property name includes the prefix *GOLDILOCKS_*.
 
-- The following is an example of changing SHARED_MEMORY_STATIC_SIZE to 100M:
+The following is an example of changing SHARED_MEMORY_STATIC_SIZE to 100M:
 
 ```
 export GOLDILOCKS_SHARED_MEMORY_STATIC_SIZE=100M
@@ -49,8 +49,7 @@ export GOLDILOCKS_SHARED_MEMORY_STATIC_SIZE=100M
 
 2. Property file: The prefix is not required, so make the change directly in the property file.
 
-- The following is an example of changing SHARED_MEMORY_STATIC_SIZE to 200M.
-- Shared memory static size (100 M ~ 32 G)
+The following is an example of changing SHARED_MEMORY_STATIC_SIZE to 200M.
 
 ```
 SHARED_MEMORY_STATIC_SIZE = 200M
@@ -693,7 +692,7 @@ The Shared Static Area (SSA) is a memory area used to store information that is 
 
 A new process must use the same physical address for using SSA. It is because the location of all information referenced by SSA uses the physical address.
 
-The physical starting address of SSA is determined by [SHARED_MEMORY_STATIC_KEY](10-server-property.md#3c43113ec551fba8) and [SESSION_FATAL_BEHAVIOR](10-server-property.md#8764c71c9674031f). The following error occurs if another program is already using the shared memory key assigned by the same SHARED_MEMORY_STATIC_KEY, and the memory assigned by SHARED_MEMORY_ADDRESS.
+The physical starting address of SSA is determined by [SHARED_MEMORY_STATIC_KEY](10-server-property.md#3c43113ec551fba8) and [SHARED_MEMORY_ADDRESS](10-server-property.md#0f3215c3a9121108). The following error occurs if another program is already using the shared memory key assigned by the same SHARED_MEMORY_STATIC_KEY, and the memory assigned by SHARED_MEMORY_ADDRESS.
 
 ```
 % gsql sys gliese --as sysdba

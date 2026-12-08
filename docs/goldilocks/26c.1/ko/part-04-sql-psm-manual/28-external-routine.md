@@ -3,7 +3,7 @@
 # 28. External Routine
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/5edbddf52d93deaf)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 27. PSM Packages](27-psm-packages.md) · [전체 목차](../README.md) · [29. Trigger →](29-trigger.md)
 
@@ -109,7 +109,7 @@ CREATE LIBRARY lib_add AS '/home/user/extlib/add.so';
 <a id="8a22c5016665e3e4"></a>
 ### Publish External C function
 
-Proceudre, Function 또는 Package를 DDL 할 때 [Call Specification](30-psm-language-element-references.md#1663813aaf9c3eb4) 구문을 작성하여 실행하려고 하는 external C function을 명시한다.
+Procedure, Function 또는 Package를 DDL 할 때 [Call Specification](30-psm-language-element-references.md#1663813aaf9c3eb4) 구문을 작성하여 실행하려고 하는 external C function을 명시한다.
 
 3.1에서 정의한 External C Function을 호출하는 PSM Routine 예는 다음과 같다.
 
@@ -201,7 +201,7 @@ library는 EXECUTE 권한이 있어야 실행할 수 있다.
 ### NAME
 
 호출하고자 하는 external C function 이름이다.  
-external C function 이름은 큰따움표(" ")로 묶어서 표기한다.
+external C function 이름은 큰따옴표(" ")로 묶어서 표기한다.
 
 <a id="a95e9b96c6c35d73"></a>
 ### LANGUAGE
@@ -317,7 +317,7 @@ Call specification은 PSM과 C의 datatype를 매핑한다.
 
 - PSM의 datatype과 C의 datatype이 1:1 매칭이 아니다.
 - C와 달리 RDBMS의 NULL 개념이 있어, PSM의 parameter는 NULL이 가능하나 C의 parameter는 그렇지 않다.
-- external C function에는 PSM의 datatype인 CHAR, VACHAR, LONG VARCHAR, BINARY, VARBINARY, LONG VARBINARY의 길이 또는 최대 길이 정보가 필요할 수 있다.
+- external C function에는 PSM의 datatype인 CHAR, VARCHAR, LONG VARCHAR, BINARY, VARBINARY, LONG VARBINARY의 길이 또는 최대 길이 정보가 필요할 수 있다.
 - PSM routine은 external C function에서 반환된 값의 현재 길이 및 NULL 상태 정보가 필요할 수 있다.
 
 <a id="465f6e945fc60a47"></a>

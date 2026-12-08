@@ -3,7 +3,7 @@
 # 부록 C. Wait Event
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/1a412fca34b671ba)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 부록 B. Error Codes](appendix-02-부록-b-error-codes.md) · [전체 목차](../README.md) · [부록 D. Open Source License →](appendix-04-부록-d-open-source-license.md)
 

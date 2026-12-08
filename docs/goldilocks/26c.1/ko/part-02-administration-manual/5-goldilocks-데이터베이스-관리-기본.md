@@ -3,7 +3,7 @@
 # 5. GOLDILOCKS 데이터베이스 관리 기본
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/5cd26cc480b4ba12)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 4. What's New](../part-01-getting-started/4-what-s-new.md) · [전체 목차](../README.md) · [6. GOLDILOCKS 데이터베이스의 구조 및 저장 구조 →](6-goldilocks-데이터베이스의-구조-및-저장-구조.md)
 
@@ -41,7 +41,7 @@ GOLDILOCKS에서는 property를 사용하여 운영, 관리에 필요한 정보�
     1. GOLDILOCKS가 설치된 후 데이터베이스를 생성하거나 구동하는 명령어창에 입력하여 변경한다.
     2. 프로퍼티 이름 앞에 반드시 prefix를 붙여야 한다. Prefix는 GOLDILOCKS_이다.
 
-- 다음은 SHARED_MEMORY_STATIC_SIZE를 100 M로 변경하는 예이다.
+다음은 SHARED_MEMORY_STATIC_SIZE를 100 M로 변경하는 예이다.
 
 ```
 export GOLDILOCKS_SHARED_MEMORY_STATIC_SIZE=100M
@@ -49,8 +49,7 @@ export GOLDILOCKS_SHARED_MEMORY_STATIC_SIZE=100M
 
 2. Property file (프로퍼티 파일): 프로퍼티 파일에서 직접 변경할 수 있으며 prefix는 필요하지 않다.
 
-- 다음은 SHARED_MEMORY_STATIC_SIZE를 200 M로 변경하는 예이다.
-- Shared memory static size (100 M ~ 32 G)
+다음은 SHARED_MEMORY_STATIC_SIZE를 200 M로 변경하는 예이다.
 
 ```
 SHARED_MEMORY_STATIC_SIZE = 200M
@@ -693,7 +692,7 @@ Shared Static Area (SSA)는 시스템의 모든 세션에서 공유해야 하는
 
 SSA에서 참조하는 모든 정보의 위치는 물리적 주소를 사용하기 때문에 새로운 프로세스가 SSA를 사용하려면 같은 물리적 주소를 사용해야 한다.
 
-SSA의 물리적 시작 주소는 [SHARED_MEMORY_STATIC_KEY](10-server-property.md#35ce92e943afa27c)와 [SHARED_MEMORY_ADDRESS](10-server-property.md#1f174eb8af0095ae)에 의해 결정된다. 만약 다른 프로그램에서 같은 SHARED_MEMORY_STATIC_KEY에 지정된 공유 메모리 key와 SHARED_MEMORY_ADDRESS에 지정된 메모리를 이미 사용하고 있다면 다음과 같은 에러가 발생한다.
+SSA의 물리적 시작 주소는 [SHARED_MEMORY_STATIC_KEY](10-server-property.md#35ce92e943afa27c)와 [SHARED_MEMORY_ADDRESS](10-server-property.md#27e961b795d2dfb5)에 의해 결정된다. 만약 다른 프로그램에서 같은 SHARED_MEMORY_STATIC_KEY에 지정된 공유 메모리 key와 SHARED_MEMORY_ADDRESS에 지정된 메모리를 이미 사용하고 있다면 다음과 같은 에러가 발생한다.
 
 ```
 % gsql sys gliese --as sysdba

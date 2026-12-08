@@ -3,7 +3,7 @@
 # 44. gsql/gsqlnet (Interactive SQL Tool)
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/7aa03d217c66fb65)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 43. glsnr](43-glsnr.md) · [Table of contents](../README.md) · [45. gloader/gloadernet (Upload/download Tool) →](45-gloader-gloadernet-upload-download-tool.md)
 
@@ -297,12 +297,7 @@ Refer to the following options.
 **Options**
 
 <a id="59de38bf13252cb8"></a>
-| Option | Description |
-| --- | --- |
-| [Username Password](#2505fe15781ebd3d) | It is the user and password of connection. |
-| [--as {SYSDBA\|ADMIN}](#a9465ef5c0234fba) | It specifies the connection role. |
-| [--conn-string](#257c66c0eb5b6bcf) | It specifies the connection string. |
-| [--dsn](#bf5d1309b77b8964) | It specifies Data Source Name (DSN). |
+<table><thead><tr><th align="center">Option</th><th align="center">Description</th></tr></thead><tbody><tr><td><a href="#2505fe15781ebd3d">Username Password</a></td><td>It is the user and password of connection.</td></tr><tr><td><a href="#a9465ef5c0234fba">--as role_name</a></td><td>It specifies the connection role.</td></tr><tr><td><a href="#257c66c0eb5b6bcf">--conn-string</a></td><td>It specifies the connection string.</td></tr><tr><td><a href="#bf5d1309b77b8964">--dsn</a></td><td>It specifies Data Source Name (DSN).</td></tr></tbody></table>
 
 <a id="841b0bf70c729429"></a>
 #### User Connection
@@ -1875,7 +1870,6 @@ CREATE TABLE "PUBLIC"."ORDERS"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
         MAXSIZE 35184372088832 
     ) 
     TABLESPACE "MEM_DATA_TBS" 
@@ -1907,7 +1901,6 @@ ALTER TABLE "PUBLIC"."ORDERS"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
     ) 
     TABLESPACE "MEM_TEMP_TBS" 
     NOT DEFERRABLE
@@ -3584,8 +3577,7 @@ CREATE TABLE "H_USER"."REGION"
     STORAGE 
     ( 
         INITIAL 524288 
-        NEXT    262144 
-        MINSIZE 524288 
+        NEXT    262144  
         MAXSIZE 35184372088832 
     ) 
     TABLESPACE "TEST_TBS" 
@@ -3607,7 +3599,6 @@ CREATE TABLE "H_USER"."NATION"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
         MAXSIZE 35184372088832 
     ) 
     TABLESPACE "TEST_TBS" 
@@ -3761,7 +3752,6 @@ ALTER TABLE "H_USER"."REGION"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
     ) 
     TABLESPACE "TEMP_TBS" 
     NOT DEFERRABLE
@@ -3783,7 +3773,6 @@ ALTER TABLE "H_USER"."NATION"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
     ) 
     TABLESPACE "TEMP_TBS" 
     NOT DEFERRABLE
@@ -3805,7 +3794,6 @@ ALTER TABLE "H_USER"."SUPPLIER"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
     ) 
     TABLESPACE "TEMP_TBS" 
     NOT DEFERRABLE
@@ -3961,7 +3949,6 @@ CREATE TABLE "H_USER"."ORDERS"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
         MAXSIZE 35184372088832 
     ) 
     TABLESPACE "TEST_TBS" 
@@ -4046,7 +4033,6 @@ ALTER TABLE "H_USER"."LINEITEM"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
     ) 
     TABLESPACE "TEMP_TBS" 
     NOT DEFERRABLE
@@ -4105,7 +4091,6 @@ CREATE INDEX "PUBLIC"."IDX2"
     ( 
         INITIAL 524288 
         NEXT    262144 
-        MINSIZE 524288 
     ) 
     TABLESPACE "MEM_TEMP_TBS" 
 ;

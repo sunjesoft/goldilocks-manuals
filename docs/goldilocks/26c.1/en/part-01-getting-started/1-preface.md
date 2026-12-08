@@ -3,7 +3,7 @@
 # 1. Preface
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/d7a162472ed3bb52)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [Table of contents](../README.md) · [2. Tutorial →](2-tutorial.md)
 

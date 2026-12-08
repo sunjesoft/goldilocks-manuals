@@ -3,7 +3,7 @@
 # 53. gloctl
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/faa4c37d38851831)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 52. gagent](52-gagent.md) · [Table of contents](../README.md) · [54. Overview →](../part-07-replication/54-overview.md)
 

@@ -3,7 +3,7 @@
 # 26. Using SQLs in PSM
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/64082b0803f1502a)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 25. Using PSM Subprograms](25-using-psm-subprograms.md) · [Table of contents](../README.md) · [27. PSM Packages →](27-psm-packages.md)
 

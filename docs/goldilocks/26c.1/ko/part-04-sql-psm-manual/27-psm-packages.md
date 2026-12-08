@@ -3,7 +3,7 @@
 # 27. PSM Packages
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/459fd69c7c9bf4ae)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 26. Using SQLs in PSM](26-using-sqls-in-psm.md) · [전체 목차](../README.md) · [28. External Routine →](28-external-routine.md)
 

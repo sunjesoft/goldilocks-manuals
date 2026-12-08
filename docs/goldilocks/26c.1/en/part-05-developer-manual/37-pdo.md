@@ -3,7 +3,7 @@
 # 37. PDO
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/1d05c2641db0a780)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 36. Embedded SQL](36-embedded-sql.md) · [Table of contents](../README.md) · [38. PyDBC →](38-pydbc.md)
 

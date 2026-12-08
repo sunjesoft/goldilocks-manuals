@@ -3,7 +3,7 @@
 # 6. GOLDILOCKS 데이터베이스의 구조 및 저장 구조
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/4cee6e4e7a3cd2d1)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 5. GOLDILOCKS 데이터베이스 관리 기본](5-goldilocks-데이터베이스-관리-기본.md) · [전체 목차](../README.md) · [7. GOLDILOCKS 데이터베이스의 백업과 복구 →](7-goldilocks-데이터베이스의-백업과-복구.md)
 

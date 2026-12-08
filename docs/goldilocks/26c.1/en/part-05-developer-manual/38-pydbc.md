@@ -3,7 +3,7 @@
 # 38. PyDBC
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/68c7082c3f84e6f6)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 37. PDO](37-pdo.md) · [Table of contents](../README.md) · [39. aiogoldilocks →](39-aiogoldilocks.md)
 
@@ -557,7 +557,7 @@ cursor = cnxn.execute( "SELECT COUNT(*) FROM EMP" )
 For more information, refer to Cursor.execute() function. This function is not part of the Python DB-API 2.0 standard but is provided for convenience. Whenever this function is called, a cursor object is allocated, so it is not recommended to use it when it is required to execute one or more SQL statements.
 
 - set_attr( attr_id, value )
-    - The connection properties can be set by executing SQLSetConnectAttr function. 
+    - The connection properties can be set by executing [SQLSetConnectAttr](34-odbc.md#a2ddb5cc3c0b2f7e) function. 
     - The following is an example of controlling the transaction isolation level of the database by using set_attr function.
 
 ```

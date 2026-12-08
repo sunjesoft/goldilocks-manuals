@@ -3,7 +3,7 @@
 # 45. gloader/gloadernet (Upload/download Tool)
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/75c0ed6d4461d913)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 44. gsql/gsqlnet (Interactive SQL Tool)](44-gsql-gsqlnet-interactive-sql-tool.md) · [전체 목차](../README.md) · [46. gdump →](46-gdump.md)
 
@@ -1260,7 +1260,7 @@ $ cat t1.bad
 <a id="fb09f0e78b0af08c"></a>
 #### Character Set이 다른 Database에 업로드
 
-Characeter set이 다른 database 사이에서 데이터를 binary 타입으로 다운로드/ 업로드 할 경우, column의 크기를 변환해야 할 수도 있다.
+Character set이 다른 database 사이에서 데이터를 binary 타입으로 다운로드/ 업로드 할 경우, column의 크기를 변환해야 할 수도 있다.
 
 다음은 업로드 할 테이블 대상의 구조이다.
 
@@ -1801,7 +1801,7 @@ RTRIM ON|OFF
 <a id="6c6d3983fce29663"></a>
 #### 설명
 
-Rigth trim을 결정한다.  
+Right trim을 결정한다.  
 Default 값은 OFF이며, OFF로 설정할 경우 오른쪽 WHITESPACE를 data로 간주한다.  
 ON으로 설정할 경우 오른쪽 WHITESPACE는 무시한다.
 
@@ -1891,7 +1891,7 @@ options:
   --no-copyright                  suppresses the display of the banner
   --silent                        suppresses the display of the result message
   --merge                         import data using new space (EXTENT|SEGMENT, Default NONE) 
-  --skip_index_maintenance        index maintenance option to import data using new space
+  --index_maintenance             index maintenance option to import data using new space (DEFERRED|SKIP, Default SKIP)            
   --nologging                     nologging append insert option to import data using new space
   --help                          print help message
 ```
@@ -2580,21 +2580,23 @@ $ gloader test test --import --control sample.ctl --data sample.dat --merge SEGM
 ```
 
 <a id="0b020f291e4d228b"></a>
-#### --skip_index_maintenance
+#### --index_maintenance
 
 <a id="d33dc7ebb67d8511"></a>
 ##### 설명
 
-APPEND INSERT 방식으로 데이터를 로드할 때 인덱스를 갱신하지 않고 unsuable 세그먼트로 설정한다.  
-이 옵션은 --merge 와 함께 사용해야 한다. 지정하지 않으면 DEFERRED_INDEX_MAINTENANCE 방식으로 수행한다.
+APPEND INSERT 방식으로 데이터를 로드할 때 인덱스를 갱신하지 않고 unusable 세그먼트로 설정한다.  
+이 옵션은 --merge 와 함께 사용해야 한다. 지정하지 않으면 SKIP_INDEX_MAINTENANCE 방식으로 수행한다.
 
 <a id="42af34d00aacf922"></a>
 ##### 사용 예
 
-다음은 --skip_index_maintenance 옵션을 사용하여 gloader를 실행하는 예이다.
+다음은 --index_maintenance 옵션을 사용하여 gloader를 실행하는 예이다.
 
 ```
-$ gloader test test --import --control sample.ctl --data sample.dat --merge EXTENT --skip_index_maintenance
+$ gloader test test --import --control sample.ctl --data sample.dat --merge EXTENT --index_maintenance=skip
+
+$ gloader test test --import --control sample.ctl --data sample.dat --merge EXTENT --index_maintenance=deferred
 ```
 
 <a id="b5d07028418f43ee"></a>

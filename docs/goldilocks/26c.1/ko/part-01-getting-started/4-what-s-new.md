@@ -3,7 +3,7 @@
 # 4. What's New
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/451ba7bc1cac94dc)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 3. Cluster 튜토리얼](3-cluster-튜토리얼.md) · [전체 목차](../README.md) · [5. GOLDILOCKS 데이터베이스 관리 기본 →](../part-02-administration-manual/5-goldilocks-데이터베이스-관리-기본.md)
 
@@ -345,7 +345,6 @@ Server property에 대한 feature matrix는 다음과 같다.
 | BUFFER_HOT_REGION_PERCENT | X | O | O | O | O |
 | BUFFER_LRU_LIST_COUNT | X | O | O | O | O |
 | BUFFER_LRU_SCAN_PERCENT | X | X | X | O | O |
-| BUFFER_MULTIPAGE_READ_COUNT | X | O | O | O | O |
 | BUFFER_PREFETCH_PAGE_COUNT | X | X | O | O | O |
 | BULK_IO_PAGE_COUNT | O | O | O | O | O |
 | CDISPATCHER_HOT_POLICY_INTERVAL | O | O | O | O | O |
@@ -632,7 +631,7 @@ Property alias에 대한 feature matrix는 다음과 같다.
 | CDISPATCHER_THREADS | O | O | O | O | O |
 | CLUSTER_COMMIT_SLAVES | O | O | O | O | O |
 | CLUSTER_SERVER_RESPONSE_QUEUE_SIZE | O | O | O | O | O |
-| CSERVER | O | O | O | O | O |
+| CSERVERS | O | O | O | O | O |
 | INCREMENTAL_CHECKPOINT_CRITERIA | X | X | X | O | O |
 | INDEX_LOGGING_THROTTLING | X | X | O | O | O |
 | INST_TABLE_BLOCK_SIZE | O | O | O | O | O |
@@ -991,8 +990,8 @@ Property alias에 대한 feature matrix는 다음과 같다.
 SQL 객체를 생성/ 제거/ 변경하는 DDL에 대한 feature matrix는 다음과 같다.
 
 <a id="0123ee12190a0ecd"></a>
-<table class="table column_count_7"><caption>SQL 객체 DDL의 feature matrix</caption><thead><tr><th class="to_center to_middle"><div>객체</div></th><th class="to_center to_middle"><div>Feature</div></th><th class="to_center to_middle"><div>3.x</div></th><th class="to_center to_middle"><div>20c.1</div></th><th class="to_middle"><div>21c.1</div></th><th class="to_center to_middle"><div>22c.1</div></th><th class="to_center to_middle"><div>26c.1</div></th></tr></thead><tbody><tr><td class="to_middle" rowspan="13"><div>Database 
-객체</div></td><td class="to_middle"><div>ALTER DATABASE ARCHIVELOG</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE ADD LOGFILE</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE DROP LOGFILE</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE RENAME CHANGE TRACKING FILE</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE RENAME GLOBAL TRANSACTION LOGFILE</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE RENAME LOGFILE</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE BEGIN/END BACKUP</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE RECOVER</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE RECOVER TABLESPACE</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE REGISTER</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE RESTORE</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ANALYZE SYSTEM</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>COMMENT ON object IS ..</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle" rowspan="3"><div>Profile 
+<table class="table column_count_7"><caption>SQL 객체 DDL의 feature matrix</caption><thead><tr><th class="to_center to_middle"><div>객체</div></th><th class="to_center to_middle"><div>Feature</div></th><th class="to_center to_middle"><div>3.x</div></th><th class="to_center to_middle"><div>20c.1</div></th><th class="to_center to_middle"><div>21c.1</div></th><th class="to_center to_middle"><div>22c.1</div></th><th class="to_center to_middle"><div>26c.1</div></th></tr></thead><tbody><tr><td class="to_middle" rowspan="14"><div>Database 
+객체</div></td><td class="to_middle"><div>ALTER DATABASE ARCHIVELOG</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE ADD LOGFILE</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE DROP LOGFILE</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE RENAME CHANGE TRACKING FILE</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE RENAME GLOBAL TRANSACTION LOGFILE</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE RENAME LOGFILE</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE BEGIN/END BACKUP</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE REBUILD INDEXES</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE RECOVER</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE RECOVER TABLESPACE</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE REGISTER</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE RESTORE</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ANALYZE SYSTEM</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>COMMENT ON object IS ..</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle" rowspan="3"><div>Profile 
 객체</div></td><td class="to_middle"><div>CREATE PROFILE</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>DROP PROFILE</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER PROFILE</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle" rowspan="5"><div>Audit policy 
 객체</div></td><td class="to_middle"><div>CREATE AUDIT POLICY</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>DROP AUDIT POLICY</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER AUDIT POLICY</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>AUDIT POLICY</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>NOAUDIT POLICY</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle" rowspan="9"><div>Authorization
 객체</div></td><td class="to_middle"><div>CREATE ROLE</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>CREATE USER</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>DROP ROLE</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>DROP USER</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER USER</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>GRANT privileges TO</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>GRANT role TO</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>REVOKE privileges FROM</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>REVOKE role FROM</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle" rowspan="2"><div>Schema 객체</div></td><td class="to_middle"><div>CREATE SCHEMA</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>DROP SCHEMA</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle" rowspan="9"><div>Tablespace 
@@ -1018,7 +1017,7 @@ SQL 객체를 생성/ 제거/ 변경하는 DDL에 대한 feature matrix는 다�
 Cluster 객체를 생성/ 제거/ 변경하는 DDL에 대한 feature matrix는 다음과 같다.
 
 <a id="3ba6c30a6e2ad94a"></a>
-<table class="table column_count_7"><caption>Cluster 객체 DDL의 feature matrix</caption><thead><tr><th class="to_center to_middle"><div>객체</div></th><th class="to_center to_middle"><div>Feature</div></th><th class="to_center to_middle"><div>3.x</div></th><th class="to_center to_middle"><div>20c.1</div></th><th class="to_middle"><div>21c.1</div></th><th class="to_center to_middle"><div>22c.1</div></th><th class="to_center to_middle"><div>26c.1</div></th></tr></thead><tbody><tr><td class="to_middle" rowspan="6"><div>Cluster system 
+<table class="table column_count_7"><caption>Cluster 객체 DDL의 feature matrix</caption><thead><tr><th class="to_center to_middle"><div>객체</div></th><th class="to_center to_middle"><div>Feature</div></th><th class="to_center to_middle"><div>3.x</div></th><th class="to_center to_middle"><div>20c.1</div></th><th class="to_center to_middle"><div>21c.1</div></th><th class="to_center to_middle"><div>22c.1</div></th><th class="to_center to_middle"><div>26c.1</div></th></tr></thead><tbody><tr><td class="to_middle" rowspan="6"><div>Cluster system 
 객체</div></td><td class="to_middle"><div>ALTER DATABASE REBALANCE</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE DROP INACTIVE CLUSTER MEMBERS</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td><div>ALTER DATABASE OFFLINE INACTIVE CLUSTER MEMBERS</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE DROP OFFLINE SEGMENTS</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td><div>ALTER DATABASE DROP UNUSABLE SEGMENTS</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE SYNCHRONIZE</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>X</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle" rowspan="2"><div>Cluster group 
 객체</div></td><td class="to_middle"><div>CREATE CLUSTER GROUP</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>DROP CLUSTER GROUP</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle" rowspan="5"><div>Cluster member 
 객체</div></td><td class="to_middle"><div>ALTER CLUSTER GROUP name ADD MEMBER</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER CLUSTER GROUP name OFFLINE MEMBER</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER DATABASE RESET LOCAL CLUSTER MEMBER</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER SYSTEM IRRECOVERABLE CLUSTER MEMBER</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle"><div>ALTER SYSTEM JOIN DATABASE</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td><td class="to_center to_middle"><div>O</div></td></tr><tr><td class="to_middle" rowspan="3"><div>Cluster location 
@@ -1050,6 +1049,7 @@ secondary index
 | DELETE FROM .. RETURNING query | O | O | O | O | O |
 | DELETE FROM .. RETURNING .. INTO .. | O | O | O | O | O |
 | DELETE FROM .. WHERE CURRENT OF cursor | O | O | O | O | O |
+| BULK DELETE FROM .. | X | X | X | O | O |
 | UPDATE .. | O | O | O | O | O |
 | UPDATE .. RETURNING query | O | O | O | O | O |
 | UPDATE .. RETURNING .. INTO .. | O | O | O | O | O |
@@ -1346,7 +1346,7 @@ Embedded SQL에서만 사용 가능한 SQL 구문에 대한 feature matrix는 �
 <a id="254a948f3ffd0140"></a>
 ##### Host Variable Data Type
 
-Host 변수에 사용할 수 있는 embbeded SQL data type의 feature matrix는 다음과 같다.
+Host 변수에 사용할 수 있는 embedded SQL data type의 feature matrix는 다음과 같다.
 
 **Host data type의 feature matrix**
 
@@ -1766,7 +1766,7 @@ gloader의 command usage에 대한 feature matrix는 다음과 같다.
 | --group-id | O | O | O | O | O |
 | --directio-size | O | O | O | O | X |
 | --merge | X | X | X | X | O |
-| --skip_index_maintenance | X | X | X | X | O |
+| --index_maintenance | X | X | X | X | O |
 | --nologging | X | X | X | X | O |
 
 <a id="34cc10023900742b"></a>
@@ -1911,7 +1911,7 @@ glocator의 configuration file에 대한 feature matrix는 다음과 같다.
 | WORKER_COUNT | O | O | O | O | O |
 | MAX_NODE_COUNT | O | O | O | O | O |
 | MESSAGE_QUEUE_SIZE | O | O | O | O | O |
-| MESSGE_ALLOCATOR_SIZE | O | O | O | O | O |
+| MESSAGE_ALLOCATOR_SIZE | O | O | O | O | O |
 | PACKET_ALLOCATOR_SIZE | O | O | O | O | O |
 | SYSTEM_LOGGER_DIR | O | O | O | O | O |
 | SYSTEM_UDS_DIR | O | O | O | O | O |
@@ -2591,6 +2591,11 @@ Online DDL 구문에서 사용하는 &lt;shard divisor&gt; 옵션이 &lt;scan pa
 - [ALTER TABLE name ALTER GLOBAL SECONDARY INDEX](../part-03-sql-manual/18-sql-references-a-b.md#71b8f952e7d629e8)
 - [ALTER TABLE name ALTER GLOBAL SECONDARY INDEX REBUILD](../part-03-sql-manual/18-sql-references-a-b.md#5941392c8f076e6f)
 
+<a id="60d93a270c1f8b17"></a>
+###### **ALTER DATABASE REBUILD INDEXES**
+
+시스템에서 사용자가 생성한 모든 인덱스를 재구축하는 [ALTER DATABASE REBUILD INDEXES](../part-03-sql-manual/18-sql-references-a-b.md#ffb25c3dbd948654) 구문이 추가되었다.
+
 <a id="96411af67bf6df89"></a>
 ##### Cluster Object DDL
 
@@ -2690,7 +2695,7 @@ Column을 row로 변환하는 cross table을 기술하기 위한 unpivot 절이 
 사용자가 작성한 C 프로그램을 실행할 수 있는 [External Routine](../part-04-sql-psm-manual/28-external-routine.md#5edbddf52d93deaf)이 추가되었다.
 
 <a id="aeebaf6edad978d5"></a>
-##### Triggger
+##### Trigger
 
 특정 테이블에서 DML이 수행될 때마다 자동으로 실행될 동작을 정의하는 [Trigger](../part-04-sql-psm-manual/29-trigger.md#0363dbb16b7f9218) 객체가 추가되었다.
 
@@ -2929,6 +2934,189 @@ Heartbeat protocol을 data protocol과 분리하여 구성하였다.
 #### cyfile
 
 변동 사항 없음
+
+<a id="a027ac39054acd2c"></a>
+## Patch Notes
+
+<a id="2aded2db4b09a492"></a>
+### 26c.1.1 Patch Notes
+
+<a id="67aee7892da56921"></a>
+#### <kbd>ISSUE-8523,7495</kbd> Statistics Information Function의 결과가 변경되었다.
+
+<a id="b59a8672ef72e176"></a>
+##### 개요
+
+TABLE_PHYSICAL_STATS, GSI_PHYSICAL_STATS, INDEX_PHYSICAL_STATS 함수의 결과 동작이 변경되었다.
+
+- 출력되는 page는 샘플링 비율에 따라 분석 대상으로 선택한 페이지의 개수를 반환한다.
+- 할당된 공간이 없거나, 클러스터 환경에서 검색할 테이블의 상태가 OFFLINE이면 NULL을 반환한다.
+
+```
+gSQL>
+SELECT CLUSTER_MEMBER_NAME, TABLE_PHYSICAL_STATS( t1, 100 )
+  FROM GLOBAL_DUAL
+ ORDER BY CLUSTER_MEMBER_NAME;
+CLUSTER_MEMBER_NAME TABLE_PHYSICAL_STATS( T1, 100 )
+------------------- -------------------------------------
+G1N1                Page: 27, Used: 177888, Fragmented: 0
+G1N2                Page: 27, Used: 177888, Fragmented: 0
+G2N1                Page: 22, Used: 147444, Fragmented: 0
+G2N2                Page: 22, Used: 147444, Fragmented: 0
+G3N1                null
+G3N2                null
+6 rows selected.
+```
+
+<a id="9adcf5408fe6fef9"></a>
+##### 현상 및 증상
+
+없음
+
+<a id="1d3e72e6ca311399"></a>
+##### 수정 전 대처
+
+없음
+
+<a id="67b1c91c2bc57e0a"></a>
+#### <kbd>ISSUE-8479</kbd> SQL 캐시 실행 계획의 수행 시간 통계를 확장하고 누적 통계 관리 기능을 개선하였다.
+
+<a id="16c43664d506affb"></a>
+##### 개요
+
+SQL 캐시에 저장된 실행 계획의 성능을 분석할 수 있도록 수행 시간 관련 통계를 확장하였다.
+
+V$SQL_CACHE에 페이지 및 버퍼 접근 통계, 마지막 접근 시각, 실행 횟수, 수행 시간 통계를 추가하였다.
+
+또한 실행 계획별 누적 통계와 수행 시간 분포를 함께 갱신·조회·초기화할 수 있도록 통계 관리 방식을 개선하였다. 수행 시간의 단위는 마이크로초 이다.
+
+P95·P99 수행 시간은 수집된 실행 표본을 바탕으로 계산한 근사값이다. 통계 갱신이 동시에 이루어져 경합이 발생하면 일부 실행의 통계가 반영되지 않을 수 있다. 따라서 실행 횟수와 누적 통계는 전체 실행 내역을 빠짐없이 집계한 값이 아닐 수 있다.
+
+```
+--# V$SQL_CACHE에는 기존 PLAN_TEXT column 뒤에 다음 12 개 column이 추가되었다.
+gSQL> \DESC V$SQL_CACHE
+
+COLUMN_NAME          TYPE                           IS_NULLABLE
+-------------------- ------------------------------ -----------
+SQL_HANDLE           NUMBER                         FALSE      
+HASH_VALUE           NUMBER                         FALSE      
+CLOCK_ID             NUMBER                         FALSE      
+PLAN_AGE             NUMBER                         FALSE      
+USER_NAME            VARCHAR(128)                   TRUE       
+BIND_PARAM_COUNT     NUMBER                         FALSE      
+SQL_TEXT             LONG VARCHAR                   FALSE      
+PLAN_COUNT           NUMBER                         FALSE      
+PLAN_ID              NUMBER                         FALSE      
+PLAN_SIZE            NUMBER                         FALSE      
+PLAN_IS_ATOMIC       BOOLEAN                        FALSE      
+PLAN_TEXT            LONG VARCHAR                   FALSE      
+TABLE_PAGE_FIX_COUNT NUMBER                         FALSE      
+INDEX_PAGE_FIX_COUNT NUMBER                         FALSE      
+DISK_PAGE_READ_COUNT NUMBER                         FALSE      
+BUFFER_LOOKUP_COUNT  NUMBER                         FALSE      
+BUFFER_MISS_COUNT    NUMBER                         FALSE      
+LAST_ACCESS_TIME     TIMESTAMP(6) WITHOUT TIME ZONE FALSE      
+TOTAL_EXEC_COUNT     NUMBER                         FALSE      
+TOTAL_EXEC_TIME      NUMBER(38,0)                   FALSE      
+AVG_EXEC_TIME        NUMBER(38,0)                   FALSE      
+P95_EXEC_TIME        NUMBER(38,0)                   FALSE      
+P99_EXEC_TIME        NUMBER(38,0)                   FALSE      
+MAX_EXEC_TIME        NUMBER(38,0)                   FALSE
+```
+
+<a id="9042675b9c307ce8"></a>
+##### 현상 및 증상
+
+없음
+
+<a id="8e456108d66a02b7"></a>
+##### 수정 전 대처
+
+없음
+
+<a id="bac902166a7e0647"></a>
+#### <kbd>ISSUE-8390</kbd> 대량의 데이터를 여러 트랜잭션으로 나누어 삭제할 수 있는 BULK DELETE 구문을 추가하였다.
+
+<a id="334003c3b01d3a1d"></a>
+##### 개요
+
+COMMIT EVERY n ROWS 절에 지정한 행 수마다 삭제 결과를 자동으로 commit 한다. 이를 통해 대량 삭제 작업을 여러 개의 작은 트랜잭션으로 분할할 수 있으며, 단일 트랜잭션의 크기가 과도하게 커지면서 발생할 수 있는 undo 공간 부족 및 장시간 자원 점유 위험을 줄일 수 있다.
+
+자세한 내용은 [Bulk Delete](../part-03-sql-manual/18-sql-references-a-b.md#4a4e3de7b335ecf1)를 참조한다.
+
+<a id="1d5ca85a917a95f5"></a>
+##### 현상 및 증상
+
+일반적인 DELETE는 작업이 완료될 때까지 삭제한 내용을 하나의 트랜잭션으로 유지한다. 대량의 레코드를 삭제하면 활성 undo가 계속 누적되어 다음과 같은 문제가 발생할 수 있다.
+
+- Undo tablespace 부족으로 인한 삭제 실패
+- 트랜잭션과 잠금을 장시간 유지
+- 실패 시 대규모 rollback
+- 사용자가 삭제 범위를 나누어 반복적으로 DELETE와 COMMIT을 수행해야 하는 운영상의 불편
+
+<a id="09e52d8daf2e62ec"></a>
+##### 수정 전 대처
+
+DELETE LIMIT과 COMMIT을 반복하는 방법으로 대처할 수 있다.
+
+다만 DELETE LIMIT을 반복하는 방식은 매번 스캔을 처음부터 다시 시작하므로, 앞부분의 이미 삭제된 영역을 반복해서 확인하는 비용이 발생할 수 있다. 반면 BULK DELETE는 내부적으로 마지막 스캔 위치를 저장하고, 다음 트랜잭션에서 해당 위치부터 이어서 처리한다.
+
+<a id="bdc562ddf9c2b1fa"></a>
+#### <kbd>ISSUE-8305</kbd> Cymon을 이용한 Cyclone 모니터링 정보에 TX 반영 정보를 추가하였다.
+
+<a id="e8329d27ca656ce2"></a>
+##### 개요
+
+Cyclone 이중화 정보를 모니터링하는 CYCLONE_MONITOR_INFO 테이블에 TX 반영 정보를 추가하였다.
+
+NET_MASTER_SEND_TIMESTAMP 부터 TX_APPLY_TIME 까지 총 13 개의 정보를 추가하였다.
+
+```
+gSQL> \set vertical on
+gSQL> select * from cyclone_monitor_info;
+
+             GROUP_NAME   # GROUP1
+                    TIME  # 2026-09-17 14:04:29
+            MASTER_STATE  # RUNNING
+             SLAVE_STATE  # RUNNING
+             MASTER_PORT  # 21102
+                SLAVE_IP  # 192.168.0.117 
+        REDO_LOG_FILESEQ  # 0
+       REDO_LOG_BLOCKSEQ  # 120368
+         CAPTURE_FILESEQ  # 0
+        CAPTURE_BLOCKSEQ  # 120368
+           APPLY_FILESEQ  # 0
+          APPLY_BLOCKSEQ  # 120363
+        CAPTURE_INTERVAL  # 0
+   CAPTURE_INTERVAL_SIZE  # 0
+          TOTAL_TX_COUNT  # 3
+        CAPTURE_TX_COUNT  # 1
+      CAPTURE_COMMIT_LSN  # 245041
+        APPLY_COMMIT_LSN  # 245041
+NET_MASTER_SEND_TIMESTAMP # 1789621469165921
+NET_SLAVE_RECV_TIMESTAMP  # 1789621469166109
+NET_SLAVE_SEND_TIMESTAMP  # 1789621469166110
+             CLOCKOFFSET  # 0
+                     RTT  # 0
+     TX_COMMIT_TIMESTAMP  # 1789621466253839
+          TX_COMMIT_TIME  # 2026-09-17 14:04:26.253839
+    TX_CAPTURE_TIMESTAMP  # 1789621467691932
+         TX_CAPTURE_TIME  # 2026-09-17 14:04:27.691932
+       TX_RECV_TIMESTAMP  # 1789621467692328
+            TX_RECV_TIME  # 2026-09-17 14:04:27.692328
+      TX_APPLY_TIMESTAMP  # 1789621467692335
+           TX_APPLY_TIME  # 2026-09-17 14:04:27.692335
+```
+
+<a id="400f9309c0343f5b"></a>
+##### 현상 및 증상
+
+없음
+
+<a id="ded615017c8acecd"></a>
+##### 수정 전 대처
+
+없음
 
 ---
 

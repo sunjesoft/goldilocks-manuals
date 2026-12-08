@@ -3,7 +3,7 @@
 # 40. SQLAlchemy
 
 > 원본: [GOLDILOCKS 26c.1 User Manual (ko)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/ko/86106a7a48b89ee6)  
-> 태그: `26c.1_0_tag`
+> 태그: `26c.1_1_tag`
 
 [← 39. aiogoldilocks](39-aiogoldilocks.md) · [전체 목차](../README.md) · [41. Hibernate →](41-hibernate.md)
 

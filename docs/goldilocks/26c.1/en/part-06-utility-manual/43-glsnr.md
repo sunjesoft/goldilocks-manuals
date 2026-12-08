@@ -3,7 +3,7 @@
 # 43. glsnr
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/cfdd4261bac8bef9)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 42. gcreatedb](42-gcreatedb.md) · [Table of contents](../README.md) · [44. gsql/gsqlnet (Interactive SQL Tool) →](44-gsql-gsqlnet-interactive-sql-tool.md)
 

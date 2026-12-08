@@ -3,7 +3,7 @@
 # 35. JDBC
 
 > Source: [GOLDILOCKS 26c.1 User Manual (en)](https://manual.sunjesoft.co.kr/goldilocks/26c_1/manual/en/b31b2eea3d8c013b)  
-> Tag: `26c.1_0_tag`
+> Tag: `26c.1_1_tag`
 
 [← 34. ODBC](34-odbc.md) · [Table of contents](../README.md) · [36. Embedded SQL →](36-embedded-sql.md)
 
